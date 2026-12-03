@@ -439,6 +439,8 @@ let CTX=null;(function(){const m=location.hash.match(/~X([A-Za-z0-9_-]+)$/);if(!
 let WK=0,DY=0;const HM=location.hash.match(/^#hw-g6-w([12])d([1-7])/);if(HM){WK=+HM[1]-1;DY=+HM[2]-1}else{WK=LS.get('wk',0);DY=LS.get('dy',0)}
 let ON_DONE=()=>{};
 const PREVIEW=!HM;
+/* em tên "Test" (cô thử bài): mở sẵn mọi mục, không bắt làm lần lượt */
+const TESTER=!!(CTX&&/^\s*test\s*$/i.test(CTX.n||''))||(!CTX&&/^test$/i.test(((STU.find(z=>z[0]===LS.get('me',null))||[])[1])||'')),FREE=PREVIEW||TESTER;
 
 function renderDay(){
   const day=D.W[WK][DY],secs=day.secs,el=$('#day'),aid=(CTX&&CTX.a)||`G6-W${WK+1}-D${DY+1}`,title=(CTX&&CTX.t)||`Phonics Group 6 – Tuần ${WK+1} · ${WD[DY]}: ${day.t}`;
@@ -449,16 +451,16 @@ function renderDay(){
    <div class="tabs" role="tablist">${secs.map((s,i)=>`<button class="tab" style="--c:${COL[i%8]}" data-tab="${i}">${i+1}. ${S[s.type].icon} ${esc(S[s.type].name)}</button>`).join('')}<button class="tab" style="--c:#e8524a" data-tab="${secs.length}">${secs.length+1}. 📤 Nộp bài</button></div>
    ${secs.map((s,i)=>`<section class="sec" style="--c:${COL[i%8]}" data-sec="${i}" hidden><h2><span class="num">${i+1}</span>${S[s.type].icon} ${esc(S[s.type].name)}</h2>${REQ(S[s.type].req(s,day))}<div data-body></div><div class="live" data-live></div><div class="nextb"><button class="btn" style="background:${COL[(i+1)%8]}" data-go="${i+1}">Tiếp: ${i+1<secs.length?esc(S[secs[i+1].type].name):'📤 Nộp bài'} →</button></div></section>`).join('')}
    <section class="sec" style="--c:#e8524a" data-sec="${secs.length}" hidden><h2><span class="num">${secs.length+1}</span>📤 Nộp bài</h2>${REQ('Xem lại kết quả từng mục, <b>tick vào từng ô</b>, rồi bấm <b>NỘP BÀI</b>. Kết quả tự gửi về bảng của cô.')}<div data-sub></div></section>`;
-  const built={},unlocked=()=>{let u=0;while(u<secs.length&&ST[u].done)u++;return PREVIEW?secs.length:u};
-  const paintTabs=()=>{const u=unlocked();el.querySelectorAll('[data-tab]').forEach(t=>{const i=+t.dataset.tab;t.classList.toggle('on',i===shown);t.classList.toggle('dn',i<secs.length&&ST[i].done);t.classList.toggle('lock',!PREVIEW&&i>u)})};
+  const built={},unlocked=()=>{let u=0;while(u<secs.length&&ST[u].done)u++;return FREE?secs.length:u};
+  const paintTabs=()=>{const u=unlocked();el.querySelectorAll('[data-tab]').forEach(t=>{const i=+t.dataset.tab;t.classList.toggle('on',i===shown);t.classList.toggle('dn',i<secs.length&&ST[i].done);t.classList.toggle('lock',!FREE&&i>u)})};
   const notice=(i,sec)=>{const host=sec||el.querySelector(`[data-sec="${i}"]`);host.querySelector('.notice')?.remove();const miss=ST[i].need();const n=document.createElement('div');n.className='notice';
     n.innerHTML=`⚠️ Em chưa làm xong mục ${i+1}. Em cần:<ul>${(miss.length?miss:['Làm hết các việc trong mục này']).map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`;host.querySelector('.nextb').before(n);n.scrollIntoView({behavior:'smooth',block:'center'})};
   const show=i=>{shown=i;el.querySelectorAll('[data-sec]').forEach(x=>x.hidden=+x.dataset.sec!==i);
     if(i<secs.length&&!built[i]){built[i]=1;const bd=el.querySelector(`[data-sec="${i}"] [data-body]`);S[secs[i].type].r(bd,secs[i],day,ST[i]);if(ST[i].old){const nb=document.createElement('div');nb.className='resbox';nb.innerHTML=`<h4>✅ Em đã làm xong mục này lần trước${ST[i].n?` (đúng ${ST[i].s}/${ST[i].n})`:''}.</h4><div>Em có thể bấm <b>Tiếp</b> để sang mục sau, hoặc làm lại mục này nếu muốn.</div>`;bd.before(nb)}}if(i===secs.length)subPanel();paintTabs();
     const t=el.querySelector(`[data-tab="${i}"]`);if(t)t.scrollIntoView({block:'nearest',inline:'center'})};
-  const tryGo=i=>{const u=unlocked();if(!PREVIEW&&i>u){show(u);notice(u);return}show(i);el.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})};
+  const tryGo=i=>{const u=unlocked();if(!FREE&&i>u){show(u);notice(u);return}show(i);el.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})};
   el.querySelectorAll('[data-tab]').forEach(t=>t.onclick=()=>tryGo(+t.dataset.tab));
-  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go-1;if(!PREVIEW&&!ST[i].done){notice(i);return}tryGo(i+1)});
+  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go-1;if(!FREE&&!ST[i].done){notice(i);return}tryGo(i+1)});
   ON_DONE=()=>{paintTabs();toast('✅ Xong mục! Em bấm “Tiếp” để sang mục sau.')};
   const sel=$('#me');if(sel)sel.onchange=()=>LS.set('me',sel.value);
   const stu=()=>CTX?{n:CTX.n,g:CTX.g,s:CTX.s}:(()=>{const v=(sel||{}).value,x=STU.find(z=>z[0]===v);return x?{n:x[1],g:x[2],s:x[0]}:null})();
@@ -473,8 +475,8 @@ function renderDay(){
     host.querySelector('[data-submit]').onclick=()=>{const o=LS.get('ck:'+aid,{}),w=host.querySelector('[data-warn]'),me=stu();w.innerHTML='';
       if(done0){modal(done0.txt);return}
       if(!me){w.innerHTML='<div class="notice">⚠️ Em chọn tên của em ở đầu trang trước nhé.</div>';sel&&sel.focus();return}
-      const nd=secs.map((_,i)=>i).filter(i=>!ST[i].done);if(nd.length){w.innerHTML=`<div class="notice">⚠️ Em còn mục chưa làm xong: ${nd.map(i=>i+1).join(', ')}. Em quay lại làm cho xong nhé!</div>`;return}
-      const miss=items.map((_,i)=>i).filter(i=>!o[i]);if(miss.length){w.innerHTML=`<div class="notice">⚠️ Em chưa tick ô: ${miss.map(i=>i+1).join(', ')}.</div>`;return}
+      const nd=TESTER?[]:secs.map((_,i)=>i).filter(i=>!ST[i].done);if(nd.length){w.innerHTML=`<div class="notice">⚠️ Em còn mục chưa làm xong: ${nd.map(i=>i+1).join(', ')}. Em quay lại làm cho xong nhé!</div>`;return}
+      const miss=TESTER?[]:items.map((_,i)=>i).filter(i=>!o[i]);if(miss.length){w.innerHTML=`<div class="notice">⚠️ Em chưa tick ô: ${miss.map(i=>i+1).join(', ')}.</div>`;return}
       const lines=secs.map((_,i)=>secLine(i));
       const txt=`📚 BTVN Phonics Group 6 – Tuần ${WK+1} · ${WD[DY]}\n📌 ${day.d}\n👤 Em: ${me.n} (lớp ${me.g})\n\n${lines.join('\n')}\n\n🎯 Tổng điểm trò chơi và câu hỏi: ${tot.s}/${tot.n}\n📤 Gửi lên Drive: ${LS.get('upn:'+aid,0)?LS.get('upn:'+aid,0)+' file':'chưa gửi'}\n🕒 Nộp lúc: ${new Date().toLocaleString('vi-VN')}`;
       const r=submit({stu:me,aid,title,s:tot.s,t:tot.n,nf:LS.get('upn:'+aid,0),note:lines.join(' · ')+(LS.get('upn:'+aid,0)?' · đã gửi '+LS.get('upn:'+aid,0)+' file lên Drive':' · chưa gửi file')});
