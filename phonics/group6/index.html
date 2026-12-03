@@ -470,10 +470,10 @@ function renderDay(){
     host.innerHTML=`<div class="lvl" style="margin-top:0">📊 Kết quả từng mục</div><table class="sumt">${secs.map((s,i)=>{const x=ST[i],wr=x.items.filter(y=>y.ok===false);return `<tr><td>${i+1}. ${S[s.type].icon} ${esc(S[s.type].name)}${wr.length?`<div style="font-size:14px;color:#991b1b">Sai: ${wr.map(y=>esc(y.q.replace(/^Câu \d+: /,''))+(y.a?' → em chọn '+esc(y.a):'')).join(' · ')}</div>`:''}</td><td>${!x.done?'<span class="bad">chưa xong</span>':x.n?`${x.s}/${x.n}`:'<span class="good">✅ xong</span>'}</td></tr>`}).join('')}<tr><td><b>🎯 Tổng điểm trò chơi và câu hỏi</b></td><td>${tot.s}/${tot.n}</td></tr></table>
      <div class="lvl">✅ Tick từng việc em đã làm</div>${items.map((t,i)=>`<label class="ck ${ck[i]?'on':''} ${ST[i].done?'':'dis'}"><input type="checkbox" data-ck="${i}" ${ck[i]&&ST[i].done?'checked':''} ${ST[i].done?'':'disabled'}><span>${i+1}. ${S[secs[i].type].icon} ${esc(t)}</span></label>`).join('')}
      <label class="ck ${ck.v?'on':''}"><input type="checkbox" data-ck="v" ${ck.v?'checked':''}><span>📤 Em đã gửi bản thu âm / video / ảnh lên Drive cho cô${LS.get('upn:'+aid,0)?` (đã gửi ${LS.get('upn:'+aid,0)} file)`:''}</span></label>
-     <div data-warn></div><button class="bigbtn" data-submit>${done0?'✅ Em đã nộp bài (bấm để xem lại kết quả)':'📤 NỘP BÀI'}</button>`;
+     <div data-warn></div>${done0?`<div class="resbox" style="margin:8px 0"><h4>✅ Em đã nộp bài lúc ${new Date(done0.t).toLocaleString('vi-VN')}</h4><div>Em làm lại rồi muốn gửi cô kết quả mới thì bấm <b>📤 NỘP LẠI</b>.</div><button class="btn w" data-view style="margin-top:6px">👀 Xem lại kết quả đã nộp</button></div>`:''}<button class="bigbtn" data-submit>${done0?'📤 NỘP LẠI':'📤 NỘP BÀI'}</button>`;
     host.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{const o=LS.get('ck:'+aid,{});o[c.dataset.ck]=c.checked;LS.set('ck:'+aid,o);c.closest('.ck').classList.toggle('on',c.checked)});
+    {const vb=host.querySelector('[data-view]');if(vb)vb.onclick=()=>modal(done0.txt)}
     host.querySelector('[data-submit]').onclick=()=>{const o=LS.get('ck:'+aid,{}),w=host.querySelector('[data-warn]'),me=stu();w.innerHTML='';
-      if(done0){modal(done0.txt);return}
       if(!me){w.innerHTML='<div class="notice">⚠️ Em chọn tên của em ở đầu trang trước nhé.</div>';sel&&sel.focus();return}
       const nd=TESTER?[]:secs.map((_,i)=>i).filter(i=>!ST[i].done);if(nd.length){w.innerHTML=`<div class="notice">⚠️ Em còn mục chưa làm xong: ${nd.map(i=>i+1).join(', ')}. Em quay lại làm cho xong nhé!</div>`;return}
       const miss=TESTER?[]:items.map((_,i)=>i).filter(i=>!o[i]);if(miss.length){w.innerHTML=`<div class="notice">⚠️ Em chưa tick ô: ${miss.map(i=>i+1).join(', ')}.</div>`;return}
@@ -490,7 +490,7 @@ function renderDay(){
   show(0);
 }
 function submit(o){try{const c=CTX||{},E=c.e||GF.e,u=c.u||GF.u,f=new URLSearchParams();
-  f.set(E.em,o.stu.n);f.set(E.lop,String(o.stu.g));f.set(E.bai,o.title);f.set(E.sk,c.up?'score':'submit');f.set(E.diem,o.s+' trên '+o.t+(o.note?' · '+o.note:''));
+  f.set(E.em,o.stu.n);f.set(E.lop,String(o.stu.g));f.set(E.bai,o.title);f.set(E.sk,c.up&&o.nf?'score':'submit');f.set(E.diem,o.s+' trên '+o.t+(o.note?' · '+o.note:''));
   f.set(E.ma,JSON.stringify({id:Math.random().toString(36).slice(2)+Date.now().toString(36),sid:o.stu.s,aid:o.aid,k:c.k||'',t:Date.now(),w:c.w||String(WK+1),d:c.d||WD[DY],ty:c.y||'Bài chung',s:o.s,n:o.t}));
   fetch(u,{method:'POST',mode:'no-cors',body:f}).catch(()=>{});
   if(o.nf&&c.up){const g=new URLSearchParams(f);g.set(E.sk,'file');g.set(E.diem,'📤 đã gửi '+o.nf+' file lên Drive');g.set(E.ma,JSON.stringify({id:Math.random().toString(36).slice(2)+Date.now().toString(36)+'f',sid:o.stu.s,aid:o.aid,k:c.k||'',t:Date.now()+1,w:c.w||String(WK+1),d:c.d||WD[DY],ty:c.y||'Bài chung'}));setTimeout(()=>fetch(u,{method:'POST',mode:'no-cors',body:g}).catch(()=>{}),800)}
