@@ -245,7 +245,7 @@ function videoPlayer(host,from,to,onT){host.innerHTML=`<video controls playsinli
   return{v,seek(a,b,cb){a0=a;stop=b;seg=cb||null;v.currentTime=a;v.play().catch(()=>{})}}}
 
 /* ---------- khung mục: cần làm xong mới qua mục sau ---------- */
-function result(st,body,items,s,n,msg){st.done=true;st.items=items;st.s=s;st.n=n;st.msg=msg||'';const sec=body.closest('.sec');let rb=sec.querySelector('.resbox');if(!rb){rb=document.createElement('div');rb.className='resbox';sec.querySelector('.nextb').before(rb)}
+function result(st,body,items,s,n,msg){st.done=true;st.old=false;st.items=items;st.s=s;st.n=n;st.msg=msg||'';try{if(st.key&&HM)LS.set('dn:'+st.key,{s,n,msg:msg||'',items:(items||[]).slice(0,60),t:Date.now()})}catch(e){}const sec=body.closest('.sec');let rb=sec.querySelector('.resbox');if(!rb){rb=document.createElement('div');rb.className='resbox';sec.querySelector('.nextb').before(rb)}
   const graded=items.filter(x=>x.ok!==null&&x.ok!==undefined);
   rb.innerHTML=`<h4>✅ Em đã xong mục này!${n?` Đúng ${s}/${n}`:''}</h4>${msg?`<div>${esc(msg)}</div>`:''}${graded.length?`<div style="margin-top:4px">${graded.map(x=>`<span class="it ${x.ok?'ok':'no'}">${x.ok?'✔':'✘'} ${esc(x.q)}${!x.ok&&x.a?' (em chọn: '+esc(x.a)+')':''}</span>`).join('')}</div>`:''}`;
   sec.querySelector('.notice')?.remove();ON_DONE()}
@@ -255,7 +255,7 @@ const S={};
 const REQ=t=>`<div class="req">📌 <b>Em cần làm:</b> ${t}</div>`;
 
 S.ns={icon:'🔤',name:'Letter name & sound',
- req:s=>`Với mỗi chữ: <b>tự trả lời to 2 câu hỏi</b>, rồi bấm <b>Xem đáp án</b> để kiểm tra. <b>Xem hết video cô mẫu</b>, bắt chước <b>khẩu hình miệng</b> và <b>làm hành động 3 lần</b>. <b>Thu âm</b> em nói 2 câu trả lời.${s.trace?' Cuối cùng <b>tô hết các chữ</b>.':''}`,
+ req:s=>`Với mỗi chữ: <b>tự trả lời to 2 câu hỏi</b>, rồi bấm <b>Xem đáp án</b> để kiểm tra. <b>Xem video cô mẫu</b>, bắt chước <b>khẩu hình miệng</b> và <b>làm hành động 3 lần</b>. <b>Thu âm</b> em nói 2 câu trả lời.${s.trace?' Cuối cùng <b>tô hết các chữ</b>.':''}`,
  todo:s=>`Letter name & sound: ${s.keys.map(lab).join(', ')}`,
  r(el,s,d,st){const F={};s.keys.forEach(k=>F[k]={q1:0,q2:0,v:0,r:0});const TR={};
   el.innerHTML=s.keys.map((k,i)=>{const v=D.SOUNDS[k],T=D.SENT[k],hint=(k==='th'||k==='TH')?`<div style="color:var(--mut)">(như trong <b>${k==='TH'?'thumb':'this'}</b>)</div>`:'';return `<div ${i?'style="margin-top:18px;padding-top:14px;border-top:2px dashed var(--line)"':''} data-k="${k}">
@@ -264,13 +264,13 @@ S.ns={icon:'🔤',name:'Letter name & sound',
    <div class="mv"><div data-vid></div><div><div class="act"><b>🙌 Hành động:</b> ${esc(D.ACT[k]||'')}</div><div class="row" style="margin-top:10px"><button class="btn" data-snd>🔊 Nghe âm 3 lần</button><button class="btn w" data-mvp>▶ Xem cô mẫu</button></div>${recBox('Em nói: “'+esc(T.s1)+' '+esc(T.s2)+'”')}</div></div></div>`}).join('')+
    (s.trace?`<div class="lvl">✏️ Tô chữ</div><div class="row"><button class="btn" data-mode="dash">Tô nét đứt</button><button class="btn w" data-mode="dot">Tô theo dấu chấm</button><button class="btn w" data-clear>🧽 Xoá</button></div><div class="trace">${s.trace.map(l=>`<div class="tbox"><canvas data-l="${l}" width="600" height="600"></canvas></div>`).join('')}</div>`:'');
   const check=()=>{if(st.done)return;if(s.keys.every(k=>F[k].q1&&F[k].q2&&F[k].v&&F[k].r)&&(!s.trace||s.trace.every(l=>TR[l])))result(st,el,[],0,0,'Em đã trả lời, xem video cô mẫu, thu âm'+(s.trace?' và tô chữ.':'.'))};
-  need(st,()=>s.keys.flatMap(k=>[!F[k].q1&&`Bấm “Xem đáp án” câu 1 của ${lab(k)}`,!F[k].q2&&`Bấm “Xem đáp án” câu 2 của ${lab(k)}`,!F[k].v&&`Xem hết video cô mẫu âm ${lab(k)}`,!F[k].r&&`Thu âm câu trả lời âm ${lab(k)}`]).concat(s.trace?s.trace.filter(l=>!TR[l]).map(l=>`Tô chữ ${l}`):[]));
+  need(st,()=>s.keys.flatMap(k=>[!F[k].q1&&`Bấm “Xem đáp án” câu 1 của ${lab(k)}`,!F[k].q2&&`Bấm “Xem đáp án” câu 2 của ${lab(k)}`,!F[k].v&&`Bấm “▶ Xem cô mẫu” âm ${lab(k)}`,!F[k].r&&`Thu âm câu trả lời âm ${lab(k)}`]).concat(s.trace?s.trace.filter(l=>!TR[l]).map(l=>`Tô chữ ${l}`):[]));
   el.querySelectorAll('[data-k]').forEach(box=>{const k=box.dataset.k,T=D.SENT[k];
    box.querySelector('[data-q1]').onclick=guard(async()=>{box.querySelector('[data-a1]').textContent=T.s1;F[k].q1=1;check();await sayS1(k)});
    box.querySelector('[data-q2]').onclick=guard(async()=>{box.querySelector('[data-a2]').textContent=T.s2;F[k].q2=1;check();await sayS2(k)});
    box.querySelector('[data-snd]').onclick=guard(async()=>{for(let i=0;i<3;i++){await playSound(k);await sleep(380)}});
-   const t=VT[k],p=videoPlayer(box.querySelector('[data-vid]'),t[0],t[1],x=>{if(x>=t[1]-0.4){F[k].v=1;check()}});
-   box.querySelector('[data-mvp]').onclick=()=>p.seek(t[0],t[1],()=>{F[k].v=1;check()});
+   const t=VT[k],p=videoPlayer(box.querySelector('[data-vid]'),t[0],t[1],x=>{if(x>=t[0]+(t[1]-t[0])*0.5){F[k].v=1;check()}});
+   box.querySelector('[data-mvp]').onclick=()=>{F[k].v=1;check();p.seek(t[0],t[1],()=>{})};
    bindRec(box,()=>{F[k].r=1;check()})});
   if(s.trace)trace(el,l=>{TR[l]=1;check()})}};
 function trace(el,onStroke){let mode='dash';const cvs=[...el.querySelectorAll('canvas')];
@@ -416,10 +416,10 @@ S.video={icon:'🎬',name:'Video mẫu các âm đã học',req:()=>`Xem <b>hế
  r(el,s,d,st){const keys=D.ORDER.slice(0,D.ORDER.indexOf(s.upto)+1),a=VT._start,b=VT[s.upto][1],seen=new Set();
   el.innerHTML=`<div class="mv"><div data-v></div><div><div class="lvl" style="margin-top:0">Bấm âm để xem (${keys.length} âm) – ô đã xem có màu xanh</div><div class="sg">${keys.map(k=>`<button data-k="${k}" class="${VOW.has(k)?'v':''}">${lab(k)}</button>`).join('')}</div></div></div><div class="recbox" style="margin-top:12px"><b>🎥 Video em nói theo các âm, gửi lên Drive cho cô</b><div class="row" style="margin-top:6px"><label class="btn r" style="cursor:pointer">📤 Gửi video lên Drive<input type="file" accept="video/*" data-vup hidden></label> <span data-vst></span></div></div>`;
   {const vi=el.querySelector('[data-vup]');vi.onchange=()=>{const f=vi.files&&vi.files[0];if(!f)return;recUp(el,f,el.querySelector('[data-vst]'),null,'Video nói theo các âm');vi.value=''}}
-  const bs=[...el.querySelectorAll('.sg button')],mark=k=>{if(seen.has(k))return;seen.add(k);el.querySelector(`.sg [data-k="${k}"]`).style.borderColor='var(--ok)';if(!st.done&&seen.size===keys.length)result(st,el,[],0,0,`Em đã xem cô mẫu đủ ${keys.length} âm.`)};
+  const bs=[...el.querySelectorAll('.sg button')],mark=k=>{if(seen.has(k))return;seen.add(k);el.querySelector(`.sg [data-k="${k}"]`).style.borderColor='var(--ok)';if(!st.done&&seen.size>=Math.ceil(keys.length*0.7))result(st,el,[],0,0,`Em đã xem cô mẫu ${seen.size}/${keys.length} âm.`)};
   const p=videoPlayer(el.querySelector('[data-v]'),a,b,t=>{bs.forEach(x=>{const r=VT[x.dataset.k];const on=t>=r[0]&&t<r[1];x.classList.toggle('on',on);if(t>=r[1]-0.5&&t<r[1]+0.3)mark(x.dataset.k)})});
   bs.forEach(x=>x.onclick=()=>{const r=VT[x.dataset.k];p.seek(r[0],r[1],()=>mark(x.dataset.k))});
-  need(st,()=>[seen.size<keys.length&&`Xem hết video (còn ${keys.length-seen.size} âm chưa xem: ${keys.filter(k=>!seen.has(k)).map(lab).join(' ')})`])}};
+  need(st,()=>[seen.size<Math.ceil(keys.length*0.7)&&`Xem thêm ${Math.ceil(keys.length*0.7)-seen.size} âm nữa (bấm vào ô âm)`])}};
 S.review={icon:'🃏',name:'Thẻ ôn tập Group 6',req:()=>`Bấm <b>hết 18 thẻ</b> và đọc to theo: âm → từ đơn giản → từ khó. Cuối cùng <b>thu âm</b> em đọc cả 18 thẻ.`,todo:()=>'Đọc 18 thẻ ôn tập Group 6 + thu âm',
  r(el,s,d,st){const H=new Set();let rec=false;el.innerHTML=`<div class="rev">${s.cards.map(c=>`<button data-c="${c}">${lab(c)}${c==='th'?'<br><small>(this)</small>':c==='TH'?'<br><small>(thumb)</small>':''}</button>`).join('')}</div><div class="bl"></div>${recBox('Thu âm em đọc cả 18 thẻ')}`;
   const check=()=>{if(!st.done&&H.size===s.cards.length&&rec)result(st,el,[],0,0,'Em đã đọc 18 thẻ và thu âm.')};
@@ -442,7 +442,7 @@ const PREVIEW=!HM;
 
 function renderDay(){
   const day=D.W[WK][DY],secs=day.secs,el=$('#day'),aid=(CTX&&CTX.a)||`G6-W${WK+1}-D${DY+1}`,title=(CTX&&CTX.t)||`Phonics Group 6 – Tuần ${WK+1} · ${WD[DY]}: ${day.t}`;
-  const ST=secs.map(()=>({done:false,items:[],s:0,n:0,need:()=>[]})),me=LS.get('me',null);let shown=0;
+  const ST=secs.map((_,i)=>{const v=HM?LS.get('dn:'+aid+':'+i,null):null;return v?{done:true,old:true,items:v.items||[],s:v.s||0,n:v.n||0,msg:v.msg||'',key:aid+':'+i,need:()=>[]}:{done:false,items:[],s:0,n:0,key:aid+':'+i,need:()=>[]}}),me=LS.get('me',null);let shown=0;
   el.innerHTML=`<div class="crumb">Phonics Group 6 · Tuần ${WK+1} · ${WD[DY]}</div><h1>${esc(day.d)}</h1>
    <div class="who">${CTX?`<b>Tên của em:</b> <input value="${esc(CTX.n||'')}" readonly>`:`<label for="me"><b>Em là:</b></label><select id="me"><option value="">– Chọn tên em –</option>${STU.map(s=>`<option value="${s[0]}" ${me===s[0]?'selected':''}>${s[1]} (lớp ${s[2]})</option>`).join('')}</select>`}</div>
    <div class="todo"><b>📋 Hôm nay em có ${secs.length} việc:</b><ol>${secs.map(s=>`<li>${S[s.type].icon} ${esc(S[s.type].todo(s,day))}</li>`).join('')}</ol><span style="font-size:15px;color:var(--mut)">Làm <b>lần lượt</b> từng mục. Làm xong mục này mới mở được mục sau. Cuối cùng vào <b>📤 Nộp bài</b>.</span></div>
@@ -454,7 +454,7 @@ function renderDay(){
   const notice=(i,sec)=>{const host=sec||el.querySelector(`[data-sec="${i}"]`);host.querySelector('.notice')?.remove();const miss=ST[i].need();const n=document.createElement('div');n.className='notice';
     n.innerHTML=`⚠️ Em chưa làm xong mục ${i+1}. Em cần:<ul>${(miss.length?miss:['Làm hết các việc trong mục này']).map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`;host.querySelector('.nextb').before(n);n.scrollIntoView({behavior:'smooth',block:'center'})};
   const show=i=>{shown=i;el.querySelectorAll('[data-sec]').forEach(x=>x.hidden=+x.dataset.sec!==i);
-    if(i<secs.length&&!built[i]){built[i]=1;S[secs[i].type].r(el.querySelector(`[data-sec="${i}"] [data-body]`),secs[i],day,ST[i])}if(i===secs.length)subPanel();paintTabs();
+    if(i<secs.length&&!built[i]){built[i]=1;const bd=el.querySelector(`[data-sec="${i}"] [data-body]`);S[secs[i].type].r(bd,secs[i],day,ST[i]);if(ST[i].old){const nb=document.createElement('div');nb.className='resbox';nb.innerHTML=`<h4>✅ Em đã làm xong mục này lần trước${ST[i].n?` (đúng ${ST[i].s}/${ST[i].n})`:''}.</h4><div>Em có thể bấm <b>Tiếp</b> để sang mục sau, hoặc làm lại mục này nếu muốn.</div>`;bd.before(nb)}}if(i===secs.length)subPanel();paintTabs();
     const t=el.querySelector(`[data-tab="${i}"]`);if(t)t.scrollIntoView({block:'nearest',inline:'center'})};
   const tryGo=i=>{const u=unlocked();if(!PREVIEW&&i>u){show(u);notice(u);return}show(i);el.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})};
   el.querySelectorAll('[data-tab]').forEach(t=>t.onclick=()=>tryGo(+t.dataset.tab));
