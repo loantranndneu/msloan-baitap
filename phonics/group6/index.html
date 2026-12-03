@@ -202,11 +202,28 @@ async function blendAnim(word,box){const parts=split(word),tr=TRICKY.has(word.to
 
 /* thu âm – xong khi có bản thu hoặc em tick "đã đọc cho bố mẹ nghe" */
 function recBox(label){return `<div class="recbox"><div class="row"><b>🎤 ${label}</b></div><div class="row" style="margin-top:6px"><button class="btn r" data-rec>🎤 Bấm để thu âm</button><span data-out></span></div><label class="fb" data-fbw><input type="checkbox" data-fb> Nếu máy không thu âm được: em đọc to cho bố mẹ nghe rồi tick vào đây.</label></div>`}
+/* gửi bản thu âm của từng phần về Google Drive của cô (Apps Script) */
+const UP={url:"https://script.google.com/macros/s/AKfycbz02vaxnYlwF0mYW9enHTKJFaEDzxiPbE7VuhKo3XMqD6m_sXljEaoxvmS35Qfw0Z3q/exec",secret:"loan2026gui",max:30};
+function recStu(){if(CTX&&CTX.s)return {s:CTX.s,n:CTX.n,g:CTX.g};const me=($('#me')&&$('#me').value)||LS.get('me',null),x=STU.find(z=>z[0]===me);return x?{s:x[0],n:x[1],g:x[2]}:null}
+function recUp(root,bl,st){if(!st)return;const stu=recStu();if(!stu){st.innerHTML='<b style="color:#c0392b">Em chọn tên ở trên cùng rồi bấm 🎤 Thu lại để gửi cho cô nhé.</b>';return}
+  if(!bl.size){st.textContent='Bản thu trống, em bấm 🎤 Thu lại nhé.';return}
+  if(bl.size>UP.max*0.7*1048576){st.textContent='Bản thu dài quá, em thu lại ngắn hơn nhé.';return}
+  const c=CTX||{},lb=((root.querySelector('b')||{}).textContent||'thu âm').replace(/^🎤\s*/,'').trim(),mime=(bl.type||'audio/webm').split(';')[0],ext=/mp4|aac|m4a/.test(mime)?'m4a':/ogg/.test(mime)?'ogg':'webm',
+    aid=c.a||`G6-W${WK+1}-D${DY+1}`,title=c.t||`Phonics Group 6 – Tuần ${WK+1} · ${WD[DY]}`;
+  const send=()=>{st.innerHTML='⏳ Đang gửi cho cô…';const fr=new FileReader();fr.onload=()=>{
+    const p={secret:UP.secret,sid:stu.s,name:stu.n,grade:stu.g,week:c.w||String(WK+1),day:c.d||WD[DY],aid,title,type:c.y||'Bài chung',k:c.k||'',link:'',filename:'thu-am-'+lb.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/^thu am:?\s*/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'.'+ext,mime,data:String(fr.result).split(',')[1]||''};
+    const x=new XMLHttpRequest();x.open('POST',UP.url);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');x.timeout=180000;
+    const bad=m=>{st.innerHTML=`<b style="color:#c0392b">${m}</b> <button class="btn" data-reup style="padding:4px 12px;font-size:14px">🔁 Gửi lại</button>`;st.querySelector('[data-reup]').onclick=send};
+    x.onload=()=>{let r=null;try{r=JSON.parse(x.responseText)}catch(e){}if(x.status==200&&r&&(r.ok||r.error=='dup')){st.innerHTML='<b style="color:#1e8e3e">✅ Đã gửi cho cô</b>';
+        try{const E=c.e||GF.e,u=c.u||GF.u,f=new URLSearchParams();f.set(E.em,stu.n);f.set(E.lop,String(stu.g));f.set(E.bai,title);f.set(E.sk,'file');f.set(E.diem,'🎤 '+lb);f.set(E.ma,JSON.stringify({id:Math.random().toString(36).slice(2)+Date.now().toString(36),sid:stu.s,aid,k:c.k||'',t:Date.now(),w:c.w||String(WK+1),d:c.d||WD[DY],ty:c.y||'Bài chung'}));fetch(u,{method:'POST',mode:'no-cors',body:f}).catch(()=>{})}catch(e){}}
+      else bad(r&&r.error==='type'?'Trang Google của cô chưa nhận file âm thanh, em báo cô nhé.':'Chưa gửi được'+(r&&r.error?' ('+r.error+')':'')+'.')};
+    x.onerror=()=>bad('Mạng lỗi, chưa gửi được.');x.ontimeout=()=>bad('Mạng chậm quá, chưa gửi được.');x.send(JSON.stringify(p))};
+    fr.onerror=()=>bad0();fr.readAsDataURL(bl)};const bad0=()=>{st.textContent='Không đọc được bản thu, em bấm 🎤 Thu lại nhé.'};send()}
 function bindRec(root,onDone){const btn=root.querySelector('[data-rec]'),out=root.querySelector('[data-out]'),fbw=root.querySelector('[data-fbw]'),fb=root.querySelector('[data-fb]');let mr=null,ch=[];
   fb.onchange=()=>{if(fb.checked)onDone()};
   btn.onclick=async()=>{if(mr&&mr.state==='recording'){mr.stop();return}
     try{const st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st);ch=[];mr.ondataavailable=e=>ch.push(e.data);
-      mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());out.innerHTML=`<audio controls src="${URL.createObjectURL(new Blob(ch,{type:mr.mimeType}))}"></audio> <span class="recok">✔ Đã thu</span>`;btn.textContent='🎤 Thu lại';onDone()};
+      mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const bl=new Blob(ch,{type:mr.mimeType});out.innerHTML=`<audio controls src="${URL.createObjectURL(bl)}"></audio> <span class="recok">✔ Đã thu</span> <span data-upst></span>`;btn.textContent='🎤 Thu lại';onDone();recUp(root,bl,out.querySelector('[data-upst]'))};
       mr.start();btn.textContent='⏹ Bấm để dừng';out.textContent='🔴 Em đang đọc…'}catch(e){out.textContent='Máy chưa cho dùng micro. Em đọc to cho bố mẹ nghe rồi tick ô bên dưới nhé.'}}}
 
 /* karaoke: cô đọc chậm, chữ đỏ hiện dần */
