@@ -201,26 +201,26 @@ async function blendAnim(word,box){const parts=split(word),tr=TRICKY.has(word.to
   wd.style.opacity=1;await sleep(150);await say(word)}
 
 /* thu âm – xong khi có bản thu hoặc em tick "đã đọc cho bố mẹ nghe" */
-function recBox(label){return `<div class="recbox"><div class="row"><b>🎤 ${label}</b></div><div class="row" style="margin-top:6px"><button class="btn r" data-rec>🎤 Bấm để thu âm</button><span data-out></span></div><label class="fb" data-fbw><input type="checkbox" data-fb> Nếu máy không thu âm được: em đọc to cho bố mẹ nghe rồi tick vào đây.</label></div>`}
+function recBox(label){return `<div class="recbox"><div class="row"><b>🎤 ${label}</b></div><div class="row" style="margin-top:6px"><button class="btn r" data-rec>🎤 Bấm để thu âm</button><span data-out></span></div><div class="fb" data-fbw style="margin-top:10px">Nếu máy không thu âm được: em nhờ bố mẹ <b>quay video</b> em đọc, rồi bấm nút này gửi lên Drive cho cô 👉 <label class="btn w" style="cursor:pointer;padding:6px 14px">📤 Gửi video lên Drive<input type="file" accept="video/*,audio/*" data-fb hidden></label> <span data-fbst></span></div></div>`}
 /* gửi bản thu âm của từng phần về Google Drive của cô (Apps Script) */
 const UP={url:"https://script.google.com/macros/s/AKfycbz02vaxnYlwF0mYW9enHTKJFaEDzxiPbE7VuhKo3XMqD6m_sXljEaoxvmS35Qfw0Z3q/exec",secret:"loan2026gui",max:30};
 function recStu(){if(CTX&&CTX.s)return {s:CTX.s,n:CTX.n,g:CTX.g};const me=($('#me')&&$('#me').value)||LS.get('me',null),x=STU.find(z=>z[0]===me);return x?{s:x[0],n:x[1],g:x[2]}:null}
-function recUp(root,bl,st){if(!st)return;const stu=recStu();if(!stu){st.innerHTML='<b style="color:#c0392b">Em chọn tên ở trên cùng rồi bấm 🎤 Thu lại để gửi cho cô nhé.</b>';return}
+function upCount(aid){const n=LS.get('upn:'+aid,0)+1;LS.set('upn:'+aid,n);try{const c=document.querySelector('[data-ck="v"]');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change'))}}catch(e){}}
+function recUp(root,bl,st,ok,lb0){if(!st)return;const stu=recStu();if(!stu){st.innerHTML='<b style="color:#c0392b">Em chọn tên ở trên cùng rồi bấm 🎤 Thu lại để gửi cho cô nhé.</b>';return}
   if(!bl.size){st.textContent='Bản thu trống, em bấm 🎤 Thu lại nhé.';return}
-  if(bl.size>UP.max*0.7*1048576){st.textContent='Bản thu dài quá, em thu lại ngắn hơn nhé.';return}
-  const c=CTX||{},lb=((root.querySelector('b')||{}).textContent||'thu âm').replace(/^🎤\s*/,'').trim(),mime=(bl.type||'audio/webm').split(';')[0],ext=/mp4|aac|m4a/.test(mime)?'m4a':/ogg/.test(mime)?'ogg':'webm',
+  if(bl.size>UP.max*0.7*1048576){st.innerHTML='<b style="color:#c0392b">File lớn quá (trên '+Math.round(UP.max*0.7)+' MB). Em quay video ngắn hơn nhé.</b>';return}
+  const c=CTX||{},lb=lb0||((root.querySelector('b')||{}).textContent||'thu âm').replace(/^🎤\s*/,'').trim(),mime=(bl.type||'audio/webm').split(';')[0],ext=(bl.name&&/\.([a-z0-9]{2,5})$/i.test(bl.name))?bl.name.split('.').pop().toLowerCase():/mp4|aac|m4a/.test(mime)?'m4a':/ogg/.test(mime)?'ogg':/jpe?g/.test(mime)?'jpg':/png/.test(mime)?'png':'webm',
     aid=c.a||`G6-W${WK+1}-D${DY+1}`,title=c.t||`Phonics Group 6 – Tuần ${WK+1} · ${WD[DY]}`;
   const send=()=>{st.innerHTML='⏳ Đang gửi cho cô…';const fr=new FileReader();fr.onload=()=>{
-    const p={secret:UP.secret,sid:stu.s,name:stu.n,grade:stu.g,week:c.w||String(WK+1),day:c.d||WD[DY],aid,title,type:c.y||'Bài chung',k:c.k||'',link:'',filename:'thu-am-'+lb.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/^thu am:?\s*/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'.'+ext,mime,data:String(fr.result).split(',')[1]||''};
+    const p={secret:UP.secret,sid:stu.s,name:stu.n,grade:stu.g,week:c.w||String(WK+1),day:c.d||WD[DY],aid,title,type:c.y||'Bài chung',k:c.k||'',link:'',filename:(/^image|^video/.test(mime)?(/^image/.test(mime)?'anh-':'video-'):'thu-am-')+lb.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/^(thu am|video|anh ket qua):?\s*/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'.'+ext,mime,data:String(fr.result).split(',')[1]||''};
     const x=new XMLHttpRequest();x.open('POST',UP.url);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');x.timeout=180000;
     const bad=m=>{st.innerHTML=`<b style="color:#c0392b">${m}</b> <button class="btn" data-reup style="padding:4px 12px;font-size:14px">🔁 Gửi lại</button>`;st.querySelector('[data-reup]').onclick=send};
-    x.onload=()=>{let r=null;try{r=JSON.parse(x.responseText)}catch(e){}if(x.status==200&&r&&(r.ok||r.error=='dup')){st.innerHTML='<b style="color:#1e8e3e">✅ Đã gửi cho cô</b>';
-        try{const E=c.e||GF.e,u=c.u||GF.u,f=new URLSearchParams();f.set(E.em,stu.n);f.set(E.lop,String(stu.g));f.set(E.bai,title);f.set(E.sk,'file');f.set(E.diem,'🎤 '+lb);f.set(E.ma,JSON.stringify({id:Math.random().toString(36).slice(2)+Date.now().toString(36),sid:stu.s,aid,k:c.k||'',t:Date.now(),w:c.w||String(WK+1),d:c.d||WD[DY],ty:c.y||'Bài chung'}));fetch(u,{method:'POST',mode:'no-cors',body:f}).catch(()=>{})}catch(e){}}
+    x.onload=()=>{let r=null;try{r=JSON.parse(x.responseText)}catch(e){}if(x.status==200&&r&&(r.ok||r.error=='dup')){st.innerHTML='<b style="color:#1e8e3e">✅ Đã gửi lên Drive cho cô</b>';upCount(aid);try{ok&&ok()}catch(e){}}
       else bad(r&&r.error==='type'?'Trang Google của cô chưa nhận file âm thanh, em báo cô nhé.':'Chưa gửi được'+(r&&r.error?' ('+r.error+')':'')+'.')};
     x.onerror=()=>bad('Mạng lỗi, chưa gửi được.');x.ontimeout=()=>bad('Mạng chậm quá, chưa gửi được.');x.send(JSON.stringify(p))};
     fr.onerror=()=>bad0();fr.readAsDataURL(bl)};const bad0=()=>{st.textContent='Không đọc được bản thu, em bấm 🎤 Thu lại nhé.'};send()}
 function bindRec(root,onDone){const btn=root.querySelector('[data-rec]'),out=root.querySelector('[data-out]'),fbw=root.querySelector('[data-fbw]'),fb=root.querySelector('[data-fb]');let mr=null,ch=[];
-  fb.onchange=()=>{if(fb.checked)onDone()};
+  fb.onchange=()=>{const f=fb.files&&fb.files[0];if(!f)return;recUp(root,f,root.querySelector('[data-fbst]'),onDone,'Video: '+((root.querySelector('b')||{}).textContent||'').replace(/^🎤\s*/,'').trim());fb.value=''};
   btn.onclick=async()=>{if(mr&&mr.state==='recording'){mr.stop();return}
     try{const st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st);ch=[];mr.ondataavailable=e=>ch.push(e.data);
       mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const bl=new Blob(ch,{type:mr.mimeType});out.innerHTML=`<audio controls src="${URL.createObjectURL(bl)}"></audio> <span class="recok">✔ Đã thu</span> <span data-upst></span>`;btn.textContent='🎤 Thu lại';onDone();recUp(root,bl,out.querySelector('[data-upst]'))};
@@ -369,14 +369,14 @@ function questions(host,qs,onAll){host.innerHTML=`<div class="lvl">❓ Trả l�
   host.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q,x=qs[qi],ok=+b.dataset.a===x.c;b.classList.add(ok?'right':'wrong');if(first[qi]===undefined)first[qi]={ok,a:x.a[+b.dataset.a]};if(ok)host.querySelectorAll(`[data-q="${qi}"]`).forEach(z=>z.disabled=true);
     if(Object.keys(first).length===qs.length&&qs.every((_,i)=>host.querySelector(`[data-q="${i}"].right`)))onAll(qs.map((x,i)=>({q:'Câu '+(i+1)+': '+x.q,ok:first[i].ok,a:first[i].a})))});
   return()=>qs.length-Object.keys(first).length}
-S.read={icon:'📖',name:'Đọc đoạn văn',req:()=>`Bấm <b>🔊 Nghe cô đọc</b> và <b>nhìn theo chữ đỏ</b>. Sau đó <b>tự đọc to 2 lần</b> (từ nào khó thì bấm vào để nghe), rồi <b>thu âm</b> em đọc. <b>Quay video gửi nhóm Zalo lớp</b>. Trả lời hết câu hỏi.`,
+S.read={icon:'📖',name:'Đọc đoạn văn',req:()=>`Bấm <b>🔊 Nghe cô đọc</b> và <b>nhìn theo chữ đỏ</b>. Sau đó <b>tự đọc to 2 lần</b> (từ nào khó thì bấm vào để nghe), rồi <b>thu âm</b> em đọc. Bản thu âm <b>tự gửi lên Drive</b> cho cô. Trả lời hết câu hỏi.`,
  todo:()=>`Đọc đoạn văn + thu âm + trả lời câu hỏi`,
  r(el,s,d,st){let heard=false,rec=false,qi=null;el.innerHTML=`<div class="para">${karaHTML(s.r.text)}</div><div class="row" style="margin-top:10px"><button class="btn" data-all>🔊 Nghe cô đọc (chậm)</button></div>${recBox('Thu âm em đọc cả đoạn văn')}<div data-qs></div>`;
   const pa=el.querySelector('.para');bindWords(pa);const check=()=>{if(!st.done&&heard&&rec&&qi)result(st,el,qi,qi.filter(x=>x.ok).length,qi.length)};
   el.querySelector('[data-all]').onclick=guard(async()=>{if(await karaoke(pa,s.r.text)){heard=true;check()}});bindRec(el.querySelector('.recbox'),()=>{rec=true;check()});
   const left=questions(el.querySelector('[data-qs]'),s.r.q,r=>{qi=r;check()});
   need(st,()=>[!heard&&'Nghe cô đọc hết đoạn văn (nhìn chữ đỏ)',!rec&&'Thu âm em đọc đoạn văn',!qi&&'Trả lời đúng hết các câu hỏi'])}};
-S.story={icon:'📚',name:'Đọc truyện',req:()=>`Đọc <b>từng trang</b>: bấm <b>🔊 Nghe cô đọc</b>, nhìn theo <b>chữ đỏ</b>, rồi <b>tự đọc to</b>. Đọc <b>hết các trang</b>, <b>thu âm</b> em đọc cả truyện và <b>trả lời hết câu hỏi</b>. Quay video gửi nhóm Zalo lớp.`,
+S.story={icon:'📚',name:'Đọc truyện',req:()=>`Đọc <b>từng trang</b>: bấm <b>🔊 Nghe cô đọc</b>, nhìn theo <b>chữ đỏ</b>, rồi <b>tự đọc to</b>. Đọc <b>hết các trang</b>, <b>thu âm</b> em đọc cả truyện và <b>trả lời hết câu hỏi</b>. Bản thu âm tự gửi lên Drive cho cô.`,
  todo:s=>`Đọc truyện “${s.s.title}” + thu âm + câu hỏi`,
  r(el,s,d,st){const T=s.s;let p=0,rec=false,qi=null;const seen=new Set([0]),tot=T.pages.length;
   el.innerHTML=`<div class="row" style="justify-content:space-between"><b style="font-size:20px">${esc(T.title)} ${'⭐'.repeat(T.stars)}</b><span class="prog" data-pn></span></div><div class="para" data-pg style="min-height:130px;margin-top:8px"></div><div class="row" style="margin-top:10px;justify-content:space-between"><button class="btn w" data-prev>◀ Trang trước</button><button class="btn" data-all>🔊 Nghe cô đọc (chậm)</button><button class="btn w" data-next>Trang sau ▶</button></div>${recBox('Thu âm em đọc cả truyện')}<div data-qs></div>`;
@@ -386,7 +386,7 @@ S.story={icon:'📚',name:'Đọc truyện',req:()=>`Đọc <b>từng trang</b>:
   el.querySelector('[data-all]').onclick=guard(()=>karaoke(pg,T.pages[p]));render();bindRec(el.querySelector('.recbox'),()=>{rec=true;check()});
   questions(el.querySelector('[data-qs]'),T.q,r=>{qi=r;check()});
   need(st,()=>[seen.size<tot&&`Đọc hết các trang (em mới đọc ${seen.size}/${tot} trang)`,!rec&&'Thu âm em đọc cả truyện',!qi&&'Trả lời đúng hết các câu hỏi'])}};
-S.book={icon:'📕',name:'Sách của tuần',req:s=>`Đọc sách <b>${esc(D.BOOKS[s.b].title)}</b> – <b>${esc(s.part)}</b>. Ở <b>mỗi trang</b>: nhìn tranh, bấm <b>🔊 Nghe cô đọc</b> và nhìn theo <b>chữ đỏ</b>, rồi <b>tự đọc to</b>. Đọc <b>hết các trang</b>, rồi <b>thu âm</b> em đọc${s.q?' cả cuốn sách và <b>trả lời hết câu hỏi</b>':' phần này'}. Quay video gửi nhóm Zalo lớp.`,
+S.book={icon:'📕',name:'Sách của tuần',req:s=>`Đọc sách <b>${esc(D.BOOKS[s.b].title)}</b> – <b>${esc(s.part)}</b>. Ở <b>mỗi trang</b>: nhìn tranh, bấm <b>🔊 Nghe cô đọc</b> và nhìn theo <b>chữ đỏ</b>, rồi <b>tự đọc to</b>. Đọc <b>hết các trang</b>, rồi <b>thu âm</b> em đọc${s.q?' cả cuốn sách và <b>trả lời hết câu hỏi</b>':' phần này'}. Bản thu âm tự gửi lên Drive cho cô.`,
  todo:s=>`Sách của tuần “${D.BOOKS[s.b].title}” – ${s.part}`,
  r(el,s,d,st){const B=D.BOOKS[s.b],pages=B.pages.slice(s.from,s.to),tot=pages.length;let p=0,rec=false,qi=s.q?null:[];const seen=new Set([0]);
   el.innerHTML=`<div class="bcover"><img src="data:image/jpeg;base64,${BIMG[B.cover]}" alt="Bìa sách"><div><b style="font-size:22px">📕 ${esc(B.title)}</b><div>${esc(s.part)} · ${tot} trang</div><div class="credit">${esc(B.credit)}</div></div></div>
@@ -411,10 +411,11 @@ S.dict={icon:'✏️',name:'Nghe – viết',req:()=>`Với mỗi từ: bấm <b
     if(ok){R[w]={q:w,ok:t===1,a:first,fin:1};res.innerHTML='<span class="good">✔ Đúng rồi!</span>';inp.style.borderColor='var(--ok)'}
     else if(t>=2){R[w]={q:w,ok:false,a:first,fin:1};res.innerHTML=`<span class="bad">Đáp án: ${esc(w)}</span>`}else res.innerHTML='<span class="bad">Nghe từng âm và thử lại nhé!</span>';check()};
     r.querySelector('[data-chk]').onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()}})}};
-S.video={icon:'🎬',name:'Video mẫu các âm đã học',req:()=>`Xem <b>hết video</b> cô mẫu (hoặc bấm <b>từng ô âm</b> để xem). Với mỗi âm, em nói theo: <b>“It is the letter… It makes the … sound.”</b> và làm hành động. <b>Bố mẹ quay video em đọc gửi nhóm Zalo lớp</b>.`,
+S.video={icon:'🎬',name:'Video mẫu các âm đã học',req:()=>`Xem <b>hết video</b> cô mẫu (hoặc bấm <b>từng ô âm</b> để xem). Với mỗi âm, em nói theo: <b>“It is the letter… It makes the … sound.”</b> và làm hành động. Bố mẹ <b>quay video</b> em nói theo, rồi bấm <b>📤 Gửi video lên Drive</b> ngay bên dưới.`,
  todo:()=>'Xem video mẫu, nói letter name + letter sound tất cả âm đã học',
  r(el,s,d,st){const keys=D.ORDER.slice(0,D.ORDER.indexOf(s.upto)+1),a=VT._start,b=VT[s.upto][1],seen=new Set();
-  el.innerHTML=`<div class="mv"><div data-v></div><div><div class="lvl" style="margin-top:0">Bấm âm để xem (${keys.length} âm) – ô đã xem có màu xanh</div><div class="sg">${keys.map(k=>`<button data-k="${k}" class="${VOW.has(k)?'v':''}">${lab(k)}</button>`).join('')}</div></div></div>`;
+  el.innerHTML=`<div class="mv"><div data-v></div><div><div class="lvl" style="margin-top:0">Bấm âm để xem (${keys.length} âm) – ô đã xem có màu xanh</div><div class="sg">${keys.map(k=>`<button data-k="${k}" class="${VOW.has(k)?'v':''}">${lab(k)}</button>`).join('')}</div></div></div><div class="recbox" style="margin-top:12px"><b>🎥 Video em nói theo các âm, gửi lên Drive cho cô</b><div class="row" style="margin-top:6px"><label class="btn r" style="cursor:pointer">📤 Gửi video lên Drive<input type="file" accept="video/*" data-vup hidden></label> <span data-vst></span></div></div>`;
+  {const vi=el.querySelector('[data-vup]');vi.onchange=()=>{const f=vi.files&&vi.files[0];if(!f)return;recUp(el,f,el.querySelector('[data-vst]'),null,'Video nói theo các âm');vi.value=''}}
   const bs=[...el.querySelectorAll('.sg button')],mark=k=>{if(seen.has(k))return;seen.add(k);el.querySelector(`.sg [data-k="${k}"]`).style.borderColor='var(--ok)';if(!st.done&&seen.size===keys.length)result(st,el,[],0,0,`Em đã xem cô mẫu đủ ${keys.length} âm.`)};
   const p=videoPlayer(el.querySelector('[data-v]'),a,b,t=>{bs.forEach(x=>{const r=VT[x.dataset.k];const on=t>=r[0]&&t<r[1];x.classList.toggle('on',on);if(t>=r[1]-0.5&&t<r[1]+0.3)mark(x.dataset.k)})});
   bs.forEach(x=>x.onclick=()=>{const r=VT[x.dataset.k];p.seek(r[0],r[1],()=>mark(x.dataset.k))});
@@ -425,7 +426,8 @@ S.review={icon:'🃏',name:'Thẻ ôn tập Group 6',req:()=>`Bấm <b>hết 18 
   const box=el.querySelector('.bl');el.querySelectorAll('[data-c]').forEach(b=>b.onclick=guard(async()=>{const c=b.dataset.c;b.style.borderColor='var(--ok)';H.add(c);if(D.SOUNDS[c])await playSound(c);else await blendAnim(c,box);check()}));
   bindRec(el.querySelector('.recbox'),()=>{rec=true;check()});need(st,()=>[H.size<s.cards.length&&`Bấm hết các thẻ (còn ${s.cards.length-H.size} thẻ)`,!rec&&'Thu âm em đọc cả 18 thẻ'])}};
 S.quiz={icon:'📝',name:'Quiz',req:()=>`Bấm nút đỏ để <b>làm bài quiz</b> trên Wayground (Quizizz). Làm xong quay lại đây tick ô <b>“Em đã làm xong quiz”</b>.`,todo:(s,d)=>d.quiz[0],
- r(el,s,d,st){let op=false;el.innerHTML=`<div class="links"><a href="${esc(d.quiz[1])}" target="_blank" rel="noopener" data-l>📝 ${esc(d.quiz[0])}</a></div><label class="ck" style="margin-top:12px"><input type="checkbox" data-c> Em đã làm xong quiz</label>`;
+ r(el,s,d,st){let op=false;el.innerHTML=`<div class="links"><a href="${esc(d.quiz[1])}" target="_blank" rel="noopener" data-l>📝 ${esc(d.quiz[0])}</a></div><label class="ck" style="margin-top:12px"><input type="checkbox" data-c> Em đã làm xong quiz</label><div class="recbox" style="margin-top:10px"><b>📸 Chụp màn hình kết quả quiz, gửi lên Drive cho cô</b><div class="row" style="margin-top:6px"><label class="btn r" style="cursor:pointer">📤 Gửi ảnh lên Drive<input type="file" accept="image/*" data-qimg hidden></label> <span data-qst></span></div></div>`;
+  {const qi=el.querySelector('[data-qimg]');qi.onchange=()=>{const f=qi.files&&qi.files[0];if(!f)return;recUp(el,f,el.querySelector('[data-qst]'),null,'Ảnh kết quả quiz');qi.value=''}}
   el.querySelector('[data-l]').onclick=()=>{op=true};el.querySelector('[data-c]').onchange=e=>{if(e.target.checked&&!op){e.target.checked=false;toast('Em bấm nút đỏ để làm quiz trước nhé!');return}if(e.target.checked&&!st.done)result(st,el,[],0,0,'Em đã làm quiz.')};
   need(st,()=>[!op&&'Bấm nút đỏ để làm quiz','Tick ô “Em đã làm xong quiz”'])}};
 
@@ -446,7 +448,7 @@ function renderDay(){
    <div class="todo"><b>📋 Hôm nay em có ${secs.length} việc:</b><ol>${secs.map(s=>`<li>${S[s.type].icon} ${esc(S[s.type].todo(s,day))}</li>`).join('')}</ol><span style="font-size:15px;color:var(--mut)">Làm <b>lần lượt</b> từng mục. Làm xong mục này mới mở được mục sau. Cuối cùng vào <b>📤 Nộp bài</b>.</span></div>
    <div class="tabs" role="tablist">${secs.map((s,i)=>`<button class="tab" style="--c:${COL[i%8]}" data-tab="${i}">${i+1}. ${S[s.type].icon} ${esc(S[s.type].name)}</button>`).join('')}<button class="tab" style="--c:#e8524a" data-tab="${secs.length}">${secs.length+1}. 📤 Nộp bài</button></div>
    ${secs.map((s,i)=>`<section class="sec" style="--c:${COL[i%8]}" data-sec="${i}" hidden><h2><span class="num">${i+1}</span>${S[s.type].icon} ${esc(S[s.type].name)}</h2>${REQ(S[s.type].req(s,day))}<div data-body></div><div class="live" data-live></div><div class="nextb"><button class="btn" style="background:${COL[(i+1)%8]}" data-go="${i+1}">Tiếp: ${i+1<secs.length?esc(S[secs[i+1].type].name):'📤 Nộp bài'} →</button></div></section>`).join('')}
-   <section class="sec" style="--c:#e8524a" data-sec="${secs.length}" hidden><h2><span class="num">${secs.length+1}</span>📤 Nộp bài</h2>${REQ('Xem lại kết quả từng mục, <b>tick vào từng ô</b>, rồi bấm <b>NỘP BÀI</b>. Sau đó <b>sao chép kết quả gửi lên nhóm Zalo</b> cho cô.')}<div data-sub></div></section>`;
+   <section class="sec" style="--c:#e8524a" data-sec="${secs.length}" hidden><h2><span class="num">${secs.length+1}</span>📤 Nộp bài</h2>${REQ('Xem lại kết quả từng mục, <b>tick vào từng ô</b>, rồi bấm <b>NỘP BÀI</b>. Kết quả tự gửi về bảng của cô.')}<div data-sub></div></section>`;
   const built={},unlocked=()=>{let u=0;while(u<secs.length&&ST[u].done)u++;return PREVIEW?secs.length:u};
   const paintTabs=()=>{const u=unlocked();el.querySelectorAll('[data-tab]').forEach(t=>{const i=+t.dataset.tab;t.classList.toggle('on',i===shown);t.classList.toggle('dn',i<secs.length&&ST[i].done);t.classList.toggle('lock',!PREVIEW&&i>u)})};
   const notice=(i,sec)=>{const host=sec||el.querySelector(`[data-sec="${i}"]`);host.querySelector('.notice')?.remove();const miss=ST[i].need();const n=document.createElement('div');n.className='notice';
@@ -465,7 +467,7 @@ function renderDay(){
     const items=secs.map(s=>S[s.type].todo(s,day));
     host.innerHTML=`<div class="lvl" style="margin-top:0">📊 Kết quả từng mục</div><table class="sumt">${secs.map((s,i)=>{const x=ST[i],wr=x.items.filter(y=>y.ok===false);return `<tr><td>${i+1}. ${S[s.type].icon} ${esc(S[s.type].name)}${wr.length?`<div style="font-size:14px;color:#991b1b">Sai: ${wr.map(y=>esc(y.q.replace(/^Câu \d+: /,''))+(y.a?' → em chọn '+esc(y.a):'')).join(' · ')}</div>`:''}</td><td>${!x.done?'<span class="bad">chưa xong</span>':x.n?`${x.s}/${x.n}`:'<span class="good">✅ xong</span>'}</td></tr>`}).join('')}<tr><td><b>🎯 Tổng điểm trò chơi và câu hỏi</b></td><td>${tot.s}/${tot.n}</td></tr></table>
      <div class="lvl">✅ Tick từng việc em đã làm</div>${items.map((t,i)=>`<label class="ck ${ck[i]?'on':''} ${ST[i].done?'':'dis'}"><input type="checkbox" data-ck="${i}" ${ck[i]&&ST[i].done?'checked':''} ${ST[i].done?'':'disabled'}><span>${i+1}. ${S[secs[i].type].icon} ${esc(t)}</span></label>`).join('')}
-     <label class="ck ${ck.v?'on':''}"><input type="checkbox" data-ck="v" ${ck.v?'checked':''}><span>📹 Em đã quay video đọc và gửi vào nhóm Zalo lớp</span></label>
+     <label class="ck ${ck.v?'on':''}"><input type="checkbox" data-ck="v" ${ck.v?'checked':''}><span>📤 Em đã gửi bản thu âm / video / ảnh lên Drive cho cô${LS.get('upn:'+aid,0)?` (đã gửi ${LS.get('upn:'+aid,0)} file)`:''}</span></label>
      <div data-warn></div><button class="bigbtn" data-submit>${done0?'✅ Em đã nộp bài (bấm để xem lại kết quả)':'📤 NỘP BÀI'}</button>`;
     host.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{const o=LS.get('ck:'+aid,{});o[c.dataset.ck]=c.checked;LS.set('ck:'+aid,o);c.closest('.ck').classList.toggle('on',c.checked)});
     host.querySelector('[data-submit]').onclick=()=>{const o=LS.get('ck:'+aid,{}),w=host.querySelector('[data-warn]'),me=stu();w.innerHTML='';
@@ -474,8 +476,8 @@ function renderDay(){
       const nd=secs.map((_,i)=>i).filter(i=>!ST[i].done);if(nd.length){w.innerHTML=`<div class="notice">⚠️ Em còn mục chưa làm xong: ${nd.map(i=>i+1).join(', ')}. Em quay lại làm cho xong nhé!</div>`;return}
       const miss=items.map((_,i)=>i).filter(i=>!o[i]);if(miss.length){w.innerHTML=`<div class="notice">⚠️ Em chưa tick ô: ${miss.map(i=>i+1).join(', ')}.</div>`;return}
       const lines=secs.map((_,i)=>secLine(i));
-      const txt=`📚 BTVN Phonics Group 6 – Tuần ${WK+1} · ${WD[DY]}\n📌 ${day.d}\n👤 Em: ${me.n} (lớp ${me.g})\n\n${lines.join('\n')}\n\n🎯 Tổng điểm trò chơi và câu hỏi: ${tot.s}/${tot.n}\n📹 Video đọc: ${o.v?'em đã gửi':'em gửi kèm bên dưới'}\n🕒 Nộp lúc: ${new Date().toLocaleString('vi-VN')}`;
-      const r=submit({stu:me,aid,title,s:tot.s,t:tot.n,note:lines.join(' · ')+(o.v?' · đã gửi video':' · chưa gửi video')});
+      const txt=`📚 BTVN Phonics Group 6 – Tuần ${WK+1} · ${WD[DY]}\n📌 ${day.d}\n👤 Em: ${me.n} (lớp ${me.g})\n\n${lines.join('\n')}\n\n🎯 Tổng điểm trò chơi và câu hỏi: ${tot.s}/${tot.n}\n📤 Gửi lên Drive: ${LS.get('upn:'+aid,0)?LS.get('upn:'+aid,0)+' file':'chưa gửi'}\n🕒 Nộp lúc: ${new Date().toLocaleString('vi-VN')}`;
+      const r=submit({stu:me,aid,title,s:tot.s,t:tot.n,nf:LS.get('upn:'+aid,0),note:lines.join(' · ')+(LS.get('upn:'+aid,0)?' · đã gửi '+LS.get('upn:'+aid,0)+' file lên Drive':' · chưa gửi file')});
       LS.set('sub:'+aid,{t:Date.now(),txt,r});subPanel();modal(txt,r)}}
   function modal(txt,r){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div role="dialog" aria-modal="true"><h2 style="margin:0 0 6px;color:var(--ok)">🎉 Em đã nộp bài!</h2><p style="margin:0 0 8px">${r==='err'?'⚠️ Chưa gửi được kết quả lên bảng của cô. Em vẫn sao chép và gửi Zalo nhé.':'Kết quả đã gửi về bảng của cô. Em <b>sao chép</b> rồi <b>dán vào nhóm Zalo lớp</b> gửi cô nhé.'}</p><pre data-t>${esc(txt)}</pre><div class="row"><button class="btn r" data-copy>📋 Sao chép kết quả</button><button class="btn w" data-close>Đóng</button>${CTX&&CTX.b?`<a class="btn w" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(CTX.b)}">⬅ Về Sổ tay</a>`:''}</div><div data-m style="margin-top:6px;font-weight:700"></div></div>`;
     document.body.appendChild(m);m.querySelector('[data-close]').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
@@ -488,7 +490,9 @@ function renderDay(){
 function submit(o){try{const c=CTX||{},E=c.e||GF.e,u=c.u||GF.u,f=new URLSearchParams();
   f.set(E.em,o.stu.n);f.set(E.lop,String(o.stu.g));f.set(E.bai,o.title);f.set(E.sk,c.up?'score':'submit');f.set(E.diem,o.s+' trên '+o.t+(o.note?' · '+o.note:''));
   f.set(E.ma,JSON.stringify({id:Math.random().toString(36).slice(2)+Date.now().toString(36),sid:o.stu.s,aid:o.aid,k:c.k||'',t:Date.now(),w:c.w||String(WK+1),d:c.d||WD[DY],ty:c.y||'Bài chung',s:o.s,n:o.t}));
-  fetch(u,{method:'POST',mode:'no-cors',body:f}).catch(()=>{});return 'sent'}catch(e){return 'err'}}
+  fetch(u,{method:'POST',mode:'no-cors',body:f}).catch(()=>{});
+  if(o.nf&&c.up){const g=new URLSearchParams(f);g.set(E.sk,'file');g.set(E.diem,'📤 đã gửi '+o.nf+' file lên Drive');g.set(E.ma,JSON.stringify({id:Math.random().toString(36).slice(2)+Date.now().toString(36)+'f',sid:o.stu.s,aid:o.aid,k:c.k||'',t:Date.now()+1,w:c.w||String(WK+1),d:c.d||WD[DY],ty:c.y||'Bài chung'}));setTimeout(()=>fetch(u,{method:'POST',mode:'no-cors',body:g}).catch(()=>{}),800)}
+  return 'sent'}catch(e){return 'err'}}
 
 if(PREVIEW){const pv=$('#pv');pv.innerHTML=`<div class="preview"><b>👩‍🏫 Cô xem trước:</b> <select id="pw">${[0,1].map(w=>`<option value="${w}" ${w==WK?'selected':''}>Tuần ${w+1}</option>`).join('')}</select> <select id="pd">${WD.map((d,i)=>`<option value="${i}" ${i==DY?'selected':''}>${d} – ${esc(D.W[WK][i].t)}</option>`).join('')}</select> <span style="color:var(--mut);font-size:14px">Chế độ xem trước mở hết các mục. Học sinh mở từ Sổ tay phải làm xong từng mục mới qua mục sau.</span></div>`;
   const ch=()=>{WK=+$('#pw').value;DY=+$('#pd').value;LS.set('wk',WK);LS.set('dy',DY);$('#pd').innerHTML=WD.map((d,i)=>`<option value="${i}" ${i==DY?'selected':''}>${d} – ${esc(D.W[WK][i].t)}</option>`).join('');renderDay()};
