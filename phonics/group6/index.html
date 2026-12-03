@@ -201,15 +201,38 @@ async function blendAnim(word,box){const parts=split(word),tr=TRICKY.has(word.to
   wd.style.opacity=1;await sleep(150);await say(word)}
 
 /* thu âm – xong khi có bản thu hoặc em tick "đã đọc cho bố mẹ nghe" */
-function recBox(label){return `<div class="recbox"><div class="row"><b>🎤 ${label}</b></div><div class="row" style="margin-top:6px"><button class="btn r" data-rec>🎤 Bấm để thu âm</button><span data-out></span></div><div class="fb" data-fbw style="margin-top:10px">Nếu máy không thu âm được: em nhờ bố mẹ <b>quay video</b> em đọc, rồi bấm nút này gửi lên Drive cho cô 👉 <label class="btn w" style="cursor:pointer;padding:6px 14px">📤 Gửi video lên Drive<input type="file" accept="video/*,audio/*" data-fb hidden></label> <span data-fbst></span></div></div>`}
+function recBox(label){return `<div class="recbox"><div class="row"><b>🎤 ${label}</b></div><div class="row" style="margin-top:6px"><button class="btn r" data-rec>🎤 Bấm để thu âm</button><span data-out></span></div><div class="fb" data-fbw style="margin-top:10px">Nếu máy không thu âm được: em nhờ bố mẹ <b>quay video ngắn (dưới 2 phút)</b> em đọc, rồi bấm nút này gửi lên Drive cho cô 👉 <label class="btn w" style="cursor:pointer;padding:6px 14px">📤 Gửi video lên Drive<input type="file" accept="video/*,audio/*" data-fb hidden></label> <span data-fbst></span></div></div>`}
 /* gửi bản thu âm của từng phần về Google Drive của cô (Apps Script) */
 const UP={url:"https://script.google.com/macros/s/AKfycbz02vaxnYlwF0mYW9enHTKJFaEDzxiPbE7VuhKo3XMqD6m_sXljEaoxvmS35Qfw0Z3q/exec",secret:"loan2026gui",max:30};
 function recStu(){if(CTX&&CTX.s)return {s:CTX.s,n:CTX.n,g:CTX.g};const me=($('#me')&&$('#me').value)||LS.get('me',null),x=STU.find(z=>z[0]===me);return x?{s:x[0],n:x[1],g:x[2]}:null}
+/* nén video ngay trên máy em (thu nhỏ còn 480p, chạy bằng thời gian video) */
+function vShrink(f,maxMB,onP){return new Promise((res,rej)=>{
+ const ok=(()=>{try{return !!(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream)}catch(e){return false}})();if(!ok)return rej(new Error('Máy này chưa nén được video.'));
+ const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=URL.createObjectURL(f);v.style.cssText='position:fixed;left:-9999px;top:0;width:4px;height:4px;opacity:0;pointer-events:none';document.body.appendChild(v);
+ let ac=null,dst=null,done=false,rec=null,wl=null;
+ const clean=()=>{done=true;try{rec&&rec.state!='inactive'&&rec.stop()}catch(e){}try{v.pause()}catch(e){}try{URL.revokeObjectURL(v.src)}catch(e){}try{v.remove()}catch(e){}try{ac&&ac.close()}catch(e){}try{wl&&wl.release()}catch(e){}};
+ const fail=m=>{if(done)return;clean();rej(new Error(m))};
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){ac=new AC();const s=ac.createMediaElementSource(v);dst=ac.createMediaStreamDestination();s.connect(dst);ac.resume&&ac.resume()}}catch(e){ac=null;dst=null;v.muted=true}
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{wl=w}).catch(()=>{})}catch(e){}
+ v.onerror=()=>fail('Máy không đọc được video này để nén.');
+ let began=false;v.addEventListener('playing',()=>{if(began)return;began=true;
+  const dur=isFinite(v.duration)&&v.duration>0?v.duration:60,W0=v.videoWidth||640,H0=v.videoHeight||360,sc=Math.min(1,640/Math.max(W0,H0)),w=Math.max(2,Math.round(W0*sc/2)*2),h=Math.max(2,Math.round(H0*sc/2)*2);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');let ms;
+  try{const tr=c.captureStream(25).getVideoTracks();if(dst)tr.push(...dst.stream.getAudioTracks());ms=new MediaStream(tr)}catch(e){return fail('Máy này chưa nén được video.')}
+  const L=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'],mime=L.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+  const vb=Math.round(Math.max(200000,Math.min(1100000,maxMB*0.8*8*1048576/dur-70000)));
+  try{rec=new MediaRecorder(ms,Object.assign({videoBitsPerSecond:vb,audioBitsPerSecond:64000},mime?{mimeType:mime}:{}))}catch(e){try{rec=new MediaRecorder(ms)}catch(e2){return fail('Máy này chưa nén được video.')}}
+  const ch=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  rec.onstop=()=>{if(done&&!ch.length)return;const ty=(rec.mimeType||mime||'video/webm').split(';')[0],out=new File(ch,(f.name||'video').replace(/\.[^.]+$/,'')+'-nen.'+(/mp4/.test(ty)?'mp4':'webm'),{type:ty});clean();if(!out.size)rej(new Error('Nén video không thành công.'));else res(out)};
+  const draw=()=>{if(done)return;try{g.drawImage(v,0,0,w,h)}catch(e){}try{onP&&onP(Math.min(1,(v.currentTime||0)/dur),Math.max(0,dur-(v.currentTime||0)))}catch(e){}if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(draw);else requestAnimationFrame(draw)};
+  v.addEventListener('ended',()=>{setTimeout(()=>{try{rec.state!='inactive'&&rec.stop()}catch(e){}},300)});
+  rec.start(1000);draw()});
+ const pp=v.play();if(pp&&pp.catch)pp.catch(()=>{if(!began)fail('Máy chưa cho phát video để nén, em bấm gửi lại nhé.')})})}
 function upCount(aid){const n=LS.get('upn:'+aid,0)+1;LS.set('upn:'+aid,n);try{const c=document.querySelector('[data-ck="v"]');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change'))}}catch(e){}}
 function recUp(root,bl,st,ok,lb0){if(!st)return;const stu=recStu();if(!stu){st.innerHTML='<b style="color:#c0392b">Em chọn tên ở trên cùng rồi bấm 🎤 Thu lại để gửi cho cô nhé.</b>';return}
   if(!bl.size){st.textContent='Bản thu trống, em bấm 🎤 Thu lại nhé.';return}
-  if(bl.size>UP.max*0.7*1048576){st.innerHTML='<b style="color:#c0392b">File lớn quá (trên '+Math.round(UP.max*0.7)+' MB). Em quay video ngắn hơn nhé.</b>';return}
-  const c=CTX||{},lb=lb0||((root.querySelector('b')||{}).textContent||'thu âm').replace(/^🎤\s*/,'').trim(),mime=(bl.type||'audio/webm').split(';')[0],ext=(bl.name&&/\.([a-z0-9]{2,5})$/i.test(bl.name))?bl.name.split('.').pop().toLowerCase():/mp4|aac|m4a/.test(mime)?'m4a':/ogg/.test(mime)?'ogg':/jpe?g/.test(mime)?'jpg':/png/.test(mime)?'png':'webm',
+  const LIM=UP.max*0.7;if(bl.size>LIM*1048576){if(/^video/.test(bl.type||'')&&!bl.__nen){st.innerHTML='🗜️ Video lớn ('+(bl.size/1048576).toFixed(0)+' MB), máy đang nén cho nhẹ… <b data-vp>0%</b> <span class="small" data-vl></span><div style="font-size:14px;color:var(--mut)">Em để nguyên trang này, đừng tắt màn hình nhé.</div>';vShrink(bl,LIM,(q,l)=>{const a=st.querySelector('[data-vp]'),b=st.querySelector('[data-vl]');if(a)a.textContent=Math.round(q*100)+'%';if(b)b.textContent='· còn khoảng '+Math.ceil(l)+' giây'}).then(o=>{o.__nen=1;if(o.size>LIM*1048576){st.innerHTML='<b style="color:#c0392b">Video dài quá, nén rồi vẫn còn '+(o.size/1048576).toFixed(0)+' MB. Em nhờ bố mẹ quay ngắn hơn (dưới 2 phút) nhé.</b>';return}recUp(root,o,st,ok,lb0)}).catch(e=>{st.innerHTML='<b style="color:#c0392b">'+esc(e.message||'Chưa nén được video.')+' Em nhờ bố mẹ quay ngắn hơn nhé.</b>'});return}st.innerHTML='<b style="color:#c0392b">File lớn quá (trên '+Math.round(LIM)+' MB). Em gửi file nhỏ hơn nhé.</b>';return}
+  const c=CTX||{},lb=lb0||((root.querySelector('.recbox b')||root.querySelector('b')||{}).textContent||'thu âm').replace(/^🎤\s*/,'').trim(),mime=(bl.type||'audio/webm').split(';')[0],ext=(bl.name&&/\.([a-z0-9]{2,5})$/i.test(bl.name))?bl.name.split('.').pop().toLowerCase():/mp4|aac|m4a/.test(mime)?'m4a':/ogg/.test(mime)?'ogg':/jpe?g/.test(mime)?'jpg':/png/.test(mime)?'png':'webm',
     aid=c.a||`G6-W${WK+1}-D${DY+1}`,title=c.t||`Phonics Group 6 – Tuần ${WK+1} · ${WD[DY]}`;
   const send=()=>{st.innerHTML='⏳ Đang gửi cho cô…';const fr=new FileReader();fr.onload=()=>{
     const p={secret:UP.secret,sid:stu.s,name:stu.n,grade:stu.g,week:c.w||String(WK+1),day:c.d||WD[DY],aid,title,type:c.y||'Bài chung',k:c.k||'',link:'',filename:(/^image|^video/.test(mime)?(/^image/.test(mime)?'anh-':'video-'):'thu-am-')+lb.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/^(thu am|video|anh ket qua):?\s*/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'.'+ext,mime,data:String(fr.result).split(',')[1]||''};
@@ -220,11 +243,11 @@ function recUp(root,bl,st,ok,lb0){if(!st)return;const stu=recStu();if(!stu){st.i
     x.onerror=()=>bad('Mạng lỗi, chưa gửi được.');x.ontimeout=()=>bad('Mạng chậm quá, chưa gửi được.');x.send(JSON.stringify(p))};
     fr.onerror=()=>bad0();fr.readAsDataURL(bl)};const bad0=()=>{st.textContent='Không đọc được bản thu, em bấm 🎤 Thu lại nhé.'};send()}
 function bindRec(root,onDone){const btn=root.querySelector('[data-rec]'),out=root.querySelector('[data-out]'),fbw=root.querySelector('[data-fbw]'),fb=root.querySelector('[data-fb]');let mr=null,ch=[];
-  fb.onchange=()=>{const f=fb.files&&fb.files[0];if(!f)return;recUp(root,f,root.querySelector('[data-fbst]'),onDone,'Video: '+((root.querySelector('b')||{}).textContent||'').replace(/^🎤\s*/,'').trim());fb.value=''};
+  fb.onchange=()=>{const f=fb.files&&fb.files[0];if(!f)return;recUp(root,f,root.querySelector('[data-fbst]'),onDone,'Video: '+((root.querySelector('.recbox b')||root.querySelector('b')||{}).textContent||'').replace(/^🎤\s*/,'').trim());fb.value=''};
   btn.onclick=async()=>{if(mr&&mr.state==='recording'){mr.stop();return}
     try{const st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st);ch=[];mr.ondataavailable=e=>ch.push(e.data);
-      mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const bl=new Blob(ch,{type:mr.mimeType});out.innerHTML=`<audio controls src="${URL.createObjectURL(bl)}"></audio> <span class="recok">✔ Đã thu</span> <span data-upst></span>`;btn.textContent='🎤 Thu lại';onDone();recUp(root,bl,out.querySelector('[data-upst]'))};
-      mr.start();btn.textContent='⏹ Bấm để dừng';out.textContent='🔴 Em đang đọc…'}catch(e){out.textContent='Máy chưa cho dùng micro. Em đọc to cho bố mẹ nghe rồi tick ô bên dưới nhé.'}}}
+      mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const bl=new Blob(ch,{type:mr.mimeType});out.innerHTML=`<audio controls src="${URL.createObjectURL(bl)}"></audio> <span class="recok">✔ Đã thu</span> <button class="btn r" data-send style="padding:6px 14px">📤 Gửi cô bản này</button> <span data-upst></span><div style="font-size:14px;color:var(--mut)">Em nghe lại. Chưa ưng thì bấm 🎤 Thu lại, ưng rồi bấm 📤 Gửi cô.</div>`;btn.textContent='🎤 Thu lại';const sb=out.querySelector('[data-send]');sb.onclick=()=>{sb.disabled=true;sb.textContent='📤 Đang gửi…';recUp(root,bl,out.querySelector('[data-upst]'),()=>{sb.remove();onDone()});sb.style.display='none'}};
+      mr.start();btn.textContent='⏹ Bấm để dừng';out.textContent='🔴 Em đang đọc… đọc xong bấm ⏹ Dừng'}catch(e){out.textContent='Máy chưa cho dùng micro. Em đọc to cho bố mẹ nghe rồi tick ô bên dưới nhé.'}}}
 
 /* karaoke: cô đọc chậm, chữ đỏ hiện dần */
 function karaHTML(text){let i=0;return text.split(/(\s+)/).map(x=>/\S/.test(x)?`<span class="k" data-i="${i++}" data-t="${esc(x.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g,''))}">${esc(x)}</span>`:x).join('')}
@@ -369,14 +392,14 @@ function questions(host,qs,onAll){host.innerHTML=`<div class="lvl">❓ Trả l�
   host.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q,x=qs[qi],ok=+b.dataset.a===x.c;b.classList.add(ok?'right':'wrong');if(first[qi]===undefined)first[qi]={ok,a:x.a[+b.dataset.a]};if(ok)host.querySelectorAll(`[data-q="${qi}"]`).forEach(z=>z.disabled=true);
     if(Object.keys(first).length===qs.length&&qs.every((_,i)=>host.querySelector(`[data-q="${i}"].right`)))onAll(qs.map((x,i)=>({q:'Câu '+(i+1)+': '+x.q,ok:first[i].ok,a:first[i].a})))});
   return()=>qs.length-Object.keys(first).length}
-S.read={icon:'📖',name:'Đọc đoạn văn',req:()=>`Bấm <b>🔊 Nghe cô đọc</b> và <b>nhìn theo chữ đỏ</b>. Sau đó <b>tự đọc to 2 lần</b> (từ nào khó thì bấm vào để nghe), rồi <b>thu âm</b> em đọc. Bản thu âm <b>tự gửi lên Drive</b> cho cô. Trả lời hết câu hỏi.`,
+S.read={icon:'📖',name:'Đọc đoạn văn',req:()=>`Bấm <b>🔊 Nghe cô đọc</b> và <b>nhìn theo chữ đỏ</b>. Sau đó <b>tự đọc to 2 lần</b> (từ nào khó thì bấm vào để nghe), rồi <b>thu âm</b> em đọc. Thu xong em nghe lại, ưng ý thì bấm <b>📤 Gửi cô</b>. Trả lời hết câu hỏi.`,
  todo:()=>`Đọc đoạn văn + thu âm + trả lời câu hỏi`,
  r(el,s,d,st){let heard=false,rec=false,qi=null;el.innerHTML=`<div class="para">${karaHTML(s.r.text)}</div><div class="row" style="margin-top:10px"><button class="btn" data-all>🔊 Nghe cô đọc (chậm)</button></div>${recBox('Thu âm em đọc cả đoạn văn')}<div data-qs></div>`;
   const pa=el.querySelector('.para');bindWords(pa);const check=()=>{if(!st.done&&heard&&rec&&qi)result(st,el,qi,qi.filter(x=>x.ok).length,qi.length)};
   el.querySelector('[data-all]').onclick=guard(async()=>{if(await karaoke(pa,s.r.text)){heard=true;check()}});bindRec(el.querySelector('.recbox'),()=>{rec=true;check()});
   const left=questions(el.querySelector('[data-qs]'),s.r.q,r=>{qi=r;check()});
   need(st,()=>[!heard&&'Nghe cô đọc hết đoạn văn (nhìn chữ đỏ)',!rec&&'Thu âm em đọc đoạn văn',!qi&&'Trả lời đúng hết các câu hỏi'])}};
-S.story={icon:'📚',name:'Đọc truyện',req:()=>`Đọc <b>từng trang</b>: bấm <b>🔊 Nghe cô đọc</b>, nhìn theo <b>chữ đỏ</b>, rồi <b>tự đọc to</b>. Đọc <b>hết các trang</b>, <b>thu âm</b> em đọc cả truyện và <b>trả lời hết câu hỏi</b>. Bản thu âm tự gửi lên Drive cho cô.`,
+S.story={icon:'📚',name:'Đọc truyện',req:()=>`Đọc <b>từng trang</b>: bấm <b>🔊 Nghe cô đọc</b>, nhìn theo <b>chữ đỏ</b>, rồi <b>tự đọc to</b>. Đọc <b>hết các trang</b>, <b>thu âm</b> em đọc cả truyện và <b>trả lời hết câu hỏi</b>. Thu xong em nghe lại, ưng ý thì bấm 📤 Gửi cô.`,
  todo:s=>`Đọc truyện “${s.s.title}” + thu âm + câu hỏi`,
  r(el,s,d,st){const T=s.s;let p=0,rec=false,qi=null;const seen=new Set([0]),tot=T.pages.length;
   el.innerHTML=`<div class="row" style="justify-content:space-between"><b style="font-size:20px">${esc(T.title)} ${'⭐'.repeat(T.stars)}</b><span class="prog" data-pn></span></div><div class="para" data-pg style="min-height:130px;margin-top:8px"></div><div class="row" style="margin-top:10px;justify-content:space-between"><button class="btn w" data-prev>◀ Trang trước</button><button class="btn" data-all>🔊 Nghe cô đọc (chậm)</button><button class="btn w" data-next>Trang sau ▶</button></div>${recBox('Thu âm em đọc cả truyện')}<div data-qs></div>`;
@@ -386,7 +409,7 @@ S.story={icon:'📚',name:'Đọc truyện',req:()=>`Đọc <b>từng trang</b>:
   el.querySelector('[data-all]').onclick=guard(()=>karaoke(pg,T.pages[p]));render();bindRec(el.querySelector('.recbox'),()=>{rec=true;check()});
   questions(el.querySelector('[data-qs]'),T.q,r=>{qi=r;check()});
   need(st,()=>[seen.size<tot&&`Đọc hết các trang (em mới đọc ${seen.size}/${tot} trang)`,!rec&&'Thu âm em đọc cả truyện',!qi&&'Trả lời đúng hết các câu hỏi'])}};
-S.book={icon:'📕',name:'Sách của tuần',req:s=>`Đọc sách <b>${esc(D.BOOKS[s.b].title)}</b> – <b>${esc(s.part)}</b>. Ở <b>mỗi trang</b>: nhìn tranh, bấm <b>🔊 Nghe cô đọc</b> và nhìn theo <b>chữ đỏ</b>, rồi <b>tự đọc to</b>. Đọc <b>hết các trang</b>, rồi <b>thu âm</b> em đọc${s.q?' cả cuốn sách và <b>trả lời hết câu hỏi</b>':' phần này'}. Bản thu âm tự gửi lên Drive cho cô.`,
+S.book={icon:'📕',name:'Sách của tuần',req:s=>`Đọc sách <b>${esc(D.BOOKS[s.b].title)}</b> – <b>${esc(s.part)}</b>. Ở <b>mỗi trang</b>: nhìn tranh, bấm <b>🔊 Nghe cô đọc</b> và nhìn theo <b>chữ đỏ</b>, rồi <b>tự đọc to</b>. Đọc <b>hết các trang</b>, rồi <b>thu âm</b> em đọc${s.q?' cả cuốn sách và <b>trả lời hết câu hỏi</b>':' phần này'}. Thu xong em nghe lại, ưng ý thì bấm 📤 Gửi cô.`,
  todo:s=>`Sách của tuần “${D.BOOKS[s.b].title}” – ${s.part}`,
  r(el,s,d,st){const B=D.BOOKS[s.b],pages=B.pages.slice(s.from,s.to),tot=pages.length;let p=0,rec=false,qi=s.q?null:[];const seen=new Set([0]);
   el.innerHTML=`<div class="bcover"><img src="data:image/jpeg;base64,${BIMG[B.cover]}" alt="Bìa sách"><div><b style="font-size:22px">📕 ${esc(B.title)}</b><div>${esc(s.part)} · ${tot} trang</div><div class="credit">${esc(B.credit)}</div></div></div>
