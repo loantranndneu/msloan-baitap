@@ -228,6 +228,7 @@ function vShrink(f,maxMB,onP){return new Promise((res,rej)=>{
   v.addEventListener('ended',()=>{setTimeout(()=>{try{rec.state!='inactive'&&rec.stop()}catch(e){}},300)});
   rec.start(1000);draw()});
  const pp=v.play();if(pp&&pp.catch)pp.catch(()=>{if(!began)fail('Máy chưa cho phát video để nén, em bấm gửi lại nhé.')})})}
+function rqMark(aid,i,k){try{const o=LS.get('rq:'+aid,{});o[i]=o[i]||{};o[i][k]=(o[i][k]||0)+1;LS.set('rq:'+aid,o);(window.__rqPaint||(()=>{}))()}catch(e){}}
 function upCount(aid){const n=LS.get('upn:'+aid,0)+1;LS.set('upn:'+aid,n);try{const c=document.querySelector('[data-ck="v"]');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change'))}}catch(e){}}
 function recUp(root,bl,st,ok,lb0){if(!st)return;const stu=recStu();if(!stu){st.innerHTML='<b style="color:#c0392b">Em chọn tên ở trên cùng rồi bấm 🎤 Thu lại để gửi cho cô nhé.</b>';return}
   if(!bl.size){st.textContent='Bản thu trống, em bấm 🎤 Thu lại nhé.';return}
@@ -238,7 +239,7 @@ function recUp(root,bl,st,ok,lb0){if(!st)return;const stu=recStu();if(!stu){st.i
     const p={secret:UP.secret,sid:stu.s,name:stu.n,grade:stu.g,week:c.w||String(WK+1),day:c.d||WD[DY],aid,title,type:c.y||'Bài chung',k:c.k||'',link:'',filename:(/^image|^video/.test(mime)?(/^image/.test(mime)?'anh-':'video-'):'thu-am-')+lb.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/^(thu am|video|anh ket qua):?\s*/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'.'+ext,mime,data:String(fr.result).split(',')[1]||''};
     const x=new XMLHttpRequest();x.open('POST',UP.url);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');x.timeout=180000;
     const bad=m=>{st.innerHTML=`<b style="color:#c0392b">${m}</b> <button class="btn" data-reup style="padding:4px 12px;font-size:14px">🔁 Gửi lại</button>`;st.querySelector('[data-reup]').onclick=send};
-    x.onload=()=>{let r=null;try{r=JSON.parse(x.responseText)}catch(e){}if(x.status==200&&r&&(r.ok||r.error=='dup')){st.innerHTML='<b style="color:#1e8e3e">✅ Đã gửi lên Drive cho cô</b>';upCount(aid);try{ok&&ok()}catch(e){}}
+    x.onload=()=>{let r=null;try{r=JSON.parse(x.responseText)}catch(e){}if(x.status==200&&r&&(r.ok||r.error=='dup')){st.innerHTML='<b style="color:#1e8e3e">✅ Đã gửi lên Drive cho cô</b>';upCount(aid);try{const sc=root&&root.closest&&root.closest('[data-sec]');if(sc)rqMark(aid,+sc.dataset.sec,'up')}catch(e){}try{ok&&ok()}catch(e){}}
       else bad(r&&r.error==='type'?'Trang Google của cô chưa nhận file âm thanh, em báo cô nhé.':'Chưa gửi được'+(r&&r.error?' ('+r.error+')':'')+'.')};
     x.onerror=()=>bad('Mạng lỗi, chưa gửi được.');x.ontimeout=()=>bad('Mạng chậm quá, chưa gửi được.');x.send(JSON.stringify(p))};
     fr.onerror=()=>bad0();fr.readAsDataURL(bl)};const bad0=()=>{st.textContent='Không đọc được bản thu, em bấm 🎤 Thu lại nhé.'};send()}
@@ -448,10 +449,10 @@ S.review={icon:'🃏',name:'Thẻ ôn tập Group 6',req:()=>`Bấm <b>hết 18 
   const check=()=>{if(!st.done&&H.size===s.cards.length&&rec)result(st,el,[],0,0,'Em đã đọc 18 thẻ và thu âm.')};
   const box=el.querySelector('.bl');el.querySelectorAll('[data-c]').forEach(b=>b.onclick=guard(async()=>{const c=b.dataset.c;b.style.borderColor='var(--ok)';H.add(c);if(D.SOUNDS[c])await playSound(c);else await blendAnim(c,box);check()}));
   bindRec(el.querySelector('.recbox'),()=>{rec=true;check()});need(st,()=>[H.size<s.cards.length&&`Bấm hết các thẻ (còn ${s.cards.length-H.size} thẻ)`,!rec&&'Thu âm em đọc cả 18 thẻ'])}};
-S.quiz={icon:'📝',name:'Quiz',req:()=>`Bấm nút đỏ để <b>làm bài quiz</b> trên Wayground (Quizizz). Làm xong quay lại đây tick ô <b>“Em đã làm xong quiz”</b>.`,todo:(s,d)=>d.quiz[0],
+S.quiz={icon:'📝',name:'Quiz',req:()=>`Bấm nút đỏ để <b>làm bài quiz</b> (bắt buộc). Làm xong em chụp màn hình kết quả gửi cô nhé.`,todo:(s,d)=>d.quiz[0],
  r(el,s,d,st){let op=false;el.innerHTML=`<div class="links"><a href="${esc(d.quiz[1])}" target="_blank" rel="noopener" data-l>📝 ${esc(d.quiz[0])}</a></div><label class="ck" style="margin-top:12px"><input type="checkbox" data-c> Em đã làm xong quiz</label><div class="recbox" style="margin-top:10px"><b>📸 Chụp màn hình kết quả quiz, gửi lên Drive cho cô</b><div class="row" style="margin-top:6px"><label class="btn r" style="cursor:pointer">📤 Gửi ảnh lên Drive<input type="file" accept="image/*" data-qimg hidden></label> <span data-qst></span></div></div>`;
   {const qi=el.querySelector('[data-qimg]');qi.onchange=()=>{const f=qi.files&&qi.files[0];if(!f)return;recUp(el,f,el.querySelector('[data-qst]'),null,'Ảnh kết quả quiz');qi.value=''}}
-  el.querySelector('[data-l]').onclick=()=>{op=true};el.querySelector('[data-c]').onchange=e=>{if(e.target.checked&&!op){e.target.checked=false;toast('Em bấm nút đỏ để làm quiz trước nhé!');return}if(e.target.checked&&!st.done)result(st,el,[],0,0,'Em đã làm quiz.')};
+  el.querySelector('[data-l]').onclick=()=>{op=true;const c=el.querySelector('[data-c]');if(c&&!c.checked){c.checked=true;if(!st.done)result(st,el,[],0,0,'Em đã mở bài quiz.')}};el.querySelector('[data-c]').onchange=e=>{if(e.target.checked&&!op){e.target.checked=false;toast('Em bấm nút đỏ để làm quiz trước nhé!');return}if(e.target.checked&&!st.done)result(st,el,[],0,0,'Em đã làm quiz.')};
   need(st,()=>[!op&&'Bấm nút đỏ để làm quiz','Tick ô “Em đã làm xong quiz”'])}};
 
 /* ---------- ngày ---------- */
@@ -463,19 +464,21 @@ let WK=0,DY=0;const HM=location.hash.match(/^#hw-g6-w([12])d([1-7])/);if(HM){WK=
 let ON_DONE=()=>{};
 const PREVIEW=!HM;
 /* em tên "Test" (cô thử bài): mở sẵn mọi mục, không bắt làm lần lượt */
-const TESTER=!!(CTX&&/^\s*test\s*$/i.test(CTX.n||''))||(!CTX&&/^test$/i.test(((STU.find(z=>z[0]===LS.get('me',null))||[])[1])||'')),FREE=PREVIEW||TESTER;
+const TESTER=!!(CTX&&/^\s*test\s*$/i.test(CTX.n||''))||(!CTX&&/^test$/i.test(((STU.find(z=>z[0]===LS.get('me',null))||[])[1])||'')),FREE=true;
 
 function renderDay(){
   const day=D.W[WK][DY],secs=day.secs,el=$('#day'),aid=(CTX&&CTX.a)||`G6-W${WK+1}-D${DY+1}`,title=(CTX&&CTX.t)||`Phonics Group 6 – Tuần ${WK+1} · ${WD[DY]}: ${day.t}`;
+  const REC_T=new Set(['ns','blend','read','story','book','review']),reqOf=i=>{const t=secs[i].type,a=[];if(REC_T.has(t))a.push('up');if(t==='quiz')a.push('link');return a},
+   rqGet=()=>LS.get('rq:'+aid,{}),reqMiss=i=>{const o=rqGet()[i]||{};return reqOf(i).filter(k=>!o[k])},reqTxt=k=>k==='up'?'🎤 Thu âm rồi bấm “Gửi cô” (hoặc gửi video lên Drive)':'📝 Bấm nút đỏ để mở bài quiz';
   const ST=secs.map((_,i)=>{const v=HM?LS.get('dn:'+aid+':'+i,null):null;return v?{done:true,old:true,items:v.items||[],s:v.s||0,n:v.n||0,msg:v.msg||'',key:aid+':'+i,need:()=>[]}:{done:false,items:[],s:0,n:0,key:aid+':'+i,need:()=>[]}}),me=LS.get('me',null);let shown=0;
   el.innerHTML=`<div class="crumb">Phonics Group 6 · Tuần ${WK+1} · ${WD[DY]}</div><h1>${esc(day.d)}</h1>
    <div class="who">${CTX?`<b>Tên của em:</b> <input value="${esc(CTX.n||'')}" readonly>`:`<label for="me"><b>Em là:</b></label><select id="me"><option value="">– Chọn tên em –</option>${STU.map(s=>`<option value="${s[0]}" ${me===s[0]?'selected':''}>${s[1]} (lớp ${s[2]})</option>`).join('')}</select>`}</div>
-   <div class="todo"><b>📋 Hôm nay em có ${secs.length} việc:</b><ol>${secs.map(s=>`<li>${S[s.type].icon} ${esc(S[s.type].todo(s,day))}</li>`).join('')}</ol><span style="font-size:15px;color:var(--mut)">Làm <b>lần lượt</b> từng mục. Làm xong mục này mới mở được mục sau. Cuối cùng vào <b>📤 Nộp bài</b>.</span></div>
+   <div class="todo"><b>📋 Hôm nay em có ${secs.length} việc:</b><ol>${secs.map((s,i)=>`<li>${S[s.type].icon} ${esc(S[s.type].todo(s,day))}${reqOf(i).length?' <b style="color:#c0392b">⭐ bắt buộc</b>':''}</li>`).join('')}</ol><span style="font-size:15px;color:var(--mut)">Em làm lần lượt từ trên xuống. <b>Bắt buộc:</b> mục có ⭐ phải 🎤 thu âm rồi bấm <b>Gửi cô</b> (hoặc gửi video), mục Quiz phải bấm mở bài. Cuối cùng vào <b>📤 Nộp bài</b>, máy sẽ tự kiểm tra cho em.</span></div>
    <div class="tabs" role="tablist">${secs.map((s,i)=>`<button class="tab" style="--c:${COL[i%8]}" data-tab="${i}">${i+1}. ${S[s.type].icon} ${esc(S[s.type].name)}</button>`).join('')}<button class="tab" style="--c:#e8524a" data-tab="${secs.length}">${secs.length+1}. 📤 Nộp bài</button></div>
    ${secs.map((s,i)=>`<section class="sec" style="--c:${COL[i%8]}" data-sec="${i}" hidden><h2><span class="num">${i+1}</span>${S[s.type].icon} ${esc(S[s.type].name)}</h2>${REQ(S[s.type].req(s,day))}<div data-body></div><div class="live" data-live></div><div class="nextb"><button class="btn" style="background:${COL[(i+1)%8]}" data-go="${i+1}">Tiếp: ${i+1<secs.length?esc(S[secs[i+1].type].name):'📤 Nộp bài'} →</button></div></section>`).join('')}
-   <section class="sec" style="--c:#e8524a" data-sec="${secs.length}" hidden><h2><span class="num">${secs.length+1}</span>📤 Nộp bài</h2>${REQ('Xem lại kết quả từng mục, <b>tick vào từng ô</b>, rồi bấm <b>NỘP BÀI</b>. Kết quả tự gửi về bảng của cô.')}<div data-sub></div></section>`;
+   <section class="sec" style="--c:#e8524a" data-sec="${secs.length}" hidden><h2><span class="num">${secs.length+1}</span>📤 Nộp bài</h2>${REQ('Bấm <b>NỘP BÀI</b>. Máy tự kiểm tra những việc em đã làm. Việc bắt buộc nào chưa xong, máy sẽ báo để em quay lại làm.')}<div data-sub></div></section>`;
   const built={},unlocked=()=>{let u=0;while(u<secs.length&&ST[u].done)u++;return FREE?secs.length:u};
-  const paintTabs=()=>{const u=unlocked();el.querySelectorAll('[data-tab]').forEach(t=>{const i=+t.dataset.tab;t.classList.toggle('on',i===shown);t.classList.toggle('dn',i<secs.length&&ST[i].done);t.classList.toggle('lock',!FREE&&i>u)})};
+  const paintTabs=()=>{const u=unlocked();el.querySelectorAll('[data-tab]').forEach(t=>{const i=+t.dataset.tab;t.classList.toggle('on',i===shown);t.classList.toggle('dn',i<secs.length&&(reqOf(i).length?!reqMiss(i).length:ST[i].done));t.classList.toggle('lock',!FREE&&i>u)})};
   const notice=(i,sec)=>{const host=sec||el.querySelector(`[data-sec="${i}"]`);host.querySelector('.notice')?.remove();const miss=ST[i].need();const n=document.createElement('div');n.className='notice';
     n.innerHTML=`⚠️ Em chưa làm xong mục ${i+1}. Em cần:<ul>${(miss.length?miss:['Làm hết các việc trong mục này']).map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`;host.querySelector('.nextb').before(n);n.scrollIntoView({behavior:'smooth',block:'center'})};
   const show=i=>{shown=i;el.querySelectorAll('[data-sec]').forEach(x=>x.hidden=+x.dataset.sec!==i);
@@ -484,22 +487,21 @@ function renderDay(){
   const tryGo=i=>{const u=unlocked();if(!FREE&&i>u){show(u);notice(u);return}show(i);el.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})};
   el.querySelectorAll('[data-tab]').forEach(t=>t.onclick=()=>tryGo(+t.dataset.tab));
   el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go-1;if(!FREE&&!ST[i].done){notice(i);return}tryGo(i+1)});
-  ON_DONE=()=>{paintTabs();toast('✅ Xong mục! Em bấm “Tiếp” để sang mục sau.')};
+  ON_DONE=()=>{paintTabs();toast('✅ Xong mục! Em bấm “Tiếp” để sang mục sau.')};window.__rqPaint=()=>{paintTabs();if(shown===secs.length)subPanel()};
+  el.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-l],a.yh,a[target="_blank"]');if(!a)return;const sc=a.closest('[data-sec]');if(sc&&reqOf(+sc.dataset.sec).includes('link'))rqMark(aid,+sc.dataset.sec,'link')},true);
   const sel=$('#me');if(sel)sel.onchange=()=>LS.set('me',sel.value);
   const stu=()=>CTX?{n:CTX.n,g:CTX.g,s:CTX.s}:(()=>{const v=(sel||{}).value,x=STU.find(z=>z[0]===v);return x?{n:x[1],g:x[2],s:x[0]}:null})();
-  const secLine=(i)=>{const x=ST[i],nm=S[secs[i].type].name;if(!x.done)return `${i+1}. ${nm}: chưa xong`;const wr=x.items.filter(y=>y.ok===false).map(y=>y.q.replace(/^Câu \d+: /,''));return `${i+1}. ${nm}: ${x.n?`đúng ${x.s}/${x.n}`:'✅ xong'}${wr.length?` (sai: ${wr.join(', ')})`:''}`};
+  const secLine=(i)=>{const x=ST[i],nm=S[secs[i].type].name,rq=reqOf(i);if(!x.done)return `${i+1}. ${nm}: ${rq.length&&!reqMiss(i).length?(rq.includes('up')?'🎤 đã gửi bài thu âm':'📝 đã mở bài quiz'):'chưa làm'}`;const wr=x.items.filter(y=>y.ok===false).map(y=>y.q.replace(/^Câu \d+: /,''));return `${i+1}. ${nm}: ${x.n?`đúng ${x.s}/${x.n}`:'✅ xong'}${wr.length?` (sai: ${wr.join(', ')})`:''}`};
   function subPanel(){const host=el.querySelector('[data-sub]'),ck=LS.get('ck:'+aid,{}),tot=ST.reduce((a,x)=>({s:a.s+x.s,n:a.n+x.n}),{s:0,n:0}),done0=LS.get('sub:'+aid,null);
     const items=secs.map(s=>S[s.type].todo(s,day));
-    host.innerHTML=`<div class="lvl" style="margin-top:0">📊 Kết quả từng mục</div><table class="sumt">${secs.map((s,i)=>{const x=ST[i],wr=x.items.filter(y=>y.ok===false);return `<tr><td>${i+1}. ${S[s.type].icon} ${esc(S[s.type].name)}${wr.length?`<div style="font-size:14px;color:#991b1b">Sai: ${wr.map(y=>esc(y.q.replace(/^Câu \d+: /,''))+(y.a?' → em chọn '+esc(y.a):'')).join(' · ')}</div>`:''}</td><td>${!x.done?'<span class="bad">chưa xong</span>':x.n?`${x.s}/${x.n}`:'<span class="good">✅ xong</span>'}</td></tr>`}).join('')}<tr><td><b>🎯 Tổng điểm trò chơi và câu hỏi</b></td><td>${tot.s}/${tot.n}</td></tr></table>
-     <div class="lvl">✅ Tick từng việc em đã làm</div>${items.map((t,i)=>`<label class="ck ${ck[i]?'on':''} ${ST[i].done?'':'dis'}"><input type="checkbox" data-ck="${i}" ${ck[i]&&ST[i].done?'checked':''} ${ST[i].done?'':'disabled'}><span>${i+1}. ${S[secs[i].type].icon} ${esc(t)}</span></label>`).join('')}
-     <label class="ck ${ck.v?'on':''}"><input type="checkbox" data-ck="v" ${ck.v?'checked':''}><span>📤 Em đã gửi bản thu âm / video / ảnh lên Drive cho cô${LS.get('upn:'+aid,0)?` (đã gửi ${LS.get('upn:'+aid,0)} file)`:''}</span></label>
+    host.innerHTML=`<div class="lvl" style="margin-top:0">📊 Kết quả từng mục</div><table class="sumt">${secs.map((s,i)=>{const x=ST[i],wr=x.items.filter(y=>y.ok===false);return `<tr><td>${i+1}. ${S[s.type].icon} ${esc(S[s.type].name)}${wr.length?`<div style="font-size:14px;color:#991b1b">Sai: ${wr.map(y=>esc(y.q.replace(/^Câu \d+: /,''))+(y.a?' → em chọn '+esc(y.a):'')).join(' · ')}</div>`:''}</td><td>${!x.done?(reqOf(i).length&&!reqMiss(i).length?'<span class="good">✅ đã gửi</span>':'<span class="bad">chưa làm</span>'):x.n?`${x.s}/${x.n}`:'<span class="good">✅ xong</span>'}</td></tr>`}).join('')}<tr><td><b>🎯 Tổng điểm trò chơi và câu hỏi</b></td><td>${tot.s}/${tot.n}</td></tr></table>
+     <div class="lvl">✅ Máy tự kiểm tra bài của em</div>${secs.map((x,i)=>{const rq=reqOf(i),ms=reqMiss(i);return rq.length?(ms.length?`<div class="ck" style="border-color:#f3a6a0;background:#fff1f0"><span>❌ ${i+1}. ${S[x.type].icon} ${esc(S[x.type].name)}: <b>chưa xong</b> – ${ms.map(reqTxt).join('; ')} <button class="btn w" data-goto="${i}" style="padding:4px 12px;font-size:14px">Đi tới mục ${i+1} →</button></span></div>`:`<div class="ck on"><span>✅ ${i+1}. ${S[x.type].icon} ${esc(S[x.type].name)}: đã xong phần bắt buộc</span></div>`):`<div class="ck ${ST[i].done?'on':''}"><span>${ST[i].done?'✅':'⬜'} ${i+1}. ${S[x.type].icon} ${esc(S[x.type].name)}: ${ST[i].done?'đã làm':'chưa làm (không bắt buộc, em nên làm thêm)'}</span></div>`}).join('')}
      <div data-warn></div>${done0?`<div class="resbox" style="margin:8px 0"><h4>✅ Em đã nộp bài lúc ${new Date(done0.t).toLocaleString('vi-VN')}</h4><div>Em làm lại rồi muốn gửi cô kết quả mới thì bấm <b>📤 NỘP LẠI</b>.</div><button class="btn w" data-view style="margin-top:6px">👀 Xem lại kết quả đã nộp</button></div>`:''}<button class="bigbtn" data-submit>${done0?'📤 NỘP LẠI':'📤 NỘP BÀI'}</button>`;
-    host.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{const o=LS.get('ck:'+aid,{});o[c.dataset.ck]=c.checked;LS.set('ck:'+aid,o);c.closest('.ck').classList.toggle('on',c.checked)});
+    host.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>tryGo(+b.dataset.goto));
     {const vb=host.querySelector('[data-view]');if(vb)vb.onclick=()=>modal(done0.txt)}
     host.querySelector('[data-submit]').onclick=()=>{const o=LS.get('ck:'+aid,{}),w=host.querySelector('[data-warn]'),me=stu();w.innerHTML='';
       if(!me){w.innerHTML='<div class="notice">⚠️ Em chọn tên của em ở đầu trang trước nhé.</div>';sel&&sel.focus();return}
-      const nd=TESTER?[]:secs.map((_,i)=>i).filter(i=>!ST[i].done);if(nd.length){w.innerHTML=`<div class="notice">⚠️ Em còn mục chưa làm xong: ${nd.map(i=>i+1).join(', ')}. Em quay lại làm cho xong nhé!</div>`;return}
-      const miss=TESTER?[]:items.map((_,i)=>i).filter(i=>!o[i]);if(miss.length){w.innerHTML=`<div class="notice">⚠️ Em chưa tick ô: ${miss.map(i=>i+1).join(', ')}.</div>`;return}
+      const nd=TESTER?[]:secs.map((_,i)=>i).filter(i=>reqMiss(i).length);if(nd.length){w.innerHTML=`<div class="notice">⚠️ Em chưa nộp được, còn thiếu việc bắt buộc:<ul>${nd.map(i=>`<li>Mục ${i+1}. ${esc(S[secs[i].type].name)}: ${reqMiss(i).map(reqTxt).join('; ')} <button class="btn w" data-goto2="${i}" style="padding:4px 12px;font-size:14px">Đi tới →</button></li>`).join('')}</ul>Em quay lại làm xong rồi bấm Nộp bài nhé!</div>`;w.querySelectorAll('[data-goto2]').forEach(b=>b.onclick=()=>tryGo(+b.dataset.goto2));w.scrollIntoView({behavior:'smooth',block:'center'});return}
       const lines=secs.map((_,i)=>secLine(i));
       const txt=`📚 BTVN Phonics Group 6 – Tuần ${WK+1} · ${WD[DY]}\n📌 ${day.d}\n👤 Em: ${me.n} (lớp ${me.g})\n\n${lines.join('\n')}\n\n🎯 Tổng điểm trò chơi và câu hỏi: ${tot.s}/${tot.n}\n📤 Gửi lên Drive: ${LS.get('upn:'+aid,0)?LS.get('upn:'+aid,0)+' file':'chưa gửi'}\n🕒 Nộp lúc: ${new Date().toLocaleString('vi-VN')}`;
       const r=submit({stu:me,aid,title,s:tot.s,t:tot.n,nf:LS.get('upn:'+aid,0),note:lines.join(' · ')+(LS.get('upn:'+aid,0)?' · đã gửi '+LS.get('upn:'+aid,0)+' file lên Drive':' · chưa gửi file')});
@@ -509,11 +511,11 @@ function renderDay(){
     m.querySelector('[data-copy]').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const r=document.createRange();r.selectNodeContents(m.querySelector('[data-t]'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}catch(_){}}
       m.querySelector('[data-m]').textContent=ok?'✅ Đã sao chép! Mở Zalo và dán vào nhóm lớp.':'Em bấm giữ vào khung chữ để sao chép nhé.'}}
   clearInterval(window.__liveTimer);window.__liveTimer=setInterval(()=>{if(shown>=secs.length)return;const box=el.querySelector(`[data-sec="${shown}"] [data-live]`);if(!box)return;const x=ST[shown];
-    const html=x.done?'':`<b>📝 Em còn phải làm:</b><ul>${(x.need().length?x.need():['Làm các việc trong mục này']).map(m=>`<li>⬜ ${esc(m)}</li>`).join('')}</ul>`;if(box._last!==html){box._last=html;box.innerHTML=html}},600);
+    const ms=reqMiss(shown),html=ms.length?`<b>⭐ Việc bắt buộc của mục này:</b><ul>${ms.map(k=>`<li>⬜ ${esc(reqTxt(k))}</li>`).join('')}</ul>`:'';if(box._last!==html){box._last=html;box.innerHTML=html}},600);
   show(0);
 }
 function submit(o){try{const c=CTX||{},E=c.e||GF.e,u=c.u||GF.u,f=new URLSearchParams();
-  f.set(E.em,o.stu.n);f.set(E.lop,String(o.stu.g));f.set(E.bai,o.title);f.set(E.sk,c.up&&o.nf?'score':'submit');f.set(E.diem,o.s+' trên '+o.t+(o.note?' · '+o.note:''));
+  f.set(E.em,o.stu.n);f.set(E.lop,String(o.stu.g));f.set(E.bai,o.title);f.set(E.sk,'submit');f.set(E.diem,o.s+' trên '+o.t+(o.note?' · '+o.note:''));
   f.set(E.ma,JSON.stringify({id:Math.random().toString(36).slice(2)+Date.now().toString(36),sid:o.stu.s,aid:o.aid,k:c.k||'',t:Date.now(),w:c.w||String(WK+1),d:c.d||WD[DY],ty:c.y||'Bài chung',s:o.s,n:o.t}));
   fetch(u,{method:'POST',mode:'no-cors',body:f}).catch(()=>{});
   if(o.nf&&c.up){const g=new URLSearchParams(f);g.set(E.sk,'file');g.set(E.diem,'📤 đã gửi '+o.nf+' file lên Drive');g.set(E.ma,JSON.stringify({id:Math.random().toString(36).slice(2)+Date.now().toString(36)+'f',sid:o.stu.s,aid:o.aid,k:c.k||'',t:Date.now()+1,w:c.w||String(WK+1),d:c.d||WD[DY],ty:c.y||'Bài chung'}));setTimeout(()=>fetch(u,{method:'POST',mode:'no-cors',body:g}).catch(()=>{}),800)}

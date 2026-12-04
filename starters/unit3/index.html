@@ -1920,7 +1920,7 @@ function hwRun2(id){
      <div class="bigplay"><button class="btn bigbtn" id="hwTextSay">🔊 Nghe đọc mẫu</button><button class="btn bigbtn slow" id="hwTextSlow">🐢 Nghe chậm</button><button class="btn ghost" id="hwTextStop">⏹ Dừng</button></div>
      <h4 class="rdt">${esc(R.t)}</h4><div class="readbig">${esc(R.text)}</div>`:""}
 `;
-  const gsHTML=gs.length?hwSection(0,"🏫","Bài trên trường · Yourhomework",`<p class="small" style="margin:0 0 8px">Bấm nút dưới đây, làm bài trên Yourhomework, làm xong quay lại đây tick ô ✅ ở cuối trang.</p><div class="bigplay">${gs.map(r=>`<a class="btn bigbtn yh" style="text-decoration:none" href="${esc(r[2])}" target="_blank" rel="noopener">🏫 BẤM ĐỂ LÀM: ${esc(r[1])}</a>`).join("")}</div>${hgUpBox("Làm xong, chụp màn hình kết quả Yourhomework gửi lên Drive cho cô")}`,"#2EB6A8","sec-gs"):"";
+  const gsHTML=gs.length?hwSection(0,"🏫","Bài trên trường · Yourhomework",`<p class="small" style="margin:0 0 8px">Bấm nút dưới đây, làm bài trên Yourhomework (bắt buộc). Làm xong chụp kết quả gửi cô nhé.</p><div class="bigplay">${gs.map(r=>`<a class="btn bigbtn yh" style="text-decoration:none" href="${esc(r[2])}" target="_blank" rel="noopener">🏫 BẤM ĐỂ LÀM: ${esc(r[1])}</a>`).join("")}</div>${hgUpBox("Làm xong, chụp màn hình kết quả Yourhomework gửi lên Drive cho cô")}`,"#2EB6A8","sec-gs"):"";
   run.innerHTML=`${LS.get("teacherOK",false)&&!STUDENT_ONLY?'<div class="row" style="margin-bottom:12px"><a class="btn ghost sm" style="text-decoration:none" href="#homework">← Danh sách bài về nhà</a><span class="muted small">Chỉ máy của cô thấy nút này.</span></div>':""}
   ${window.__STCTX&&window.__STCTX.back?`<div class="row" style="margin-bottom:10px"><button class="btn ghost sm" onclick="location.hash='';location.href=location.pathname+location.search+window.__STCTX.back;setTimeout(()=>location.reload(),50)">🏠 Về trang của em</button></div>`:""}<div class="card" id="hwBody"><span class="when muted">${esc(h.unit||"Starters Unit 3")}${hwLabel(h)?" · "+hwLabel(h):""}</span><h2 style="margin:2px 0 6px">${esc(h.title)}</h2>
   <div class="row" style="margin:10px 0"><b>Tên của em:</b><input id="hwName" value="${esc(nm0)}" style="font-size:18px;padding:6px 12px;border-radius:12px;border:2px solid var(--label-line);background:var(--card)"></div>
@@ -1934,10 +1934,10 @@ function hwRun2(id){
   ${hwGameHTML(id)}
   ${L.url?`<div class="hwblk" style="--c:#9aa3b5"><h3>🎬 Xem thêm <span style="font-weight:600;font-size:.8em">(không bắt buộc · 1 bài/tuần, mỗi ngày 1 đoạn ngắn)</span></h3><p class="small muted" style="margin:0 0 8px">Video thầy cô bản xứ nói tiếng Anh. Em xem để nghe và bắt chước <b>ngữ điệu</b>. Không cần làm bài, không cần quay video.</p>${L.by?`<p style="margin:0 0 8px"><b>📅 ${esc(L.by)}</b></p>`:""}<div class="bigplay"><a class="btn" style="text-decoration:none;background:#eef1f7;color:#1f2a5c;border:2px solid #c7cfdf;box-shadow:none" href="${esc(L.url)}" target="_blank" rel="noopener">▶ Xem video: ${esc(L.t)}</a></div></div>`:""}
   ${gsHTML.replace('<span class="stepn">0</span>',`<span class="stepn">${num()}</span>`)}
-  <div class="donebox"><b>✅ Trước khi nộp, em tick vào các việc đã làm:</b>
-    <label class="bigchk"><input type="checkbox" id="ckVid" ${ck.vid?"checked":""}> ${window.__STREC?"🎤 Em đã thu âm đọc to cả bài (hoặc quay video, nộp bài xong gửi cho cô)":window.__STUP?"🎥 Em đã quay video đọc to cả bài (nộp bài xong em gửi video & ảnh cho cô)":"🎥 Em đã quay video đọc to cả bài và gửi lên nhóm Zalo"}</label>
-    <label class="bigchk"><input type="checkbox" id="ckSpk"> 🗣 ${window.__STREC?"Em đã thu âm câu trả lời Speaking (hoặc quay video gửi lên Drive)":"Em đã quay câu trả lời Speaking và gửi lên nhóm Zalo"}</label>
-    ${gs.length?`<label class="bigchk"><input type="checkbox" id="ckYh" ${ck.yh?"checked":""}> 🏫 Em đã làm xong bài trên Yourhomework</label>`:""}
+  <div class="donebox"><b>✅ ${window.__STREC?"Máy tự đánh dấu việc em đã làm (bắt buộc: thu âm gửi cô, mở bài Yourhomework):":"Trước khi nộp, em tick vào các việc đã làm:"}</b>
+    <label class="bigchk"><input type="checkbox" id="ckVid" ${ck.vid?"checked":""} ${window.__STREC?"disabled":""}> ${window.__STREC?"🎤 Thu âm đọc to cả bài và bấm Gửi cô (hoặc gửi video lên Drive) – bắt buộc":window.__STUP?"🎥 Em đã quay video đọc to cả bài (nộp bài xong em gửi video & ảnh cho cô)":"🎥 Em đã quay video đọc to cả bài và gửi lên nhóm Zalo"}</label>
+    <label class="bigchk"><input type="checkbox" id="ckSpk" ${window.__STREC?"disabled":""}> 🗣 ${window.__STREC?"Em đã thu âm câu trả lời Speaking (hoặc quay video gửi lên Drive)":"Em đã quay câu trả lời Speaking và gửi lên nhóm Zalo"}</label>
+    ${gs.length?`<label class="bigchk"><input type="checkbox" id="ckYh" ${ck.yh?"checked":""} ${window.__STREC?"disabled":""}> 🏫 ${window.__STREC?"Mở bài Yourhomework (bấm nút xanh ở trên) – bắt buộc":"Em đã làm xong bài trên Yourhomework"}</label>`:""}
     <div class="label" style="margin-top:8px">📝 <b>Việc làm thêm:</b> ${esc(window.__STREC?h.off.replace(/gửi cô qua Zalo/g,"gửi lên Drive cho cô (nút ngay bên dưới)"):h.off)}</div>${/ghi âm|quay video|Ghi âm/.test(h.off||"")?hgUpBox("Việc làm thêm: gửi file ghi âm / video lên Drive cho cô","video/*,audio/*"):""}</div>
   <div class="submitbar"><div id="ckWarn" class="ckwarn" hidden></div><button class="btn big2" id="hwSubmit">📤 NỘP BÀI</button><p class="muted small" style="margin:6px 0 0">Bấm nộp, câu nào chưa đúng sẽ hiện dấu ✗ để em sửa lại.</p><p id="hwSaved" class="muted small" style="margin:4px 0 0"></p></div>
   <div id="hwResult" hidden></div></div>`;
@@ -1945,7 +1945,7 @@ function hwRun2(id){
   if(h.text)$("#hwSay").onclick=()=>say(h.text);
   if(R&&R.text){$("#hwTextSay").onclick=()=>{stopSpeech();sayP(R.text,.85)};$("#hwTextSlow").onclick=()=>{stopSpeech();sayP(R.text,.6)};$("#hwTextStop").onclick=()=>stopSpeech()}
   const saveCk=()=>{const all=LS.get("hwck",{});all[id]={vid:$("#ckVid").checked,yh:!!($("#ckYh")&&$("#ckYh").checked)};LS.set("hwck",all);$("#ckWarn").hidden=true};
-  $("#ckVid").onchange=saveCk;if($("#ckYh"))$("#ckYh").onchange=saveCk;
+  $("#ckVid").onchange=saveCk;if($("#ckYh"))$("#ckYh").onchange=saveCk;document.querySelectorAll("a.yh").forEach(a=>a.addEventListener("click",()=>{const c=$("#ckYh");if(c&&!c.checked){c.checked=true;saveCk()}}));
   const __sc=window.__STCTX;window.__HWDK=(__sc&&__sc.sid&&__sc.k)?("dr:"+__sc.sid+":"+__sc.k):null;window.__HWLK=window.__HWDK?("drs:"+__sc.sid+":"+__sc.k):null;window.__HWDN=0;window.__HWRS=0;window.__HWP={};window.__HWDKS=[];window.__HWVIS=0;window.__hwDraftClear=()=>{try{(window.__HWDKS||[]).forEach(q=>localStorage.removeItem("u3v2:"+q));if(window.__HWLK)localStorage.removeItem("u3v2:"+window.__HWLK)}catch(e){}window.__HWP={}};
   const e1=renderEx($("#s1"),h.items,{lock:true,peek:false});
   const e2=X.d.length?renderEx($("#s2"),(()=>{const LI=hgListen(id,X.d);$("#s2").__hgItems=LI;return LI})(),{lock:true,peek:false}):null;
@@ -2002,14 +2002,14 @@ function hwRun2(id){
   $("#hwSubmit").onclick=()=>{const nm=($("#hwName").value||"").trim();if(!nm){alertBox("Em nhập tên trước khi nộp bài nhé.");$("#hwName").focus();return}LS.set("hwname",nm);
     const T=e1.total+(e2?e2.total:0)+(e3?e3.total:0),P=e1.precheck()+(e2?e2.precheck():0)+(e3?e3.precheck():0),low=P<Math.ceil(T*0.8);
     const vid=$("#ckVid").checked,yh=gs.length?$("#ckYh").checked:null;
-    const miss=[!vid?"🎥 quay video đọc to":null,gs.length&&!yh?"🏫 làm bài Yourhomework":null].filter(Boolean);
-    if(okGo||(!low&&!miss.length)){doSubmit();return}
+    const miss=[!vid?(window.__STREC?"🎤 thu âm đọc to rồi bấm Gửi cô (hoặc gửi video lên Drive)":"🎥 quay video đọc to"):null,gs.length&&!yh?(window.__STREC?"🏫 bấm mở bài Yourhomework":"🏫 làm bài Yourhomework"):null].filter(Boolean);
+    if((okGo&&!(window.__STREC&&miss.length))||(!low&&!miss.length)){doSubmit();return}
     const at=LS.get("hwatt",{});at[id]=(at[id]||0)+1;LS.set("hwatt",at);
     const box=$("#ckWarn");box.hidden=false;
-    box.innerHTML=`${low?`🔁 Em mới đúng <b>${P}/${T}</b> câu. Các câu có dấu <b style="color:#E8524A">✗</b> là câu chưa đúng.<br>Em nên sửa lại cho đúng rồi nộp nhé. Cố lên! 💪`:""}${miss.length?`${low?"<br>":""}⚠️ Em chưa tick: <b>${miss.join(" và ")}</b>.`:""}
-      <div class="wbtns"><button class="btn redo" id="wRedo">🔁 ${low?"LÀM LẠI CÁC CÂU SAI":"QUAY LẠI LÀM TIẾP"}</button><button class="btn goon" id="wGo">Em vẫn muốn nộp bài ➜</button></div>`;
+    box.innerHTML=`${low?`🔁 Em mới đúng <b>${P}/${T}</b> câu. Các câu có dấu <b style="color:#E8524A">✗</b> là câu chưa đúng.<br>Em nên sửa lại cho đúng rồi nộp nhé. Cố lên! 💪`:""}${miss.length?`${low?"<br>":""}⚠️ ${window.__STREC?"Em chưa nộp được, còn thiếu việc bắt buộc":"Em chưa tick"}: <b>${miss.join(" và ")}</b>.`:""}
+      <div class="wbtns"><button class="btn redo" id="wRedo">🔁 ${low?"LÀM LẠI CÁC CÂU SAI":"QUAY LẠI LÀM TIẾP"}</button>${window.__STREC&&miss.length?"":`<button class="btn goon" id="wGo">Em vẫn muốn nộp bài ➜</button>`}</div>`;
     $("#wRedo").onclick=()=>{box.hidden=true;const w=document.querySelector("#hwBody .ex.no")||(miss.length?document.querySelector(".donebox"):null);(w||$("#hwBody")).scrollIntoView({behavior:"smooth",block:"center"})};
-    $("#wGo").onclick=()=>{okGo=true;box.hidden=true;doSubmit()};
+    if($("#wGo"))$("#wGo").onclick=()=>{okGo=true;box.hidden=true;doSubmit()};
     box.scrollIntoView({behavior:"smooth",block:"center"})};
 }
 /* ---- tải danh sách bài (Excel: No · Unit · Detail · Link) ---- */
