@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script>/* Unit 4+: chuyển sang trang unit mới */(function(){var m=location.hash.match(/^#hw-u(\d+)-/);if(m&&m[1]!="3")location.replace("../unit"+m[1]+"/"+location.hash)})();</script>
 <script>/* chạy trên GitHub: nối bài về nhà với Sổ tay của em (điểm về Sheet, file về Drive của cô) */
 (function(){const m=location.hash.match(/~X([A-Za-z0-9_-]+)$/);if(!m)return;let C;try{let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';C=JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return}
  const hid=location.hash.slice(1).split('~')[0],UP={url:"https://script.google.com/macros/s/AKfycbz02vaxnYlwF0mYW9enHTKJFaEDzxiPbE7VuhKo3XMqD6m_sXljEaoxvmS35Qfw0Z3q/exec",secret:"loan2026gui",max:30},LIM=Math.round(UP.max*0.7);
