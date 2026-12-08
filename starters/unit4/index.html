@@ -72,9 +72,35 @@ select{font:inherit;padding:4px 8px;border-radius:10px;border:2px solid var(--bl
 .qcard{border:2px solid var(--line);border-radius:16px;padding:10px 12px}.part{display:inline-block;background:#EFE8FC;color:#5B3FA0;font-weight:800;border-radius:999px;padding:2px 12px;margin-bottom:6px}.bigq{font-size:22px}.qcard .scene{max-width:100%;max-height:42vh;object-fit:contain}
 .recbar{position:sticky;bottom:0;z-index:6;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border:3px solid #9B6BE0;border-radius:16px;padding:8px 10px;margin-top:10px;box-shadow:0 -4px 14px rgba(0,0,0,.08)}.recbar.live{border-color:var(--red);background:#FFF0EF}.recbar .tm{font-weight:800;font-size:20px;min-width:48px}.recbar audio{height:36px;max-width:220px}.chk.mini{margin:0;font-size:15px}
 table.cl{width:100%;border-collapse:collapse}table.cl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}table.cl td:first-child{font-size:24px;width:40px}
+
+.ws .wsx{margin:18px 0 6px;padding-top:6px;border-top:2px dashed var(--line,#e7d9b8)}
+.ws .wsx h3{margin:0;font-size:19px;color:#b3261e}
+.ws .wsvi{margin:2px 0 8px;font-size:14px;color:#6b6b6b;font-style:italic}
+.ws .wstxt{background:#fff8e6;border:1.5px solid #ecd9a8;border-radius:12px;padding:10px 12px;font-size:17px;line-height:1.6;margin:6px 0 10px}
+.opts.abcd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.abcd button{text-align:left}
+.opts .lt{color:#1a5fb4}.opts button.sel .lt{color:#fff}
+.q.miss{font-size:22px;letter-spacing:1px;font-weight:700}
+.inl.one{width:1.6em;text-align:center;font-size:22px;font-weight:700;padding:0;margin:0 2px}
+.inl.lt8{letter-spacing:.35em;font-family:monospace;font-size:20px}
+select.dd{font:inherit;font-weight:700;border:2px solid #c9b98f;border-radius:10px;padding:4px 8px;background:#fff;color:#1a5fb4;max-width:100%}
+.tiles.col{display:flex;flex-direction:column;align-items:stretch}
+.tiles.col .tile{text-align:left}
+ol.olist{margin:6px 0;padding-left:26px;min-height:24px;border:1.5px dashed #c9b98f;border-radius:10px;padding-top:4px;padding-bottom:4px}
+@media(max-width:480px){.opts.abcd{grid-template-columns:1fr}}
+
+.seg.steps button{position:relative}
+.stb{font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:4px;display:inline-block}
+.stb.need{background:#e5484d;color:#fff;animation:pulse 1.2s infinite}
+.stb.ok{background:#2f9e44;color:#fff}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.nudge{background:#fff0f3;border:2px solid #e5484d;border-radius:12px;padding:8px 10px;margin:8px 0;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn.pink{background:#d6336c;color:#fff;box-shadow:0 3px 0 #a61e4d}
+.endbox{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+@media (prefers-reduced-motion:reduce){.stb.need{animation:none}}
 </style></head>
 <body><div class="wrap" id="app"></div>
 <script>const GSX={"2026-12-07": [["Unit 8", "[Luyện tập] Unit Test – Unit 8: My school things", "https://yourhomework.net/quiz/test/000000067011"], ["Unit 8", "[Ôn lần 2] Mẫu câu – Unit 8: My school things", "https://yourhomework.net/vocabulary/lesson/000000386319"]], "2026-12-08": [["Unit 8", "[Ôn lần 2] Từ vựng – Unit 8: My school things", "https://yourhomework.net/vocabulary/lesson/000000014142"], ["Unit 9", "[Học mới] Mẫu câu – Unit 9: Colours", "https://yourhomework.net/vocabulary/lesson/000000285288"]], "2026-12-09": [["Unit 9", "[Học mới] Từ vựng – Unit 9: Colours", "https://yourhomework.net/vocabulary/lesson/000000091214"], ["Unit 7", "[Ôn lần 1] Từ vựng (bộ 2) – Unit 7: Classroom instructions", "https://yourhomework.net/vocabulary/lesson/000000474053"]], "2026-12-10": [["Unit 9", "[Học mới] Luyện tập Unit 9: Colours", "https://yourhomework.net/quiz/test/000000452030"], ["Unit 9", "[Ôn lần 1] Mẫu câu – Unit 9: Colours", "https://yourhomework.net/vocabulary/lesson/000000285288"]], "2026-12-11": [["Unit 9", "[Ôn lần 1] Từ vựng – Unit 9: Colours", "https://yourhomework.net/vocabulary/lesson/000000091214"], ["Unit 8", "[Ôn lần 1] Luyện tập Unit 8: My school things", "https://yourhomework.net/quiz/test/000000087147"]], "2026-12-12": [["Unit 8", "[Ôn lần 1] Luyện tập Unit 8: My school things (002)", "https://yourhomework.net/quiz/test/000000006292"], ["Unit 7", "[Ôn lần 3] Mẫu câu – Unit 7: Classroom instructions", "https://yourhomework.net/vocabulary/lesson/000000310315"]], "2026-12-13": [["Unit 7", "[Ôn lần 3] Từ vựng – Unit 7: Classroom instructions", "https://yourhomework.net/vocabulary/lesson/000000090135"]], "2026-12-14": [["Unit 9", "[Luyện tập] Ngữ pháp – Tìm lỗi sai Unit 9", "https://yourhomework.net/quiz/test/000000094032"], ["Unit 9", "[Luyện tập] English 3 – Unit 9 (Global kids – Ms Phượng)", "https://yourhomework.net/quiz/test/000000010123"]], "2026-12-15": [["Unit 9", "[Luyện tập] Nghe Unit 9: Colours", "https://yourhomework.net/quiz/test/000000050026"], ["Unit 8", "[Ôn lần 1] Ngữ pháp – Tìm lỗi sai Unit 8", "https://yourhomework.net/quiz/test/000000099041"]], "2026-12-16": [["Unit 8", "[Ôn lần 1] Nghe Unit 8: My school things", "https://yourhomework.net/quiz/test/000000073030"], ["Unit 9", "[Luyện tập] Trắc nghiệm nâng cao – Unit 9: Colours", "https://yourhomework.net/quiz/test/000000178081"]], "2026-12-17": [["Unit 9", "[Luyện tập] Từ vựng (bộ 2) – Unit 9: Colours", "https://yourhomework.net/vocabulary/lesson/000000080277"], ["Unit 10", "[Học mới] Mẫu câu – Unit 10: Break time activities", "https://yourhomework.net/vocabulary/lesson/000000434274"]], "2026-12-18": [["Unit 10", "[Học mới] Từ vựng – Unit 10: Break time activities", "https://yourhomework.net/vocabulary/lesson/000000025173"], ["Unit 9", "[Luyện tập] Unit Test – Unit 9: Colours", "https://yourhomework.net/quiz/test/000000174023"]], "2026-12-19": [["Unit 9", "[Ôn lần 2] Mẫu câu – Unit 9: Colours", "https://yourhomework.net/vocabulary/lesson/000000285288"], ["Unit 9", "[Ôn lần 2] Từ vựng – Unit 9: Colours", "https://yourhomework.net/vocabulary/lesson/000000091214"]], "2026-12-20": [["Unit 8", "[Ôn lần 1] Từ vựng (bộ 2) – Unit 8: My school things", "https://yourhomework.net/vocabulary/lesson/000000055405"]], "2026-12-21": [["Unit 10", "[Học mới] Luyện tập Unit 10: Break time activities", "https://yourhomework.net/quiz/test/000000391031"], ["Unit 10", "[Ôn lần 1] Mẫu câu – Unit 10: Break time activities", "https://yourhomework.net/vocabulary/lesson/000000434274"]]};</script>
-<script src="data.js?v=4"></script>
-<script src="app.js?v=3"></script>
+<script src="data.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body></html>

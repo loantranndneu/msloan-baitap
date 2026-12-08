@@ -74,39 +74,51 @@ function paneVocab(d){const card=(w,pre)=>`<div class="vcard${pre?" pre":""}" da
 let QN=0;
 function qHTML(it,key,n){
   const v=(STATE[key]||{}).v??"";const img=it.img?`<img class="qi" src="${it.img}" alt="">`:"";
-  const sel=(opts,cur)=>`<div class="opts">${opts.map((o,i)=>`<button type="button" data-o="${i}" class="${String(cur)===String(i)?"sel":""}">${esc(o)}</button>`).join("")}</div>`;
+  const L=it.t=="mc"||it.t=="odd"||it.t=="multi";const cs=String(v).split(",");
+  const sel=(opts,cur)=>`<div class="opts${L?" abcd":""}">${opts.map((o,i)=>`<button type="button" data-o="${i}" class="${(it.t=="multi"?cs.includes(String(i)):String(cur)===String(i))?"sel":""}">${L?`<b class="lt">${"ABCD"[i]}.</b> `:""}${esc(o)}</button>`).join("")}</div>`;
+  const ddsel=`<select class="dd"><option value="">Chọn</option>${(it.o||[]).map(o=>`<option${o===v?" selected":""}>${esc(o)}</option>`).join("")}</select>`;
   let body="";
   if(it.t=="mc")body=`${img}<div class="q">${hl(it.q)}</div>${sel(it.o,v)}`;
   else if(it.t=="gap"){const p=esc(it.q).replace("___",`<input class="inl" value="${esc(v)}" autocomplete="off" autocapitalize="off">`);body=`${img}${it.box?`<div class="wbox">${it.box.map(esc).join(" · ")}</div>`:""}<div class="q">${p.includes("<input")?p:p+` <input class="inl" value="${esc(v)}">`}</div>`}
   else if(it.t=="pic")body=`<img class="qi big" src="${IMG[it.w]}" alt=""><div class="q">Nhìn hình, viết từ: <input class="inl" value="${esc(v)}" autocomplete="off" autocapitalize="off"> <small class="muted">(${it.w.length} chữ cái, bắt đầu bằng <b>${it.w[0]}</b>)</small></div>`;
   else if(it.t=="tr")body=`<div class="q">🇻🇳 Dịch sang tiếng Anh: <b>${esc(it.vi)}</b></div><input class="wide" value="${esc(v)}" autocomplete="off" autocapitalize="off">`;
-  else if(it.t=="odd")body=`<div class="q">Choose the odd one out. Chọn từ <b>khác loại</b>:</div>${sel(it.o,v)}`;
+  else if(it.t=="odd")body=`<div class="q">Odd one out.</div>${sel(it.o,v)}`;
+  else if(it.t=="multi")body=`<div class="q">${esc(it.q)}</div>${sel(it.o,v)}`;
+  else if(it.t=="miss")body=`<div class="q miss">${esc(it.w.slice(0,it.i))}<input class="inl one" maxlength="1" value="${esc(v)}" autocomplete="off" autocapitalize="off">${esc(it.w.slice(it.i+1))}</div>`;
+  else if(it.t=="dd")body=`<div class="q">${it.q.includes("___")?hl(it.q).replace("<span class='blank'>___</span>",ddsel):esc(it.q)+" → "+ddsel}</div>`;
+  else if(it.t=="hint")body=`<div class="q">${esc(it.q)}</div><div class="hintw"><input class="inl lt8" maxlength="${it.a.length}" style="width:${it.a.length*1.15+1.2}em" value="${esc(v)}" autocomplete="off" autocapitalize="off"> <small class="muted">(${it.a.length} chữ cái)</small></div>`;
+  else if(it.t=="ordp"){const sh=shuffle(it.p.map((x,i)=>i),hash(it.p[0])+5);const got=v?v.split("|"):[];body=`<div class="q">Bấm lần lượt từng câu theo đúng thứ tự:</div><div class="tiles col">${sh.map(i=>`<button type="button" class="tile" ${got.includes(it.p[i])?"disabled":""}>${esc(it.p[i])}</button>`).join("")}</div><ol class="built olist">${got.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><button type="button" class="btn ghost sm clr">↺ Xếp lại</button>`}
   else if(it.t=="ord"){const w=shuffle(it.s.replace(/[.?!]$/,"").split(" "),hash(it.s)+3);body=`<div class="q">Sắp xếp thành câu đúng:</div><div class="tiles">${w.map(x=>`<button type="button" class="tile">${esc(x)}</button>`).join("")}</div><div class="built">${esc(v)}</div><button type="button" class="btn ghost sm clr">↺ Xếp lại</button>`}
-  else if(it.t=="tf")body=`${it.img?`<img class="qi" src="${it.img}" alt="">`:""}<div class="q">${esc(it.s)}</div>${sel(["✓ Đúng","✗ Sai"],v)}`;
+  else if(it.t=="tf")body=`${it.img?`<img class="qi" src="${it.img}" alt="">`:""}<div class="q">${esc(it.s)}</div>${sel(["True","False"],v)}`;
   else if(it.t=="qa")body=`${img}<div class="q">${hl(it.q).replace("___",`<input class="inl" value="${esc(v)}" autocomplete="off" autocapitalize="off">`)}</div>`;
   return `<div class="ex" data-k="${key}" data-n="${n}"><span class="no">${n}</span><div class="exb">${body}<div class="fb"></div></div></div>`}
 const hl=s=>esc(s).replace(/___/g,"<span class='blank'>___</span>");
-function answerOf(it){if(it.t=="mc"||it.t=="odd")return it.o[typeof it.a=="number"?it.a:it.o.indexOf(it.a)];if(it.t=="tf")return it.ok?"✓ Đúng":"✗ Sai";if(it.t=="ord")return it.s;if(it.t=="pic")return it.w;return first(it.a)}
+function answerOf0(it){return it.o[typeof it.a=="number"?it.a:it.o.indexOf(it.a)]}
+function answerOf(it){if(it.t=="miss")return it.w;if(it.t=="dd")return it.a;if(it.t=="multi")return it.a.map(i=>"ABCD"[i]+". "+it.o[i]).join(" + ");if(it.t=="ordp")return it.p.join(" → ");if(it.t=="hint")return it.a;if(it.t=="mc"||it.t=="odd")return it.o[typeof it.a=="number"?it.a:it.o.indexOf(it.a)];if(it.t=="tf")return it.ok?"True":"False";if(it.t=="mc"||it.t=="odd")return "ABCD"[it.o.indexOf(answerOf0(it))]+". "+answerOf0(it);if(it.t=="ord")return it.s;if(it.t=="pic")return it.w;return first(it.a)}
 function grade1(it,v){if(v===""||v==null)return null;
+  if(it.t=="miss")return norm(v)===it.w[it.i]; if(it.t=="dd")return v===it.a; if(it.t=="multi")return v===it.a.join(","); if(it.t=="ordp")return v===it.p.join("|"); if(it.t=="hint")return ok(it.a,v);
   if(it.t=="mc")return +v===it.a; if(it.t=="odd")return it.o[+v]===it.a; if(it.t=="tf")return (+v===0)===it.ok;
   if(it.t=="ord")return norm(v)===norm(it.s); if(it.t=="pic")return ok(it.a,v); return ok(it.a,v)}
 function mountItems(root,items,prefix,start){
   root.innerHTML=items.map((it,i)=>qHTML(it,prefix+i,(start||0)+i+1)).join("");
   root.querySelectorAll(".ex").forEach((el,i)=>{const it=items[i],key=el.dataset.k;
     const setv=v=>{STATE[key]={v,ok:null};saveState();el.classList.remove("good","no");el.querySelector(".fb").innerHTML=""};
-    el.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{el.querySelectorAll(".opts button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");setv(b.dataset.o)});
+    el.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(it.t=="multi"){b.classList.toggle("sel");const on=[...el.querySelectorAll(".opts button.sel")].map(x=>x.dataset.o).sort();setv(on.join(","));return}el.querySelectorAll(".opts button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");setv(b.dataset.o)});
+    el.querySelectorAll("select.dd").forEach(sl=>sl.onchange=()=>setv(sl.value));
+    if(it.t=="ordp"){const ol=el.querySelector(".olist");el.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(t.disabled)return;t.disabled=true;ol.insertAdjacentHTML("beforeend",`<li>${esc(t.textContent)}</li>`);setv([...ol.children].map(li=>li.textContent).join("|"))});
+      el.querySelector(".clr").onclick=()=>{ol.innerHTML="";el.querySelectorAll(".tile").forEach(t=>t.disabled=false);setv("")}}
     el.querySelectorAll("input").forEach(inp=>inp.oninput=()=>setv(inp.value));
     if(it.t=="ord"){const built=el.querySelector(".built");el.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(t.disabled)return;t.disabled=true;const s=(built.textContent?built.textContent+" ":"")+t.textContent;built.textContent=s;setv(s)});
       el.querySelector(".clr").onclick=()=>{built.textContent="";el.querySelectorAll(".tile").forEach(t=>t.disabled=false);setv("")}}
     if(STATE[key]&&STATE[key].ok!=null)showFb(el,it,STATE[key].ok)})}
 function showFb(el,it,good){el.classList.toggle("good",good);el.classList.toggle("no",!good);
-  el.querySelector(".fb").innerHTML=good?`<span class="okc">✓ Đúng rồi!</span>`:`<span class="noc">✗ Chưa đúng.</span> Đáp án: <b class="ans">${esc(answerOf(it))}</b>${it.vi?` <span class="muted">(${esc(it.vi)})</span>`:""}`}
+  el.querySelector(".fb").innerHTML=good?`<span class="okc">✓ Correct!</span>`:`<span class="noc">✗</span> Answer: <b class="ans">${esc(answerOf(it))}</b>${it.vi?` <span class="muted">(${esc(it.vi)})</span>`:""}`}
 function checkBlock(root,items,prefix){let s=0,t=0,miss=0;root.querySelectorAll(".ex").forEach((el,i)=>{const it=items[i],key=prefix+i,st=STATE[key]||{};const g=grade1(it,st.v);t++;if(g==null){miss++;return}STATE[key]={v:st.v,ok:g};if(g)s++;showFb(el,it,g)});saveState();return {s,t,miss}}
 function blockUI(pane,title,items,prefix,extra){
   pane.innerHTML=`<div class="card"><h2>${title}</h2>${extra||""}<div class="exlist"></div><div class="row"><button class="btn" data-chk>✅ Kiểm tra</button><span class="res"></span></div></div>`;
   const list=pane.querySelector(".exlist");mountItems(list,items,prefix);
   pane.querySelector("[data-chk]").onclick=()=>{const r=checkBlock(list,items,prefix);pane.querySelector(".res").innerHTML=r.miss?`<span class="noc">Còn ${r.miss} câu chưa làm.</span>`:`<b>${r.s}/${r.t}</b> câu đúng ${r.s==r.t?"🎉":"· xem đáp án đỏ và sửa vào vở"}`;markTabs()}}
-function paneEx(d){blockUI($("#pane-ex"),"✏️ Bài tập <small class='muted'>làm hết rồi bấm Kiểm tra</small>",d.ex,"ex",d.rule?`<div class="rule">${d.rule}</div>`:"")}
+function paneEx(d){if(d.ws)return paneWS(d);blockUI($("#pane-ex"),"✏️ Bài tập <small class='muted'>làm hết rồi bấm Kiểm tra</small>",d.ex,"ex",d.rule?`<div class="rule">${d.rule}</div>`:"")}
 
 /* ---- Nghe ---- */
 function paneListen(d){const P=$("#pane-listen");P.innerHTML=`<div class="card"><h2>🎧 Nghe <small class="muted">bấm 🔊 nghe bao nhiêu lần cũng được</small></h2><div id="lsec"></div><div class="row"><button class="btn" id="lchk">✅ Kiểm tra phần nghe</button><span class="res"></span></div></div>`;
@@ -121,7 +133,7 @@ function listenPart(sec,L,key){
     sec.querySelectorAll(".lrow").forEach(r=>r.querySelectorAll(".pbox").forEach(b=>b.onclick=()=>{r.querySelectorAll(".pbox").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");STATE[r.dataset.k]={v:b.dataset.o};saveState()}))}
   if(L.k=="abc"){sec.innerHTML+=L.items.map((it,i)=>`<div class="lrow" data-k="${key}_${i}"><span class="no">${i+1}</span>${sbtn(it.say)}<div><div class="q">${esc(it.q)}</div><div class="opts">${it.o.map((o,j)=>`<button type="button" data-o="${j}" class="${String(st(key+"_"+i))===String(j)?"sel":""}"><b>${"ABC"[j]}</b> ${esc(o)}</button>`).join("")}</div></div><div class="fb"></div></div>`).join("");
     sec.querySelectorAll(".lrow").forEach(r=>r.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{r.querySelectorAll(".opts button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");STATE[r.dataset.k]={v:b.dataset.o};saveState()}))}
-  if(L.k=="write"){sec.innerHTML+=L.items.map((it,i)=>`<div class="lrow" data-k="${key}_${i}"><span class="no">${i+1}</span>${sbtn(it.say)}<input class="inl" value="${esc(st(key+"_"+i)||"")}" autocomplete="off" autocapitalize="off"><div class="fb"></div></div>`).join("");
+  if(L.k=="write"){sec.innerHTML+=L.items.map((it,i)=>`<div class="lrow" data-k="${key}_${i}"><span class="no">${i+1}</span>${sbtn(it.say)}<input class="${it.sent?"wide":"inl"}" value="${esc(st(key+"_"+i)||"")}" autocomplete="off" autocapitalize="off"><div class="fb"></div></div>`).join("");
     sec.querySelectorAll(".lrow input").forEach(inp=>inp.oninput=()=>{STATE[inp.closest(".lrow").dataset.k]={v:inp.value};saveState()})}
   if(L.k=="match"){const ord=shuffle(L.o.map((w,i)=>i),hash(key)+1);
     sec.innerHTML+=`${sbtn(L.say.join(" ... "),"Nghe cả bài")} <span class="muted small">hoặc nghe từng người:</span><div class="mgrid">${L.people.map((p,i)=>`<div class="lrow" data-k="${key}_${i}"><button type="button" class="who" data-say="${esc(L.say[i])}"><img src="${IMG[p]}" alt=""><b>${esc(p)}</b>🔊</button><span>→</span><select><option value="">chọn</option>${ord.map((j,x)=>`<option value="${j}" ${String(st(key+"_"+i))===String(j)?"selected":""}>${"ABCDE"[x]}</option>`).join("")}</select><div class="fb"></div></div>`).join("")}</div>
@@ -159,7 +171,9 @@ function spkCard(s,n){return `<div class="spk"><div class="sq"><span class="no">
 function paneSpeak(d){const P=$("#pane-speak"),C=d.cam,k=C.proj,L=PROJECT.lines;
  const Q=[...C.p2.map(x=>({...x,part:"Part 2 · Nhìn tranh trả lời",img:IMG.scene,big:1})),...C.p3.qs.map(x=>({...x,part:"Part 3 · Hỏi về đồ vật",img:C.p3.img})),...C.p4.map(x=>({...x,part:"Part 4 · Nói về em",img:x.img}))];
  let mode="cam",qi=0;
- P.innerHTML=`<div class="card spkwrap"><div class="seg"><button data-m="cam" class="on">🗣 Speaking hôm nay <small>${Q.length} câu</small></button><button data-m="proj">📣 Project: ${PROJECT.name}</button></div>
+ P.innerHTML=`<div class="card spkwrap"><p class="small" style="margin:0 0 6px"><b>Hôm nay em làm 2 bước:</b> ① Speaking hôm nay → ② Project. <b class="r">Làm đủ cả 2 bước</b> mới nộp được bài.</p>
+  <div class="seg steps"><button data-m="cam" class="on">① 🗣 Speaking hôm nay <small>${Q.length} câu</small> <i class="stb" data-sb="speak"></i></button><button data-m="proj">② 📣 Project: ${PROJECT.name} <i class="stb" data-sb="proj"></i></button></div>
+  <div id="nextStep"></div>
   <div id="spkBody"></div>
   <div class="recbar" id="recbar"><button type="button" class="btn red" data-r>🎤 Thu âm</button><span class="tm" data-t>0:00</span><audio controls hidden></audio><button type="button" class="btn" data-send hidden>📤 Gửi cô</button><span data-st class="small"></span>
    <label class="chk mini"><input type="checkbox" data-done> Đã nói xong</label></div></div>`;
@@ -171,10 +185,11 @@ function paneSpeak(d){const P=$("#pane-speak"),C=d.cam,k=C.proj,L=PROJECT.lines;
    <div class="sq"><span class="no">${qi+1}</span><b class="bigq">${esc(s.q)}</b> ${sbtn(s.q,"")} <button type="button" class="btn ghost sm" data-tr>🇻🇳 Dịch</button></div>
    <div class="vi" hidden>👉 ${esc(s.vi)}</div><div class="st">🧩 Cấu trúc: <span class="r">${esc(s.st)}</span></div>
    <button type="button" class="btn ghost sm" data-md>💬 Xem câu mẫu</button><div class="md" hidden><b class="ans">${esc(s.m)}</b> ${sbtn(s.m,"")}<div class="vi">🇻🇳 ${esc(s.mv)}</div></div>
-   <div class="row" style="justify-content:flex-end">${qi<Q.length-1?`<button class="btn" data-nx2>Câu tiếp ▶</button>`:`<span class="okc">🎉 Hết rồi! Bấm ⏹ ở thanh dưới để dừng thu âm và gửi cô.</span>`}</div></div>
+   <div class="row" style="justify-content:flex-end">${qi<Q.length-1?`<button class="btn" data-nx2>Câu tiếp ▶</button>`:`<div class="endbox"><span class="okc">🎉 Hết câu rồi! Bấm ⏹ ở thanh dưới để dừng, nghe lại và Gửi cô.</span><button class="btn pink" data-goproj>Tiếp: ② Project ▶</button></div>`}</div></div>
   ${d.zalo?`<label class="chk"><input type="checkbox" data-zalo ${STATE.zalo?"checked":""}> 🗣 Em đã quay câu trả lời Speaking và gửi lên nhóm Zalo</label>`:""}`;
   body.querySelector("[data-pv]").onclick=()=>{qi--;drawCam()};body.querySelectorAll("[data-nx],[data-nx2]").forEach(b=>b.onclick=()=>{qi++;drawCam();say(Q[qi].q)});
   body.querySelectorAll(".dot").forEach(b=>b.onclick=()=>{qi=+b.dataset.i;drawCam()});
+  const gp=body.querySelector("[data-goproj]");if(gp)gp.onclick=()=>goMode("proj");
   body.querySelector("[data-tr]").onclick=()=>{const v=body.querySelector(".sq+.vi");v.hidden=!v.hidden};
   const md=body.querySelector("[data-md]");md.onclick=()=>{const m=md.nextElementSibling;m.hidden=!m.hidden;md.textContent=m.hidden?"💬 Xem câu mẫu":"🙈 Ẩn câu mẫu"};
   const z=body.querySelector("[data-zalo]");if(z)z.onchange=()=>{STATE.zalo=z.checked;saveState()}}
@@ -182,16 +197,20 @@ function paneSpeak(d){const P=$("#pane-speak"),C=d.cam,k=C.proj,L=PROJECT.lines;
   <div class="label"><b>Hôm nay:</b> ${/^🎤/.test(L[k][0])?`<b class="r">${esc(L[k][0])}</b> · ${esc(L[k][1])}`:`thêm câu <span class="r">${esc(L[k][0])}</span> <button type="button" class="btn ghost sm" data-pm>💬 Câu mẫu</button><span class="md" hidden> <b class="ans">${esc(L[k][1])}</b> ${sbtn(L[k][1],"")}</span>`}</div>
   <p class="small muted">Bài nói của em đến hôm nay (viết vào vở, điền thông tin của em), rồi bấm 🎤 ở thanh dưới và nói to cả bài:</p><ol class="script">${L.slice(0,k+1).filter(x=>!/^🎤/.test(x[0])).map(x=>`<li>${hl(x[0])} <button class="btn ghost sm" data-say="${esc(x[1])}">🔊 mẫu</button></li>`).join("")}</ol>`;
   const pm=body.querySelector("[data-pm]");if(pm)pm.onclick=()=>{pm.nextElementSibling.hidden=!pm.nextElementSibling.hidden}}
- const draw=()=>{mode=="cam"?drawCam():drawProj();rec.bind(mode=="cam"?"speak":"proj")};
- P.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{if(rec.busy()){alert("Em bấm ⏹ dừng thu âm trước nhé!");return}mode=b.dataset.m;P.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x==b));draw()});
- const rec=makeRec($("#recbar"));draw()}
-function makeRec(bar){const btn=bar.querySelector("[data-r]"),tm=bar.querySelector("[data-t]"),au=bar.querySelector("audio"),snd=bar.querySelector("[data-send]"),stt=bar.querySelector("[data-st]"),dn=bar.querySelector("[data-done]");
+ const draw=()=>{mode=="cam"?drawCam():drawProj();rec.bind(mode=="cam"?"speak":"proj");upd()};
+ function upd(){["speak","proj"].forEach(k=>{const b=P.querySelector(`[data-sb="${k}"]`);const dn=!!STATE["rec_"+k];b.textContent=dn?"✓ xong":"chưa làm";b.className="stb "+(dn?"ok":"need")});
+  const ns=$("#nextStep");ns.innerHTML=(mode=="cam"&&STATE.rec_speak&&!STATE.rec_proj)?`<div class="nudge">👉 Xong bước ①! Còn <b>bước ② Project</b> nữa nhé. <button class="btn pink sm" data-goproj2>Làm Project ▶</button></div>`:(mode=="proj"&&!STATE.rec_speak?`<div class="nudge">👈 Em chưa làm <b>bước ① Speaking hôm nay</b>. <button class="btn sm" data-gocam>Về bước ①</button></div>`:"");
+  const a=ns.querySelector("[data-goproj2]");if(a)a.onclick=()=>goMode("proj");const c=ns.querySelector("[data-gocam]");if(c)c.onclick=()=>goMode("cam")}
+ function goMode(m){if(rec.busy()){alert("Em bấm ⏹ dừng thu âm trước nhé!");return}mode=m;P.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x.dataset.m==m));draw();P.scrollIntoView({behavior:"smooth"})}
+ P.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>goMode(b.dataset.m));window.__goSpk=m=>{if(!rec.busy())goMode(m)};
+ const rec=makeRec($("#recbar"),()=>upd());draw()}
+function makeRec(bar,onchg){onchg=onchg||(()=>{});const btn=bar.querySelector("[data-r]"),tm=bar.querySelector("[data-t]"),au=bar.querySelector("audio"),snd=bar.querySelector("[data-send]"),stt=bar.querySelector("[data-st]"),dn=bar.querySelector("[data-done]");
  let key="speak",mr=null,chunks=[],blob=null,t0=0,iv=null;const blobs={};
- dn.onchange=()=>{STATE["rec_"+key]=dn.checked;saveState()};
+ dn.onchange=()=>{STATE["rec_"+key]=dn.checked;saveState();onchg()};
  const show=()=>{dn.checked=!!STATE["rec_"+key];const b=blobs[key];au.hidden=!b;snd.hidden=!(b&&window.__STREC);if(b)au.src=URL.createObjectURL(b);else au.removeAttribute("src");stt.textContent=STATE["sent_"+key]?"✅ Cô đã nhận.":"";tm.textContent="0:00";btn.textContent="🎤 Thu âm"};
  btn.onclick=async()=>{if(mr&&mr.state=="recording"){mr.stop();return}
   try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(s);mr.ondataavailable=e=>chunks.push(e.data);
-   mr.onstop=()=>{clearInterval(iv);s.getTracks().forEach(t=>t.stop());blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});blobs[key]=blob;STATE["rec_"+key]=true;saveState();show();stt.textContent=window.__STREC?"Nghe lại, ổn thì bấm Gửi cô.":"Đã thu. Em quay video gửi Zalo nếu cô yêu cầu.";bar.classList.remove("live")};
+   mr.onstop=()=>{clearInterval(iv);s.getTracks().forEach(t=>t.stop());blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});blobs[key]=blob;STATE["rec_"+key]=true;saveState();show();onchg();stt.textContent=window.__STREC?"Nghe lại, ổn thì bấm Gửi cô.":"Đã thu. Em quay video gửi Zalo nếu cô yêu cầu.";bar.classList.remove("live")};
    mr.start();t0=Date.now();iv=setInterval(()=>{const x=Math.round((Date.now()-t0)/1000);tm.textContent=Math.floor(x/60)+":"+String(x%60).padStart(2,"0")},500);btn.textContent="⏹ Dừng";stt.textContent="🔴 Đang thu…";bar.classList.add("live")}
   catch(e){stt.textContent="Máy chưa cho thu âm. Em quay video gửi Zalo nhé."}};
  snd.onclick=async()=>{const b=blobs[key];if(!b||!window.__STREC)return;snd.disabled=true;stt.textContent="⏳ Đang gửi…";const r=await window.__STREC(b,({speak:"speaking ",proj:"project "}[key])+DAY.id);
@@ -267,7 +286,7 @@ function paneYhw(d){const Y=yhw(d);$("#pane-yhw").innerHTML=`<div class="card"><
 /* ---- Nộp bài ---- */
 function collect(){const d=DAY;let s=0,t=0,miss=0;const wr=[];let n=0;
  const add=(q,ans,g,v)=>{n++;t++;if(g==null){miss++;return}if(g)s++;else wr.push({n,q:String(q).slice(0,90),a:String(v||"").slice(0,80),c:String(ans).slice(0,90)})};
- d.ex.forEach((it,i)=>{const st=STATE["ex"+i]||{};add(it.q||it.vi||it.s||it.w||(it.o||[]).join("/"),answerOf(it),grade1(it,st.v),st.v)});
+ exItems(d).forEach(([it,k])=>{const st=STATE[k]||{};add(it.q||it.vi||it.s||it.w||(it.p||it.o||[]).join("/"),answerOf(it),grade1(it,st.v),st.v)});
  (d.listen||[]).forEach((L,si)=>listenAnswers(L).forEach((A,i)=>{const v=(STATE["l"+si+"_"+i]||{}).v;add("Nghe: "+A.q,A.show,v==null||v===""?null:(A.txt?ok(A.a,v):String(v)===A.a),v)}));
  if(d.read)d.read.qs.forEach((it,i)=>{const st=STATE["rq"+i]||{};add("Đọc: "+(it.q||it.s),answerOf(it),grade1(it,st.v),st.v)});
  if(d.write)d.write.items.forEach((it,i)=>{if(it.show=="full")return;const v=(STATE["w"+i]||{}).v;add("Viết câu "+i,it.model,v?ok(it.model,v):null,v)});
@@ -276,7 +295,7 @@ function checklist(){const d=DAY,c=collect(),items=[];
  items.push(["ex","✏️ Bài tập + Nghe + Đọc + Viết",c.miss?"⬜":c.wr.length?"❌":"✅",c.miss?`còn ${c.miss} câu chưa làm`:`${c.s}/${c.t} câu đúng`]);
  if(d.read&&d.read.aloud)items.push(["read","📢 Đọc to",STATE.rec_read?"✅":"⬜",STATE.rec_read?"đã đọc":"chưa đọc to"]);
  items.push(["speak","🗣 Speaking Cambridge",STATE.rec_speak?"✅":"⬜",STATE.rec_speak?"đã nói":"chưa nói"]);
- items.push(["speak","📣 Project "+PROJECT.name,STATE.rec_proj?"✅":"⬜",STATE.rec_proj?"đã luyện":"chưa luyện"]);
+ items.push(["speak:proj","📣 Project "+PROJECT.name,STATE.rec_proj?"✅":"⬜",STATE.rec_proj?"đã luyện":"chưa luyện"]);
  if(d.zalo)items.push(["speak","📲 Gửi video Speaking lên Zalo",STATE.zalo?"✅":"⬜",STATE.zalo?"đã gửi":"chưa tick"]);
  if(d.write)items.push(["write","📝 Đoạn văn trong vở",STATE.vo?"✅":"⬜",STATE.vo?"đã viết":"chưa viết"]);
  if(d.book)items.push(["book","📒 Sách trang "+d.book.p,STATE.book?"✅":"⬜",STATE.book?"đã làm":"chưa làm"]);
@@ -296,12 +315,21 @@ function paneSubmit(d){const Y=yhw(d);$("#pane-submit").innerHTML=`<div class="c
   if(window.__STBACK&&sent)$("#subres").insertAdjacentHTML("beforeend",`<button class="btn ghost" onclick="window.__STBACK()">🏠 Về trang của em</button>`)};
  refreshSubmit()}
 function refreshSubmit(){const el=$("#cl");if(!el)return;const {items}=checklist();el.innerHTML=`<table class="cl">${items.map(([tab,n,ic,info])=>`<tr><td>${ic}</td><td><b>${n}</b><br><span class="muted small">${info}</span></td><td>${ic=="✅"?"":`<button class="btn ghost sm" data-go="${tab}">Làm →</button>`}</td></tr>`).join("")}</table>`;
- el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showTab(b.dataset.go))}
+ el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,m]=b.dataset.go.split(":");showTab(t);if(window.__goSpk)window.__goSpk(m||"cam")})}
 function markTabs(){const d=DAY;const bad={ex:0,listen:0,read:0,write:0};
- d.ex.forEach((it,i)=>{if((STATE["ex"+i]||{}).ok===false)bad.ex++});(d.listen||[]).forEach((L,si)=>listenAnswers(L).forEach((A,i)=>{if((STATE["l"+si+"_"+i]||{}).ok===false)bad.listen++}));
+ exItems(d).forEach(([it,k])=>{if((STATE[k]||{}).ok===false)bad.ex++});(d.listen||[]).forEach((L,si)=>listenAnswers(L).forEach((A,i)=>{if((STATE["l"+si+"_"+i]||{}).ok===false)bad.listen++}));
  if(d.read)d.read.qs.forEach((it,i)=>{if((STATE["rq"+i]||{}).ok===false)bad.read++});if(d.write)d.write.items.forEach((it,i)=>{if((STATE["w"+i]||{}).ok===false)bad.write++});
  Object.entries(bad).forEach(([k,n])=>{const b=$(`#tabs [data-tab="${k}"] .bad`);if(b){b.hidden=!n;b.textContent="✗"+n}})}
 
 /* ---- khởi động ---- */
 function route(){const id=(location.hash.slice(1).split("~")[0]||"").split(".")[0];const d=BTD.find(x=>x.id==id);if(d)run(d);else home();window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
+
+/* ---- Worksheet kiểu đề trên trường (Exercise 1, 2, 3...) ---- */
+function paneWS(d){const P=$("#pane-ex");let n=0;const all=[];
+ P.innerHTML=`<div class="card ws"><h2>✏️ Exercises <small class="muted">${d.ws.reduce((a,e)=>a+e.items.length,0)} câu · làm hết rồi bấm Kiểm tra</small></h2>${d.rule?`<div class="rule">${d.rule}</div>`:""}${d.ws.map((e,j)=>{const box=e.items[0]&&e.items[0].box;const h=`<div class="wsx"><h3>Exercise ${j+1}. ${esc(e.h)}</h3><p class="wsvi">${esc(e.vi)}</p>${e.txt?`<div class="wstxt">${esc(e.txt)} ${sbtn(e.txt,"")}</div>`:""}${box?`<div class="wbox">${box.map(esc).join(" · ")}</div>`:""}<div class="exlist" data-j="${j}"></div></div>`;return h}).join("")}<div class="row"><button class="btn" data-chk>✅ Kiểm tra</button><span class="res"></span></div></div>`;
+ d.ws.forEach((e,j)=>{const list=P.querySelector(`.exlist[data-j="${j}"]`);mountItems(list,e.items,"ws"+j+"_",n);n+=e.items.length;all.push([list,e.items,"ws"+j+"_"])});
+ P.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
+ P.querySelector("[data-chk]").onclick=()=>{let s=0,t=0,miss=0;all.forEach(([l,it,p])=>{const r=checkBlock(l,it,p);s+=r.s;t+=r.t;miss+=r.miss});
+  P.querySelector(".res").innerHTML=miss?`<span class="noc">Còn ${miss} câu chưa làm.</span>`:`<b>${s}/${t}</b> câu đúng ${s==t?"🎉":"· xem đáp án đỏ và sửa vào vở"}`;markTabs()}}
+function exItems(d){if(!d.ws)return d.ex.map((it,i)=>[it,"ex"+i]);const r=[];d.ws.forEach((e,j)=>e.items.forEach((it,i)=>r.push([it,"ws"+j+"_"+i])));return r}
