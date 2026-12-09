@@ -63,14 +63,14 @@ function meter(stream){let ctx,an,buf,raf,peak=0,loud=0,last=Date.now(),t0=Date.
       if(m>0.04){loud++;last=Date.now();if(w.dataset.k==='q'){w.className='w on ok';w.innerHTML='✅ Máy đã nghe thấy tiếng em. Em đọc tiếp nhé!';w.dataset.k='ok'}}
       else if(Date.now()-last>4000&&w.dataset.k!=='q'){w.dataset.k='q';w.className='w on';w.innerHTML='⚠️ Máy <b>chưa nghe thấy tiếng</b> em. Em đọc <b>to</b> hơn, ngồi gần máy hơn'+(b.querySelector('select').options.length>1?', hoặc <b>chọn micro khác</b> ở dưới rồi thu lại.':'. Nếu thanh màu vẫn không nhảy, em cắm tai nghe có micro.')}}
     raf=requestAnimationFrame(tick)};tick();
-  return {stop(){cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}b.classList.remove('on');delete w.dataset.k;return {peak,loud,dur:Date.now()-t0,ok:!an||loud>=3}}}}
+  return {stop(){cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}b.classList.remove('on');delete w.dataset.k;return {peak,loud,dur:Date.now()-t0,ok:!an||!ctx||ctx.state!=='running'||loud>=3}}}}
 /* ---- bọc MediaRecorder ---- */
 const OMR=window.MediaRecorder;
 class MR extends OMR{constructor(s,o){super(s,o);this.__mic=MIC.has(s);this.__s=s;
   if(this.__mic){this.addEventListener('stop',()=>{const r=this.__m?this.__m.stop():null;this.__m=null;cur=null;
     if(r&&!r.ok)setTimeout(()=>{[...document.querySelectorAll('[data-send]')].filter(x=>!x.hidden&&x.offsetParent).forEach(x=>x.classList.add('mj-hide'))},150),setTimeout(()=>modal('🔇 Bản thu chưa có tiếng','<p>Máy <b>không nghe thấy</b> tiếng em trong bản vừa thu, nên cô sẽ không nghe được.</p><ol><li>Em ngồi gần máy, đọc <b>to và rõ</b>.</li><li>Khi thu, nhìn <b>thanh màu</b> ở dưới màn hình phải <b>nhảy lên</b> theo tiếng em.</li><li>Nếu thanh không nhảy: chọn <b>micro khác</b> ở thanh dưới, hoặc cắm tai nghe có micro.</li></ol><p>Em bấm <b>🎤 Thu lại</b> nhé.</p>'),50);
     else if(r)setTimeout(()=>{const L=[...document.querySelectorAll('[data-send]')].filter(x=>!x.hidden&&!x.disabled&&x.offsetParent);L.forEach(x=>x.classList.add('mj-pend'));if(L.length){UNSENT=true;L[0].scrollIntoView({block:'center',behavior:'smooth'})}},150)})}}
-  start(ts){if(this.__mic){cur=this;document.querySelectorAll('.mj-hide,.mj-pend').forEach(x=>x.classList.remove('mj-hide','mj-pend'));this.__m=meter(this.__s);return super.start(ts||1000)}return ts===undefined?super.start():super.start(ts)}}
+  start(ts){if(this.__mic){cur=this;document.querySelectorAll('.mj-hide,.mj-pend').forEach(x=>x.classList.remove('mj-hide','mj-pend'));this.__m=meter(this.__s);return ts===undefined?super.start():super.start(ts)}return ts===undefined?super.start():super.start(ts)}}
 try{Object.defineProperty(MR,'name',{value:'MediaRecorder'})}catch(e){}
 window.MediaRecorder=MR;
 /* ---- chuyển tab / rời trang ---- */

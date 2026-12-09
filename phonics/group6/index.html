@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><script src="../../mic.js?v=1"></script>
+<head><script src="../../mic.js?v=2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BTVN Phonics Group 6 – Ms. Loan</title>
@@ -203,7 +203,7 @@ async function blendAnim(word,box){const parts=split(word),tr=TRICKY.has(word.to
   wd.style.opacity=1;await sleep(150);await say(word)}
 
 /* thu âm – xong khi có bản thu hoặc em tick "đã đọc cho bố mẹ nghe" */
-function recBox(label){return `<div class="recbox"><div class="row"><b>🎤 ${label}</b></div><div class="row" style="margin-top:6px"><button class="btn r" data-rec>🎤 Bấm để thu âm</button><span data-out></span></div><div class="fb" data-fbw style="margin-top:10px">Nếu máy không thu âm được: em nhờ bố mẹ <b>quay video ngắn (dưới 2 phút)</b> em đọc, rồi bấm nút này gửi lên Drive cho cô 👉 <label class="btn w" style="cursor:pointer;padding:6px 14px">📤 Gửi video lên Drive<input type="file" accept="video/*,audio/*" data-fb hidden></label> <span data-fbst></span></div></div>`}
+function recBox(label){return `<div class="recbox"><div class="row"><b>🎤 ${label}</b></div><div class="row" style="margin-top:6px"><button class="btn r" data-rec>🎤 Bấm để thu âm</button><span data-out></span></div><div class="fb" data-fbw style="margin-top:10px;display:block;line-height:1.6">Nếu máy không thu âm được: em nhờ bố mẹ <b>quay video ngắn (dưới 2 phút)</b> em đọc, rồi bấm nút này gửi lên Drive cho cô 👉 <label class="btn w" style="cursor:pointer;padding:6px 14px">📤 Gửi video lên Drive<input type="file" accept="video/*,audio/*" data-fb hidden></label> <span data-fbst></span></div></div>`}
 /* gửi bản thu âm của từng phần về Google Drive của cô (Apps Script) */
 const UP={url:"https://script.google.com/macros/s/AKfycbz02vaxnYlwF0mYW9enHTKJFaEDzxiPbE7VuhKo3XMqD6m_sXljEaoxvmS35Qfw0Z3q/exec",secret:"loan2026gui",max:30};
 function recStu(){if(CTX&&CTX.s)return {s:CTX.s,n:CTX.n,g:CTX.g};const me=($('#me')&&$('#me').value)||LS.get('me',null),x=STU.find(z=>z[0]===me);return x?{s:x[0],n:x[1],g:x[2]}:null}
@@ -229,7 +229,7 @@ function vShrink(f,maxMB,onP){return new Promise((res,rej)=>{
   const draw=()=>{if(done)return;try{g.drawImage(v,0,0,w,h)}catch(e){}try{onP&&onP(Math.min(1,(v.currentTime||0)/dur),Math.max(0,dur-(v.currentTime||0)))}catch(e){}if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(draw);else requestAnimationFrame(draw)};
   v.addEventListener('ended',()=>{setTimeout(()=>{try{rec.state!='inactive'&&rec.stop()}catch(e){}},300)});
   rec.start(1000);draw()});
- const pp=v.play();if(pp&&pp.catch)pp.catch(()=>{if(!began)fail('Máy chưa cho phát video để nén, em bấm gửi lại nhé.')})})}
+ try{v.playsInline=true;v.setAttribute('playsinline','')}catch(e){}const tap=()=>{const m=document.createElement('div');m.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px';m.innerHTML='<div style="background:#fff;color:#222;border-radius:18px;padding:18px 20px;max-width:420px;text-align:center;font:600 17px/1.5 system-ui,sans-serif">🗜️ Video hơi lớn, máy cần nén cho nhẹ trước khi gửi cô.<br><button type="button" style="margin-top:12px;font:800 18px system-ui;border:0;border-radius:14px;padding:12px 20px;background:#2d8f5e;color:#fff;cursor:pointer">▶️ Bấm vào đây để nén và gửi</button><div style="font-size:14px;color:#666;margin-top:8px">Em để nguyên trang, đừng tắt màn hình nhé.</div></div>';document.body.appendChild(m);m.querySelector('button').onclick=()=>{m.remove();const p2=v.play();if(p2&&p2.catch)p2.catch(()=>{if(!began)fail('Máy chưa phát được video để nén.')})}};const pp=v.play();if(pp&&pp.catch)pp.catch(()=>{if(!began)tap()})})}
 function rqMark(aid,i,k){try{const o=LS.get('rq:'+aid+LVK,{});o[i]=o[i]||{};o[i][k]=(o[i][k]||0)+1;LS.set('rq:'+aid+LVK,o);(window.__rqPaint||(()=>{}))()}catch(e){}}
 function upCount(aid){const n=LS.get('upn:'+aid,0)+1;LS.set('upn:'+aid,n);try{const c=document.querySelector('[data-ck="v"]');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change'))}}catch(e){}}
 function recUp(root,bl,st,ok,lb0){if(!st)return;const stu=recStu();if(!stu){st.innerHTML='<b style="color:#c0392b">Em chọn tên ở trên cùng rồi bấm 🎤 Thu lại để gửi cho cô nhé.</b>';return}
