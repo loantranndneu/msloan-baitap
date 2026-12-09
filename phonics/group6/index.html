@@ -230,7 +230,20 @@ function vShrink(f,maxMB,onP){return new Promise((res,rej)=>{
   v.addEventListener('ended',()=>{setTimeout(()=>{try{rec.state!='inactive'&&rec.stop()}catch(e){}},300)});
   rec.start(1000);draw()});
  try{v.playsInline=true;v.setAttribute('playsinline','')}catch(e){}const tap=()=>{const m=document.createElement('div');m.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px';m.innerHTML='<div style="background:#fff;color:#222;border-radius:18px;padding:18px 20px;max-width:420px;text-align:center;font:600 17px/1.5 system-ui,sans-serif">🗜️ Video hơi lớn, máy cần nén cho nhẹ trước khi gửi cô.<br><button type="button" style="margin-top:12px;font:800 18px system-ui;border:0;border-radius:14px;padding:12px 20px;background:#2d8f5e;color:#fff;cursor:pointer">▶️ Bấm vào đây để nén và gửi</button><div style="font-size:14px;color:#666;margin-top:8px">Em để nguyên trang, đừng tắt màn hình nhé.</div></div>';document.body.appendChild(m);m.querySelector('button').onclick=()=>{m.remove();try{ac&&ac.resume()}catch(e){}const p2=v.play();if(p2&&p2.catch)p2.catch(()=>{if(!began)fail('Máy chưa phát được video để nén.')})}};const pp=v.play();if(pp&&pp.catch)pp.catch(()=>{if(!began)tap()})})}
-function rqMark(aid,i,k){try{const K='rq:'+aid+(LV===1?'~M1':''),o=LS.get(K,{});o[i]=o[i]||{};o[i][k]=(o[i][k]||0)+1;LS.set(K,o);(window.__rqPaint||(()=>{}))()}catch(e){}}
+/* ---- sao lưu tiến độ lên Google Sheet: mở lại trong Zalo (bị xoá bộ nhớ) vẫn còn bài đã làm ---- */
+const PUBRQ='https://docs.google.com/spreadsheets/d/e/2PACX-1vRRKSPnptmEjmCpCsWo4_a6IUYsMaE3BcdbQS-JgKzNhNzBGwVPUl7ha6ataYe_w5iSPNVuF1ig7YQl/pub?gid=1274223192&single=true&output=tsv';
+function cloudRq(aid,i,kind,x){try{const stu=recStu();if(!stu||!HM)return;const c=CTX||{},E=c.e||GF.e,u=c.u||GF.u,f=new URLSearchParams();
+  f.set(E.em,stu.n);f.set(E.lop,String(stu.g));f.set(E.bai,(c.t||'Phonics G6')+' · lưu tiến độ');f.set(E.sk,'rq');f.set(E.diem,'');
+  f.set(E.ma,JSON.stringify(Object.assign({sid:stu.s,aid,lv:LV,i,q:kind,t:Date.now()},x||{})));fetch(u,{method:'POST',mode:'no-cors',body:f}).catch(()=>{})}catch(e){}}
+async function cloudRestore(aid){try{const stu=recStu();if(!stu||!HM)return 0;const t=await fetch(PUBRQ+'&_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');if(!t)return 0;
+  const lk=LV===1?'~M1':'',K='rq:'+aid+lk,o=LS.get(K,{});let ch=0;
+  t.split(/\r?\n/).forEach(line=>{if(line.indexOf('\trq\t')<0)return;const c=line.split('\t'),m=c.find(x=>/^\s*\{.*\}\s*$/.test(x)||/^"\{/.test(x));if(!m)return;let j;try{j=JSON.parse(m.replace(/^"|"$/g,'').replace(/""/g,'"'))}catch(e){return}
+   if(!j||j.sid!==stu.s||j.aid!==aid||(+j.lv||2)!==LV)return;const i=+j.i;if(!(i>=0))return;
+   if(j.q==='dn'){const dk='dn:'+aid+lk+':'+i;if(!LS.get(dk,null)){LS.set(dk,{s:+j.s||0,n:+j.n||0,msg:j.msg||'',items:[],t:j.t});ch++}}
+   else if(/^r:/.test(j.q)){const k=j.q.slice(2);o[i]=o[i]||{};if(!o[i][k]){o[i][k]=1;ch++}}});
+  if(ch)LS.set(K,o);return ch}catch(e){return 0}}
+const ZALO=/Zalo/i.test(navigator.userAgent||'');
+function rqMark(aid,i,k){cloudRq(aid,i,'r:'+k);try{const K='rq:'+aid+(LV===1?'~M1':''),o=LS.get(K,{});o[i]=o[i]||{};o[i][k]=(o[i][k]||0)+1;LS.set(K,o);(window.__rqPaint||(()=>{}))()}catch(e){}}
 function upCount(aid){const n=LS.get('upn:'+aid,0)+1;LS.set('upn:'+aid,n);try{const c=document.querySelector('[data-ck="v"]');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change'))}}catch(e){}}
 function recUp(root,bl,st,ok,lb0){if(!st)return;const stu=recStu();if(!stu){st.innerHTML='<b style="color:#c0392b">Em chọn tên ở trên cùng rồi bấm 🎤 Thu lại để gửi cho cô nhé.</b>';return}
   if(bl.size<1500){st.innerHTML='<b style="color:#c0392b">Bản thu bị trống (máy chưa ghi được tiếng). Em bấm 🎤 Thu lại, đọc to rõ rồi bấm ⏹ Dừng nhé.</b>';return}
@@ -271,7 +284,7 @@ function videoPlayer(host,from,to,onT){host.innerHTML=`<video controls playsinli
   return{v,seek(a,b,cb){a0=a;stop=b;seg=cb||null;v.currentTime=a;v.play().catch(()=>{})}}}
 
 /* ---------- khung mục: cần làm xong mới qua mục sau ---------- */
-function result(st,body,items,s,n,msg){st.done=true;st.old=false;st.items=items;st.s=s;st.n=n;st.msg=msg||'';try{if(st.key&&HM)LS.set('dn:'+st.key,{s,n,msg:msg||'',items:(items||[]).slice(0,60),t:Date.now()})}catch(e){}const sec=body.closest('.sec');let rb=sec.querySelector('.resbox');if(!rb){rb=document.createElement('div');rb.className='resbox';sec.querySelector('.nextb').before(rb)}
+function result(st,body,items,s,n,msg){st.done=true;st.old=false;st.items=items;st.s=s;st.n=n;st.msg=msg||'';try{if(st.key&&HM){LS.set('dn:'+st.key,{s,n,msg:msg||'',items:(items||[]).slice(0,60),t:Date.now()});const mm=String(st.key).match(/^(.*?)(~M1)?:(\d+)$/);if(mm)cloudRq(mm[1],+mm[3],'dn',{s,n,msg:String(msg||'').slice(0,120)})}}catch(e){}const sec=body.closest('.sec');let rb=sec.querySelector('.resbox');if(!rb){rb=document.createElement('div');rb.className='resbox';sec.querySelector('.nextb').before(rb)}
   const graded=items.filter(x=>x.ok!==null&&x.ok!==undefined);
   rb.innerHTML=`<h4>✅ Em đã xong mục này!${n?` Đúng ${s}/${n}`:''}</h4>${msg?`<div>${esc(msg)}</div>`:''}${graded.length?`<div style="margin-top:4px">${graded.map(x=>`<span class="it ${x.ok?'ok':'no'}">${x.ok?'✔':'✘'} ${esc(x.q)}${!x.ok&&x.a?' (em chọn: '+esc(x.a)+')':''}</span>`).join('')}</div>`:''}`;
   sec.querySelector('.notice')?.remove();ON_DONE()}
@@ -493,6 +506,8 @@ function renderDay(){
   el.querySelectorAll('[data-tab]').forEach(t=>t.onclick=()=>tryGo(+t.dataset.tab));
   el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go-1;if(!FREE&&!ST[i].done){notice(i);return}tryGo(i+1)});
   ON_DONE=()=>{paintTabs();toast('✅ Xong mục! Em bấm “Tiếp” để sang mục sau.')};window.__rqPaint=()=>{paintTabs();if(shown===secs.length)subPanel()};
+  if(HM&&!window.__rqRestored){window.__rqRestored=1;let touched=false;el.addEventListener('pointerdown',()=>{touched=true},{once:true});cloudRestore(aid).then(n=>{if(!n)return;if(!touched){renderDay();return}const b=document.createElement('div');b.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:#fff8e1;border:3px solid #e3a21a;border-radius:16px;padding:10px 14px;font:700 16px/1.4 system-ui,sans-serif;color:#5d4037;box-shadow:0 6px 20px #0004;max-width:92vw;text-align:center';b.innerHTML='✅ Đã lấy lại các phần em làm trước đó. <button type="button" style="margin-left:6px;font:800 15px system-ui;border:0;border-radius:10px;background:#2d8f5e;color:#fff;padding:6px 12px">Hiện lại</button>';b.querySelector('button').onclick=()=>{b.remove();renderDay()};document.body.appendChild(b)})}
+  if(ZALO&&HM){const z=document.createElement('div');z.style.cssText='margin:8px 0;background:#fff3cd;border:2px solid #e3a21a;border-radius:12px;padding:8px 12px;font-weight:700;color:#6b4a00';z.innerHTML='⚠️ Em đang mở bài trong <b>Zalo</b>. Để thu âm ổn định và không mất bài, em bấm <b>⋯</b> (góc trên) → <b>Mở bằng trình duyệt</b> nhé.';el.prepend(z)}
   el.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-l],a.yh,a[target="_blank"]');if(!a)return;const sc=a.closest('[data-sec]');if(sc&&reqOf(+sc.dataset.sec).includes('link'))rqMark(aid,+sc.dataset.sec,'link')},true);
   const sel=$('#me');if(sel)sel.onchange=()=>{LS.set('me',sel.value);LS.set('lv',0);const n=LVF();if(n!==LV){LV=n;renderDay()}};{const lv=$('#lv');if(lv)lv.onchange=()=>{LV=+lv.value;LS.set('lv',LV);renderDay()}}
   const stu=()=>CTX?{n:CTX.n,g:CTX.g,s:CTX.s}:(()=>{const v=(sel||{}).value,x=STU.find(z=>z[0]===v);return x?{n:x[1],g:x[2],s:x[0]}:null})();
