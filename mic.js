@@ -28,6 +28,7 @@ const addCss=()=>{if(document.getElementById('mj-css'))return;const s=document.c
 const el=(h)=>{addCss();const d=document.createElement('div');d.innerHTML=h;const n=d.firstElementChild;document.body.appendChild(n);return n};
 function modal(title,body,btns){document.querySelectorAll('.mj-m').forEach(x=>x.remove());const m=el(`<div class="mj-m"><div><h3>${title}</h3>${body}<div class="b"></div></div></div>`);const b=m.querySelector('.b');
   (btns||[['Em hiểu rồi',null,1]]).forEach(([t,f,p])=>{const x=document.createElement('button');x.textContent=t;if(p)x.className='p';x.onclick=()=>{m.remove();f&&f()};b.appendChild(x)});return m}
+const UA=navigator.userAgent||'',IOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),WK=IOS||(/AppleWebKit/.test(UA)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(UA));
 const isMac=/Mac/.test(navigator.platform||''),isEdge=/Edg\//.test(navigator.userAgent),isSafari=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent),isZalo=/Zalo/i.test(navigator.userAgent);
 function blockedHelp(){const st=isSafari?`<ol><li>Trên thanh menu bấm <b>Safari → Cài đặt cho trang web này</b> (Settings for this website).</li><li>Ở dòng <b>Micrô</b> chọn <b>Cho phép</b>.</li><li>Bấm <b>Tải lại trang</b> ở dưới.</li></ol>`
  :`<ol><li>Bấm vào biểu tượng <b>🔒 (ổ khoá)</b> hoặc <b>⚙</b> ở bên trái ô địa chỉ trang web (trên cùng màn hình).</li><li>Tìm dòng <b>Micrô / Microphone</b> → bật <b>Cho phép / Allow</b>.</li><li>Bấm <b>Tải lại trang</b> ở dưới rồi bấm 🎤 lại.</li></ol>`;
@@ -41,10 +42,10 @@ async function permState(){try{return (await navigator.permissions.query({name:'
 const MIC=new WeakSet(),orig=MD.getUserMedia.bind(MD);
 MD.getUserMedia=async function(c){const wantA=c&&c.audio,wantV=c&&c.video;if(!wantA||wantV)return orig(c);
   if(isZalo)modal('🎤 Em đang mở bài trong Zalo','<p>Zalo hay không cho thu âm. Em bấm <b>⋯</b> (góc trên) → <b>Mở bằng trình duyệt</b> rồi làm tiếp nhé.</p>');
+  if(WK){let ask=null;const tm=setTimeout(()=>{ask=el(`<div id="mj-ask"><span class="ar">⬆️</span>Nếu máy hỏi quyền dùng micro, em bấm <u>Cho phép</u> nhé.</div>`)},900);try{return await orig(c)}catch(e){errHelp(e);throw e}finally{clearTimeout(tm);ask&&ask.remove()}}
   const id=LS.get('mj-mic'),ac=Object.assign({echoCancellation:true,noiseSuppression:true,autoGainControl:true},typeof wantA==='object'?wantA:{},id?{deviceId:{ideal:id}}:{});
   let ask=null;const ps=await permState();
-  if(ps==='denied'){blockedHelp();const e=new Error('denied');e.name='NotAllowedError';throw e}
-  const tm=setTimeout(()=>{ask=el(`<div id="mj-ask"><span class="ar">⬆️</span>Máy đang hỏi quyền dùng micro.<br>Em bấm <u>Cho phép</u> / <u>Allow</u> ở ô hiện ra phía trên màn hình nhé.<br><span style="font-weight:500;font-size:14px">Chưa bấm Cho phép thì máy chưa thu âm.</span></div>`)},ps==='prompt'?0:700);
+    const tm=setTimeout(()=>{ask=el(`<div id="mj-ask"><span class="ar">⬆️</span>Máy đang hỏi quyền dùng micro.<br>Em bấm <u>Cho phép</u> / <u>Allow</u> ở ô hiện ra phía trên màn hình nhé.<br><span style="font-weight:500;font-size:14px">Chưa bấm Cho phép thì máy chưa thu âm.</span></div>`)},ps==='prompt'?0:700);
   try{const s=await orig({audio:ac});MIC.add(s);return s}
   catch(e){if(id&&(e.name==='OverconstrainedError'||e.name==='NotFoundError')){LS.set('mj-mic','');try{const s=await orig({audio:true});MIC.add(s);return s}catch(e2){errHelp(e2);throw e2}}errHelp(e);throw e}
   finally{clearTimeout(tm);ask&&ask.remove()}};
@@ -63,7 +64,7 @@ function meter(stream){let ctx,an,buf,raf,peak=0,loud=0,last=Date.now(),t0=Date.
       if(m>0.04){loud++;last=Date.now();if(w.dataset.k==='q'){w.className='w on ok';w.innerHTML='✅ Máy đã nghe thấy tiếng em. Em đọc tiếp nhé!';w.dataset.k='ok'}}
       else if(Date.now()-last>4000&&w.dataset.k!=='q'){w.dataset.k='q';w.className='w on';w.innerHTML='⚠️ Máy <b>chưa nghe thấy tiếng</b> em. Em đọc <b>to</b> hơn, ngồi gần máy hơn'+(b.querySelector('select').options.length>1?', hoặc <b>chọn micro khác</b> ở dưới rồi thu lại.':'. Nếu thanh màu vẫn không nhảy, em cắm tai nghe có micro.')}}
     raf=requestAnimationFrame(tick)};tick();
-  return {stop(){cancelAnimationFrame(raf);try{ctx&&ctx.close()}catch(e){}b.classList.remove('on');delete w.dataset.k;return {peak,loud,dur:Date.now()-t0,ok:!an||!ctx||ctx.state!=='running'||loud>=3}}}}
+  return {stop(){cancelAnimationFrame(raf);const run=!!(ctx&&ctx.state==='running');try{ctx&&ctx.close()}catch(e){}b.classList.remove('on');delete w.dataset.k;return {peak,loud,dur:Date.now()-t0,ok:!an||!run||loud>=3}}}}
 /* ---- bọc MediaRecorder ---- */
 const OMR=window.MediaRecorder;
 class MR extends OMR{constructor(s,o){super(s,o);this.__mic=MIC.has(s);this.__s=s;
@@ -72,7 +73,7 @@ class MR extends OMR{constructor(s,o){super(s,o);this.__mic=MIC.has(s);this.__s=
     else if(r)setTimeout(()=>{const L=[...document.querySelectorAll('[data-send]')].filter(x=>!x.hidden&&!x.disabled&&x.offsetParent);L.forEach(x=>x.classList.add('mj-pend'));if(L.length){UNSENT=true;L[0].scrollIntoView({block:'center',behavior:'smooth'})}},150)})}}
   start(ts){if(this.__mic){cur=this;document.querySelectorAll('.mj-hide,.mj-pend').forEach(x=>x.classList.remove('mj-hide','mj-pend'));this.__m=meter(this.__s);return ts===undefined?super.start():super.start(ts)}return ts===undefined?super.start():super.start(ts)}}
 try{Object.defineProperty(MR,'name',{value:'MediaRecorder'})}catch(e){}
-window.MediaRecorder=MR;
+if(!WK)window.MediaRecorder=MR;
 /* ---- chuyển tab / rời trang ---- */
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur&&cur.state==='recording'){cur.stop();setTimeout(()=>modal('⏹ Máy đã tự dừng thu','<p>Em vừa chuyển sang trang khác nên máy dừng thu và <b>giữ lại</b> phần đã thu. Em nghe lại, thiếu thì bấm <b>🎤 Thu lại</b>, đủ rồi thì bấm <b>📤 Gửi cô</b>.</p>'),300)}});
 window.addEventListener('beforeunload',e=>{const rec=cur&&cur.state==='recording',uns=UNSENT&&[...document.querySelectorAll('.mj-pend')].some(x=>x.offsetParent);if(rec||uns){e.preventDefault();e.returnValue='Em còn bản thu chưa gửi cô. Em có chắc muốn rời trang không?';return e.returnValue}});

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script src="../../mic.js?v=2"></script>
+<html lang="vi"><head><script src="../../mic.js?v=3"></script>
 <script>/* chạy trên GitHub: nối bài về nhà với Sổ tay của em (điểm về Sheet, file về Drive của cô) */
 (function(){const m=location.hash.match(/~X([A-Za-z0-9_-]+)$/);if(!m)return;let C;try{let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';C=JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return}
  const hid=location.hash.slice(1).split('~')[0],UP={url:"https://script.google.com/macros/s/AKfycbz02vaxnYlwF0mYW9enHTKJFaEDzxiPbE7VuhKo3XMqD6m_sXljEaoxvmS35Qfw0Z3q/exec",secret:"loan2026gui",max:30},LIM=Math.round(UP.max*0.7);
@@ -13,7 +13,7 @@
     const x=new XMLHttpRequest();x.open('POST',UP.url);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');x.timeout=180000;
     x.onload=()=>{let r=null;try{r=JSON.parse(x.responseText)}catch(e){}if(x.status==200&&r&&(r.ok||r.error=='dup'))res({ok:true});else res({ok:false,msg:r&&r.error==='type'?'Trang Google của cô chưa nhận loại file này, em báo cô nhé.':'Chưa gửi được'+(r&&r.error?' ('+r.error+')':'')+'.'})};
     x.onerror=()=>res({ok:false,msg:'Mạng lỗi, chưa gửi được.'});x.ontimeout=()=>res({ok:false,msg:'Mạng chậm quá, chưa gửi được.'});x.send(JSON.stringify(p))};fr.readAsDataURL(blob)}catch(e){res({ok:false,msg:'Chưa gửi được.'})}});
- window.__STREC=C.up?(blob,label)=>send1(blob,label).then(r=>{if(r.ok)window.__STRECN++;return r}):null;
+ window.__STREC=C.up?(blob,label)=>(!blob||blob.size<1500)?Promise.resolve({ok:false,msg:'Bản thu bị trống (máy chưa ghi được tiếng). Em bấm 🎤 thu lại, đọc to rõ rồi bấm ⏹ Dừng nhé.'}):send1(blob,label).then(r=>{if(r.ok)window.__STRECN++;return r}):null;
  window.__STSUBMIT=(score,total,wr,note)=>{const KF=window.__STRECN>0;window.__STKEEPF=KF;const wn=(wr||[]).map(x=>x.n).join(', '),base=score+' trên '+total;
    form('submit',base+(wn?' · sai câu '+wn:'')+(note?' · '+note:''),Object.assign({s:score,n:total},wr&&wr.length?{x:wr.slice(0,40).map(w=>({n:w.n,q:w.q,a:w.a,c:w.c}))}:{}));
    if(KF)setTimeout(()=>form('file',base+' · 📤 đã gửi '+window.__STRECN+' file lên Drive',{s:score,n:total}),1200);return true};
