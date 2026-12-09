@@ -215,7 +215,7 @@ function makeRec(bar,onchg){onchg=onchg||(()=>{});const btn=bar.querySelector("[
   catch(e){stt.textContent="Máy chưa cho thu âm. Em quay video gửi Zalo nhé."}};
  snd.onclick=async()=>{const b=blobs[key];if(!b||!window.__STREC)return;snd.disabled=true;stt.textContent="⏳ Đang gửi…";const r=await window.__STREC(b,({speak:"speaking ",proj:"project "}[key])+DAY.id);
   stt.innerHTML=r&&r.ok?"<b class='okc'>✅ Cô đã nhận bản thu âm.</b>":"❌ "+esc((r&&r.msg)||"Chưa gửi được.");snd.disabled=false;if(r&&r.ok){STATE["sent_"+key]=true;saveState()}};
- return {bind(k){key=k;show()},busy:()=>mr&&mr.state=="recording"}}
+ return {bind(k){key=k;bar.dataset.key=k;show()},busy:()=>mr&&mr.state=="recording"}}
 function recBlock(k,h,tip){return `<div class="recbox" data-rec="${k}"><h3>${h}</h3><p class="muted small">${tip}</p><div class="row"><button type="button" class="btn red" data-r>🎤 Bấm để thu âm</button><span data-st class="small"></span></div><audio controls hidden></audio><div class="row"><button type="button" class="btn" data-send hidden>📤 Gửi cô</button></div>
  <label class="chk"><input type="checkbox" data-done ${STATE["rec_"+k]?"checked":""}> Em đã ${k=="read"?"đọc to":"nói"} xong${window.__STREC?"":" (quay video gửi Zalo nếu máy không thu âm được)"}</label></div>`}
 function mountRec(P,k){const box=P.querySelector(`[data-rec="${k}"]`);if(!box)return;const btn=box.querySelector("[data-r]"),stt=box.querySelector("[data-st]"),au=box.querySelector("audio"),snd=box.querySelector("[data-send]"),dn=box.querySelector("[data-done]");
@@ -333,3 +333,22 @@ function paneWS(d){const P=$("#pane-ex");let n=0;const all=[];
  P.querySelector("[data-chk]").onclick=()=>{let s=0,t=0,miss=0;all.forEach(([l,it,p])=>{const r=checkBlock(l,it,p);s+=r.s;t+=r.t;miss+=r.miss});
   P.querySelector(".res").innerHTML=miss?`<span class="noc">Còn ${miss} câu chưa làm.</span>`:`<b>${s}/${t}</b> câu đúng ${s==t?"🎉":"· xem đáp án đỏ và sửa vào vở"}`;markTabs()}}
 function exItems(d){if(!d.ws)return d.ex.map((it,i)=>[it,"ex"+i]);const r=[];d.ws.forEach((e,j)=>e.items.forEach((it,i)=>r.push([it,"ws"+j+"_"+i])));return r}
+
+/* ===== Dự phòng thu âm lỗi: nút "Tải lên Drive" cạnh mọi chỗ thu âm (từ 9/12/2026) ===== */
+(function(){
+ const css=document.createElement("style");css.textContent=`.drvbtn{background:#fff;border:2px solid #2B79BD;color:#2B79BD}.drvtip{display:none;flex-basis:100%;background:#FFF3DA;border:2px dashed #E07A1F;border-radius:12px;padding:8px 10px;font-weight:700;font-size:15px;margin-top:6px}.drvtip.on{display:block}`;document.head.appendChild(css);
+ const ERR=/chưa cho thu|chưa gửi|lỗi|không có tiếng|không thu|❌|trống|không đọc được|mạng/i;
+ function keyOf(el){const b=el.closest("[data-rec]");return b?b.dataset.rec:(el.dataset.key||"speak")}
+ function enhance(el){if(!el||el.dataset.drv)return;el.dataset.drv=1;
+  const host=el.querySelector("[data-send]")?el.querySelector("[data-send]").parentElement:el;
+  const b=document.createElement("button");b.type="button";b.className="btn drvbtn";b.textContent="📤 Tải lên Drive";
+  const tip=document.createElement("div");tip.className="drvtip";
+  tip.innerHTML="⚠️ Thu âm bị lỗi? Con dùng điện thoại <b>tự quay video</b> hoặc <b>tự thu âm</b> bài nói, rồi bấm <b>📤 Tải lên Drive</b> để gửi cô.";
+  host.appendChild(b);el.appendChild(tip);
+  b.onclick=()=>{if(window.__STUP){window.__STUP("rec",n=>{const k=keyOf(el);STATE["rec_"+k]=true;STATE["sent_"+k]=true;try{saveState()}catch(e){}const dn=el.querySelector("[data-done]");if(dn&&!dn.checked){dn.checked=true;dn.dispatchEvent(new Event("change"))}const st=el.querySelector("[data-st]");if(st)st.innerHTML="<b class='okc'>✅ Cô đã nhận file trên Drive.</b>";tip.classList.remove("on")})}
+   else{tip.classList.add("on");tip.innerHTML="⚠️ Con mở bài này từ <b>Sổ tay</b> của con để tải file lên Drive. Nếu chưa được, con quay video và gửi vào nhóm Zalo của lớp nhé."}};
+  const st=el.querySelector("[data-st]");if(st)new MutationObserver(()=>{if(ERR.test(st.textContent||""))tip.classList.add("on")}).observe(st,{childList:true,characterData:true,subtree:true});
+ }
+ const scan=()=>document.querySelectorAll(".recbar,.recbox,[data-rec]").forEach(enhance);
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
+})();
