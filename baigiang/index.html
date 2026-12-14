@@ -225,6 +225,62 @@ body:not(.present) .pwarn{display:none}
 .hage.on{transform:translateY(-6px) scale(1.12);outline:4px solid #fff;box-shadow:0 0 0 7px #ffd54a,0 8px 0 #0003}
 .hctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .hctl input{font:700 22px Andika,sans-serif;padding:8px 12px;border-radius:14px;border:3px solid #ffb3c9;width:250px;background:#fff}
+
+/* ===== Chủ đề màu theo phần bài (nền pastel + trang trí) ===== */
+.stage{--ac:#ff9f43;--acL:#fff1dc;--ac2:#ffd54a;--bg1:#fff8e1;--bg2:#ffeef4}
+.stage[data-th=sun]{--ac:#ff9f43;--acL:#fff1dc;--ac2:#ffd54a;--bg1:#fff6d6;--bg2:#ffe9f1}
+.stage[data-th=pink]{--ac:#ff6f9c;--acL:#ffe3ec;--ac2:#ffc2d4;--bg1:#fff0f5;--bg2:#fff6e8}
+.stage[data-th=green]{--ac:#2fb26b;--acL:#dcf6e6;--ac2:#a6e9be;--bg1:#effbf3;--bg2:#fffbe6}
+.stage[data-th=orange]{--ac:#ff8a3d;--acL:#ffe8d6;--ac2:#ffc79c;--bg1:#fff3e8;--bg2:#fffbe3}
+.stage[data-th=purple]{--ac:#9b6bff;--acL:#efe6ff;--ac2:#d4c2ff;--bg1:#f6f0ff;--bg2:#ffeef6}
+.stage[data-th=blue]{--ac:#4b8dff;--acL:#e2eeff;--ac2:#b9d3ff;--bg1:#eef5ff;--bg2:#f3fff6}
+.stage[data-th=teal]{--ac:#14b8a6;--acL:#d9f7f2;--ac2:#9fe8dc;--bg1:#ecfbf8;--bg2:#fff7e6}
+.stage[data-th=coral]{--ac:#ff6b6b;--acL:#ffe3e3;--ac2:#ffb8b8;--bg1:#fff1f0;--bg2:#eef6ff}
+.stage[data-th=gold]{--ac:#e0a400;--acL:#fff3c4;--ac2:#ffe07a;--bg1:#fffbe8;--bg2:#f1ecff}
+.stage[data-th=violet]{--ac:#7c5cff;--acL:#ebe6ff;--ac2:#c9bcff;--bg1:#f3f0ff;--bg2:#e9fbff}
+.stage[data-th=aqua]{--ac:#00a8e8;--acL:#dff4ff;--ac2:#a6e3ff;--bg1:#ebf8ff;--bg2:#f0fff4}
+.stage[data-th=rainbow]{--ac:#ff6f9c;--acL:#ffe3ec;--ac2:#ffd54a;--bg1:#fff6d6;--bg2:#e6f3ff}
+.stage{background:linear-gradient(135deg,var(--bg1),var(--bg2))}
+.stage:before{content:'';position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 96% 8%,var(--ac2) 0 70px,transparent 71px),radial-gradient(circle at 99% 30%,var(--acL) 0 40px,transparent 41px),radial-gradient(circle at 3% 96%,var(--ac2) 0 60px,transparent 61px),radial-gradient(circle at 12% 99%,var(--acL) 0 36px,transparent 37px),
+ radial-gradient(circle,#ffffffaa 0 3px,transparent 4px) 0 0/46px 46px;opacity:.75}
+.stage[data-th=rainbow]:before{background:radial-gradient(circle at 96% 8%,#ffd54a 0 70px,transparent 71px),radial-gradient(circle at 99% 30%,#7cdf8f 0 40px,transparent 41px),radial-gradient(circle at 3% 96%,#6fc3ff 0 60px,transparent 61px),radial-gradient(circle at 12% 99%,#ff8fb1 0 36px,transparent 37px),radial-gradient(circle,#ffffffaa 0 3px,transparent 4px) 0 0/46px 46px}
+.slide{z-index:1}
+.skicker{display:inline-block;align-self:flex-start;background:var(--ac);color:#fff;border-radius:999px;padding:3px 16px;font-size:20px;box-shadow:0 3px 0 #0000001a}
+.stitle{color:#2b2f55;text-shadow:0 3px 0 var(--acL)}
+.secband{height:14px!important;background:repeating-linear-gradient(90deg,#ff8fb1 0 80px,#ffd54a 80px 160px,#7cdf8f 160px 240px,#6fc3ff 240px 320px,#b490ff 320px 400px)!important}
+.card{border-color:var(--ac2);box-shadow:0 6px 0 var(--acL)}
+/* bảng chữ cái cầu vồng */
+.abc div{border:0!important;box-shadow:0 6px 0 #0000001f;color:#fff;font-size:60px;transition:transform .2s}
+.abc div:nth-child(6n+1){background:#ff8fb1}.abc div:nth-child(6n+2){background:#ffb347}.abc div:nth-child(6n+3){background:#ffd54a;color:#6b4b00}
+.abc div:nth-child(6n+4){background:#5cd68b}.abc div:nth-child(6n+5){background:#5fb4ff}.abc div:nth-child(6n){background:#a98bff}
+.abc div:last-child{background:transparent!important;box-shadow:none}
+.abc div.on{transform:translateY(-10px) scale(1.12) rotate(-4deg);outline:6px solid #fff;box-shadow:0 0 0 12px #ffd54a,0 10px 0 #0002}
+/* name / sound */
+.nsq .opt{box-shadow:0 8px 0 #0000001a;border-width:6px}
+.nsq .opt:first-child{border-color:#ff8fb1;background:#fff0f5}.nsq .opt:last-child{border-color:#6fb6ff;background:#eef6ff}
+.nsq .opt.right{border-color:var(--green);background:#e9f8ef}
+/* luật lớp: mỗi luật một màu */
+.rule{border-width:5px;box-shadow:0 6px 0 #0000001a}
+.rule:nth-child(1){border-color:#ff8fb1;background:#fff3f7}.rule:nth-child(2){border-color:#ffb347;background:#fff6ea}.rule:nth-child(3){border-color:#5cd68b;background:#effbf3}.rule:nth-child(4){border-color:#5fb4ff;background:#eef6ff}.rule:nth-child(5){border-color:#a98bff;background:#f4f0ff}
+.rule.on{background:#fff7d1;border-color:var(--yellow)}
+/* thẻ chữ trong game / tổng kết */
+.cards .fc:not(.cover):not(.gold){border:0;box-shadow:0 7px 0 #0000001f}
+.cards .fc:nth-child(5n+1):not(.cover):not(.gold){background:#ffe3ec;color:#d63a6e}.cards .fc:nth-child(5n+2):not(.cover):not(.gold){background:#e2eeff;color:#2f5fd0}
+.cards .fc:nth-child(5n+3):not(.cover):not(.gold){background:#dcf6e6;color:#1d8a49}.cards .fc:nth-child(5n+4):not(.cover):not(.gold){background:#fff1c9;color:#a36a00}
+.cards .fc:nth-child(5n):not(.cover):not(.gold){background:#efe6ff;color:#6a43d6}
+.box{box-shadow:0 7px 0 #0000002a}
+.box:nth-child(4n+1){background:#ff8fb1}.box:nth-child(4n+2){background:#ffb347}.box:nth-child(4n+3){background:#5cd68b}.box:nth-child(4n){background:#5fb4ff}
+.box.open{background:#fff!important}.box.boom{background:#222!important}
+.ytbox{border:6px solid #fff;box-shadow:0 8px 0 var(--acL),0 0 0 4px var(--ac2)}
+video.mouth{border:6px solid #fff;box-shadow:0 0 0 4px var(--ac2)}
+.peek{border-color:var(--ac2);box-shadow:0 8px 0 var(--acL)}
+
+#sg .card{border:0;box-shadow:0 7px 0 #0000001a}
+#sg .card:nth-child(5n+1){background:#ffe3ec}#sg .card:nth-child(5n+2){background:#e2eeff}#sg .card:nth-child(5n+3){background:#dcf6e6}#sg .card:nth-child(5n+4){background:#fff1c9}#sg .card:nth-child(5n){background:#efe6ff}
+#sg .wordbig{color:#2b2f55}
+.goal{background:#fff;border-radius:18px;padding:8px 12px;margin:8px 0;box-shadow:0 5px 0 #0000001a}
+.goal:nth-child(1){background:#ffe3ec}.goal:nth-child(2){background:#e2eeff}.goal:nth-child(3){background:#dcf6e6}
 /* ===== Game đoán từ (Guess the word) – phong cách bảng game tối, khung vàng ===== */
 .gz{flex:1;display:flex;flex-direction:column;gap:10px;margin:-6px -10px 0;background:radial-gradient(ellipse at 50% 0%,#33408f 0%,#1b2156 55%,#121638 100%);border-radius:22px;padding:12px 16px 14px;color:#fff;position:relative;overflow:hidden}
 .gz:before{content:'';position:absolute;inset:0;background-image:radial-gradient(2px 2px at 8% 20%,#fff9 50%,transparent 51%),radial-gradient(2px 2px at 30% 70%,#fff7 50%,transparent 51%),radial-gradient(3px 3px at 70% 15%,#ffd54a99 50%,transparent 51%),radial-gradient(2px 2px at 88% 60%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 55% 85%,#ffd54a88 50%,transparent 51%),radial-gradient(2px 2px at 15% 90%,#fff6 50%,transparent 51%);pointer-events:none}
@@ -599,6 +655,7 @@ function initW(sl){
 }
 function mountSlide(){
   const sl=curSlide(), el=stageEl();
+  el.dataset.th=({title:'sun',rules:'sun',video:'sun',hello:'pink',abc:'sun',nameVsSound:'sun',nsGame:'sun',lightning:'sun',namesound:'pink',sound:'pink',story:'green',action:'orange',song:'purple',form:'blue',blend:'teal',segment:'coral',tricky:'gold',twg:'violet',missing:'gold',peek:'violet',bomb:'violet',brk:'aqua',wrap:'rainbow',homework:'rainbow'})[sl.k]||'sun';
   el.innerHTML=`<div class="slide" id="sl"></div><div class="secband ${sl.l?lc(sl.l):''}" style="${sl.l?'':'background:var(--yellow)'}"></div>`;
   const box=$('#sl',el);
   (K[sl.k]||K.title).mount(box,sl);
