@@ -8,7 +8,7 @@
 
    - Tự tìm mọi nhóm bài: phonics/(nhóm)/index.html, starters/(unit)/index.html
    - Tự đếm số tuần / ngày / mức trong dữ liệu bài (không ghi cứng số bài)
-   - Phonics: mỗi bài, mỗi mức: thu âm → Gửi cô → mở quiz → NỘP BÀI → phải có sự kiện 'submit'
+   - Phonics: mỗi bài, mỗi mức: thu âm → Gửi cô (ngày nộp qua Zalo: bấm ✅) → mở quiz → NỘP BÀI → phải có sự kiện 'submit'
    - Starters (kiểu Unit 4): mỗi ngày: mở được, không lỗi, nộp được
    - Starters (kiểu Unit 3, bài nhúng): mỗi bài mở được, không lỗi
    - Thu âm: có tiếng / không tiếng / giả iPad (Safari)
@@ -85,6 +85,7 @@ async function testPhonics(browser) {
           await page.click(`[data-tab="${i}"]`); await page.waitForTimeout(200);
           const rec = await page.$(`[data-sec="${i}"] [data-rec]`);
           if (rec) { await rec.click(); await page.waitForTimeout(600); await rec.click(); await page.waitForTimeout(600); const s = await page.$(`[data-sec="${i}"] [data-send]`); if (s) { await s.click(); await page.waitForTimeout(800); } }
+          const z = await page.$(`[data-sec="${i}"] [data-zalo]`); if (z) { await z.click(); await page.waitForTimeout(300); }
           const l = await page.$(`[data-sec="${i}"] [data-l], [data-sec="${i}"] a.yh`);
           if (l) { const [pop] = await Promise.all([ctx.waitForEvent('page', { timeout: 1500 }).catch(() => null), l.click().catch(() => {})]); if (pop) await pop.close(); await page.bringToFront(); }
         }
