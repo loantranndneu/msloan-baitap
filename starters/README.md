@@ -3,3 +3,10 @@
 - `unit3/index.html`: bài về nhà Starters Unit 3 (các ngày `#hw-w1-d1` …). Sổ tay (msloanphonics.netlify.app/starters-t7-cn) mở bài tại đây, kèm thông tin em ở cuối link (`~X…`).
 - Sửa bài: sửa file này rồi đẩy lên GitHub, trang tự cập nhật sau 1–2 phút, không tốn credit Netlify.
 - `unit3/img/`: ảnh dùng trong bài.
+
+## Luyện IOE lớp 3 (`ioe/`)
+- `ioe/index.html`: trang luyện IOE theo ngày. Mở bài theo link `#hw-ioe-w1d2` (tuần 1, thứ 3 = 15/12) … `#hw-ioe-w2d1` (21/12).
+- `ioe/data.js`: câu hỏi từng ngày (mỗi ngày có `hw:"w…d…"` để nối link). Thêm ngày mới: thêm một khối `{id, date, hw, title, s1…s9}` vào `DAYS`.
+- `ioe/art.js`: tranh vẽ SVG dùng trong câu hỏi.
+- Phần nghe dùng giọng đọc của trình duyệt (không cần file âm thanh). Nộp bài gửi điểm và câu sai về Sheet qua Sổ tay như Unit 4.
+
