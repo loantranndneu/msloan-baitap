@@ -169,7 +169,7 @@ function spkCard(s,n){return `<div class="spk"><div class="sq"><span class="no">
   <div class="st">🧩 Cấu trúc: <span class="r">${esc(s.st)}</span></div>
   <button type="button" class="btn ghost sm" data-md>💬 Xem câu mẫu</button><div class="md" hidden><b class="ans">${esc(s.m)}</b> ${sbtn(s.m,"")}<div class="vi">🇻🇳 ${esc(s.mv)}</div></div></div>`}
 function paneSpeak(d){const P=$("#pane-speak"),C=d.cam,k=C.proj,L=PROJECT.lines;
- const Q=[...C.p2.map(x=>({...x,part:"Part 2 · Nhìn tranh trả lời",img:IMG.scene,big:1})),...C.p3.qs.map(x=>({...x,part:"Part 3 · Hỏi về đồ vật",img:C.p3.img})),...C.p4.map(x=>({...x,part:"Part 4 · Nói về em",img:x.img}))];
+ const Q=d.spk?d.spk.map(x=>({...x})):[...C.p2.map(x=>({...x,part:"Part 2 · Nhìn tranh trả lời",img:IMG.scene,big:1})),...C.p3.qs.map(x=>({...x,part:"Part 3 · Hỏi về đồ vật",img:C.p3.img})),...C.p4.map(x=>({...x,part:"Part 4 · Nói về em",img:x.img}))];
  let mode="cam",qi=0;
  P.innerHTML=`<div class="card spkwrap"><p class="small" style="margin:0 0 6px"><b>Hôm nay em làm 2 bước:</b> ① Speaking hôm nay → ② Project. <b class="r">Làm đủ cả 2 bước</b> mới nộp được bài.</p>
   <div class="seg steps"><button data-m="cam" class="on">① 🗣 Speaking hôm nay <small>${Q.length} câu</small> <i class="stb" data-sb="speak"></i></button><button data-m="proj">② 📣 Project: ${PROJECT.name} <i class="stb" data-sb="proj"></i></button></div>

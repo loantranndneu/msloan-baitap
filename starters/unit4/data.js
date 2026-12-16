@@ -343,6 +343,31 @@ const PRE = { // từ học trước (tuần sau mới học trên lớp) – h�
  "hw-u4-w1d5":["eggs","chicken"],"hw-u4-w1d6":["breakfast","lunch"],"hw-u4-w1d7":["dinner","cake"],
  "hw-u4-w2d1":["milk","water"],"hw-u4-w2d2":["juice","lemonade"],"hw-u4-w2d3":["ice cream","sandwich"],"hw-u4-w2d4":["salad","noodles"],
  "hw-u4-w2d5":["pizza","meat"],"hw-u4-w2d6":["burger and chips","sausage"],"hw-u4-w2d7":["milk","juice"]};
+/* Speaking hôm nay theo bài trên lớp (cô Loan duyệt) — ngày có SPK thay phần câu hỏi xoay vòng */
+const SPK = {
+"hw-u4-w2d4":{lesson:"Ôn Buổi 3 · Bữa ăn, Would you like…?", items:[
+ {part:"Nhìn tranh trả lời",img:"img/g4_4.webp",big:1,q:"Be Tom. Grandma asks: Would you like some sausages?",vi:"Em là Tom. Bà hỏi: Cháu có muốn ăn xúc xích không?",st:"Yes, please. / No, thank you.",m:"Yes, please.",mv:"Vâng, cháu cảm ơn."},
+ {part:"Nói về em",q:"What do you eat for breakfast?",vi:"Em ăn gì vào bữa sáng?",st:"I eat ___ and ___ for breakfast.",m:"I eat bread and eggs for breakfast.",mv:"Tớ ăn bánh mì và trứng vào bữa sáng."},
+ {part:"Nói về em",q:"What do you eat for dinner?",vi:"Em ăn gì vào bữa tối?",st:"I eat ___ and ___ for dinner.",m:"I eat rice and fish for dinner.",mv:"Tớ ăn cơm và cá vào bữa tối."},
+ {part:"Nói về em",q:"What's your favourite meal?",vi:"Bữa ăn em thích nhất là bữa nào?",st:"My favourite meal is ___.",m:"My favourite meal is lunch.",mv:"Bữa tớ thích nhất là bữa trưa."},
+ {part:"Ôn tuần trước",img:"img/f_grapes.webp",q:"What are these?",vi:"Đây là những quả gì?",st:"They're ___.",m:"They're grapes.",mv:"Đó là những quả nho."}]},
+"hw-u4-w2d5":{lesson:"Ôn Buổi 3 · Mời ăn: Would you like…?", items:[
+ {part:"Nhìn tranh trả lời",img:"img/ex4_b3.webp",big:1,q:"Be Dan. Would you like some chips?",vi:"Em là Dan (tranh số 2). Bạn có muốn ăn khoai tây chiên không?",st:"Yes, please. / No, thank you.",m:"Yes, please.",mv:"Vâng, cảm ơn."},
+ {part:"Nhìn tranh trả lời",img:"img/ex4_b3.webp",big:1,q:"Be Lucy. Would you like an egg?",vi:"Em là Lucy (tranh số 1). Bạn có muốn ăn trứng không?",st:"Yes, please. / No, thank you.",m:"No, thank you.",mv:"Không, cảm ơn."},
+ {part:"Nói về em",q:"Invite your friend. What do you say?",vi:"Em mời bạn ăn một món. Em nói thế nào?",st:"Would you like some ___?",m:"Would you like some sausages?",mv:"Bạn có muốn ăn xúc xích không?"},
+ {part:"Ôn tuần trước",img:"img/f_watermelon.webp",q:"What colour is a watermelon?",vi:"Quả dưa hấu màu gì?",st:"It's ___ and ___.",m:"It's green and red.",mv:"Nó màu xanh và đỏ."}]},
+"hw-u4-w2d6":{lesson:"Mini test cuối tuần · tranh Lunch at Grandma's house + bài Buổi 4", items:[
+ {part:"Nhìn tranh trả lời",img:"img/ls_u4.webp",big:1,q:"Look at the clock. Is it breakfast, lunch or dinner?",vi:"Nhìn đồng hồ. Đây là bữa sáng, bữa trưa hay bữa tối?",st:"It's ___.",m:"It's lunch.",mv:"Đó là bữa trưa."},
+ {part:"Nhìn tranh trả lời",img:"img/ls_u4.webp",big:1,q:"Look at Sam's plate. What are these?",vi:"Nhìn đĩa của Sam. Đây là những gì?",st:"They're ___ and ___.",m:"They're potatoes and carrots.",mv:"Đó là khoai tây và cà rốt."},
+ {part:"Nhìn tranh trả lời",img:"img/ls_u4.webp",big:1,q:"What has Grace got?",vi:"Grace có gì?",st:"She's got ___ and ___.",m:"She's got two eggs and some bread.",mv:"Bạn ấy có hai quả trứng và ít bánh mì."},
+ {part:"Bài hôm nay (Buổi 4)",img:"img/ls_u4.webp",big:1,q:"What does Bill eat for lunch?",vi:"Bill ăn gì vào bữa trưa?",st:"He eats ___ and ___.",m:"He eats fish and rice.",mv:"Ông ấy ăn cá và cơm."}]},
+"hw-u4-w2d7":{lesson:"Mini test trước buổi kiểm tra · bài Buổi 4–5", items:[
+ {part:"Nói về em",q:"What do you eat for lunch?",vi:"Em ăn gì vào bữa trưa?",st:"I eat ___ and ___ for lunch.",m:"I eat rice and meat for lunch.",mv:"Tớ ăn cơm và thịt vào bữa trưa."},
+ {part:"Nhìn tranh trả lời",img:"img/ls_u4.webp",big:1,q:"Be Grandma. Ask Tom about sausages.",vi:"Em là bà. Hỏi Tom có muốn ăn xúc xích không.",st:"Would you like some ___, Tom?",m:"Would you like some sausages, Tom?",mv:"Cháu có muốn ăn xúc xích không, Tom?"},
+ {part:"Nhìn tranh trả lời",img:"img/ls_u4.webp",big:1,q:"Look at Kim. Does she eat a burger?",vi:"Nhìn bé Kim. Bé có ăn bánh mì kẹp không?",st:"No, she doesn't. She eats ___.",m:"No, she doesn't. She eats a banana.",mv:"Không. Bé ăn một quả chuối."},
+ {part:"Bài hôm nay (Buổi 5)",img:"img/ls_u4.webp",big:1,q:"What does Tom like?",vi:"Tom thích món gì?",st:"He likes ___.",m:"He likes sausages.",mv:"Bạn ấy thích xúc xích."}]}
+};
+
 BTD.forEach((d,i)=>{
   const p2=[CAM_P2[(i*2)%CAM_P2.length],CAM_P2[(i*2+1)%CAM_P2.length]];
   const objs=d.wk==1?WORDS1:WORDS2.filter(w=>IMG[w]&&!["breakfast","lunch","dinner"].includes(w));const ob=objs[(i*3)%objs.length];
@@ -350,7 +375,7 @@ BTD.forEach((d,i)=>{
   const p3={img:IMG[ob],w:ob,qs:[pl?{q:"What's this?",vi:"Đây là gì?",st:"It's ___.",m:"It's "+ob+".",mv:"Đây là "+(VI[ob]||ob)+"."}:{q:"What's this?",vi:"Đây là gì?",st:"It's a / an ___.",m:"It's "+an+" "+ob+".",mv:"Đây là "+(VI[ob]||ob)+"."},
     {q:"Do you like "+(pl?ob:ob+"s")+"?",vi:"Em có thích "+(VI[ob]||ob)+" không?",st:"Yes, I do. / No, I don't.",m:"Yes, I do.",mv:"Có ạ."}]};
   const p4=d.speak||[CAM_P4[i%CAM_P4.length],CAM_P4[(i+3)%CAM_P4.length]];
-  d.cam={p2,p3,p4,proj:i};d.pre=PRE[d.id]||[];
+  d.cam={p2,p3,p4,proj:i};if(SPK[d.id])d.spk=SPK[d.id].items;d.pre=PRE[d.id]||[];
   // phút: thêm Speaking 6′ + từ học trước 2′, giữ tổng ≤ 30′ (cuối tuần ≤ 18′)
   const m=d.mins;delete m.speak;m.speak=d.speak?12:6;m.vocab=(m.vocab||0)+2;m.yhw=0;
   const cap=d.skill=="light"?18:30;let tot=()=>Object.values(m).reduce((a,b)=>a+b,0);
