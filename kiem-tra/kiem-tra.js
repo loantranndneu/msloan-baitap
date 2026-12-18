@@ -128,7 +128,7 @@ async function testStarters(browser) {
     const dir = path.join(ROOT, 'starters', u), src = fs.readdirSync(dir).filter(f => /\.(html|js)$/.test(f)).map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
     const num = (u.match(/\d+/) || [''])[0];
     let ids = [], kind = '';
-    if (fs.existsSync(path.join(dir, 'data.js'))) { kind = 'ngay'; ids = [...new Set((fs.readFileSync(path.join(dir, 'data.js'), 'utf8').match(/\bw\d+d\d+\b/g) || []))].map(x => `hw-u${num}-${x}`); }
+    if (fs.existsSync(path.join(dir, 'data.js'))) { kind = 'ngay'; const dsrc = fs.readFileSync(path.join(dir, 'data.js'), 'utf8'), own = [...dsrc.matchAll(/\bid:\s*"(hw-[a-z0-9]+-w\d+d\d+)"/g)].map(m => m[1]); /* bài có mã riêng (ví dụ hw-xmas-w1d1) thì lấy đúng mã trong data.js */ ids = own.length && !num ? [...new Set(own)] : [...new Set((dsrc.match(/\bw\d+d\d+\b/g) || []))].map(x => `hw-u${num}-${x}`); }
     else { kind = 'nhung'; ids = [...new Set(src.match(/hw-w\d+-[a-z]\d+/g) || [])]; }
     if (!ids.length) { add('Starters ' + u, '(dữ liệu)', false, 'không đếm được bài nào'); continue; }
     const ctx = await newCtx(browser);
