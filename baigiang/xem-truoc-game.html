@@ -496,7 +496,7 @@ body.role-screen .twmodes .twmode:not(.on){display:none}
 .tape.t1{left:-24px;top:-8px;transform:rotate(-24deg)}.tape.t2{right:-24px;top:-8px;transform:rotate(22deg);background:repeating-linear-gradient(45deg,#f4b7a8 0 8px,#f9cfc4 8px 16px)}
 .pfoot{position:absolute;left:12px;right:12px;bottom:6px;height:50px;display:flex;align-items:center;justify-content:space-between;color:#6b5b3a;font-weight:800;font-size:15px}
 .pfoot .q{color:#3b3550;text-shadow:none}
-.pfoot .pst.run{color:#2a9d5c}
+.pfoot .pstat{font-size:15px;color:#6b5b3a}.pfoot .pstat.run{color:#2a9d5c}
 .pcard .twlab{bottom:66px}
 /* bút thần */
 .pnight{position:absolute;inset:0;pointer-events:none}
@@ -538,6 +538,14 @@ body.role-screen .twmodes .twmode:not(.on){display:none}
 .rwl{font:900 44px Andika,sans-serif;color:#ffd54a;margin-bottom:10px}.rwl span{font-size:28px}
 
 .gv .tb,.tw .tb{cursor:crosshair}.tw .wb{cursor:crosshair}.tw .pc{cursor:pointer}.tw .tb .tdark{touch-action:none}
+
+.twtop{right:236px}.twset{margin-left:auto}
+.twname{font-size:17px;padding:3px 12px}.twcat,.twcnt{font-size:14px;padding:3px 10px}
+.twmode{font-size:16px;padding:3px 7px}.twt{font-size:13px;padding:3px 8px}.twset span{margin:0 1px 0 6px}
+.tw .gbtn{white-space:nowrap;font-size:16px;padding:7px 15px;line-height:1.1}
+.tw .gbtn.big{font-size:30px;padding:10px 34px}
+.tcardp{display:block}.tpos{position:absolute;transform:translate(-50%,-50%)}.tcardp .twword{font-size:150px}.tcardp .twword.sm{font-size:120px}
+.tctlr{position:absolute;left:30px;right:10px;bottom:152px;display:flex;gap:4px;justify-content:center}.tctlr .twt{background:#ffffff26;color:#fff;font-size:13px}.tctlr .twt.on{background:#ffd54a;color:#2a2100}
 </style>
 </head>
 <body class="role-gv">
@@ -848,7 +856,7 @@ function initW(sl){
   if(sl.k==='nsGame')return{q:null,kind:null,reveal:false,n:0,play:0,sa:0,sb:0,turn:'a'};
   if(sl.k==='lnr')return{l:null,r1:false,r2:false,on:1};
   if(sl.k==='hello')return{card:0,name:'',age:0,bub:'Hello! 👋'};
-  if(sl.k==='twg')return{mode:sl.mode||'wall',deck:shuffle(sl.items),hist:[],hi:null,word:null,n:0,reveal:false,holes:[],pend:null,mas:null,pins:[],spot:{x:50,y:50},t0:null,off:[],prun:true,plast:0,pen:{base:0,t0:0,run:false},phase:'ready',ft0:0,dur:1,path:0,slow:false,voice:true,sfx:true,sa:0,sb:0,turn:'a'};
+  if(sl.k==='twg')return{mode:sl.mode||'wall',deck:shuffle(sl.items),hist:[],hi:null,word:null,n:0,reveal:false,holes:[],pend:null,mas:null,pins:[],spot:{x:7,y:90},t0:null,off:[],prun:true,plast:0,pen:{base:0,t0:0,run:false},phase:'ready',ft0:0,dur:1,path:0,slow:false,voice:true,sfx:true,sa:0,sb:0,turn:'a'};
   return{};
 }
 function mountSlide(){
@@ -972,13 +980,13 @@ const TWV={
    if(w.reveal&&!b._seen.rv){ms.classList.remove('jump');void ms.offsetWidth;ms.classList.add('jump');}b._seen.rv=!!w.reveal;
    $('.twwall',tm).classList.toggle('gone',!!w.reveal);$('.q',tm).classList.toggle('hide',!!w.reveal);$('.twlab',tm).classList.toggle('on',!!w.reveal);
    $('.l',tm).textContent=`💥 ${hs.length} blast${hs.length===1?'':'s'}`;$('.r',tm).textContent=(w.tool||'bomb')==='hammer'?'🔨 Hammer':'💣 Bomb';}},
- torch:{html:(w,word)=>`<div class="twb tb"><div class="twcard">${twWordHTML(word)}</div>
+ torch:{html:(w,word)=>{const r=twRnd(twHash(word+'|t|'+(w.hi||0)));const tx=(28+r()*44).toFixed(0),ty=(30+r()*38).toFixed(0);return `<div class="twb tb"><div class="twcard tcardp"><div class="tpos" style="left:${tx}%;top:${ty}%">${twWordHTML(word)}</div></div>
   <svg class="tdark" viewBox="0 0 900 500" preserveAspectRatio="none"><defs><radialGradient id="twsg"><stop offset=".72" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="twtm"><rect width="900" height="500" fill="#fff"/><g class="tm"></g></mask></defs><rect width="900" height="500" fill="#03051a" mask="url(#twtm)"/><g class="stars">${[...Array(26)].map((_,i)=>{const r=twRnd(i*977+13);return `<circle cx="${(r()*900).toFixed(0)}" cy="${(r()*500).toFixed(0)}" r="${(r()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.5+.2).toFixed(2)}"/>`}).join('')}</g></svg>
   <div class="tlab1"></div><div class="tcap">Look carefully – what can you see?</div><div class="twlab">🔊 ${esc(word)} 🔊</div></div>
   <svg class="tbeam" viewBox="0 0 1256 520"><defs><linearGradient id="twbg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff6c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff6c4" stop-opacity=".22"/></linearGradient></defs><polygon class="bm" fill="url(#twbg)" points=""/></svg>
-  <div class="tcol"><div class="tdoor"></div><div class="twmas tmas"><img src="${twMas()}" alt=""><span class="tool">🔦</span></div><div class="tbtns gvonly"><button class="gbtn aqua" data-a="sweep"></button><button class="gbtn yel" data-a="reveal">⭐ Answer</button><button class="gbtn gray" data-a="treset">↻ Reset</button></div></div>`,
+  <div class="tcol"><div class="tdoor"></div><div class="twmas tmas"><img src="${twMas()}" alt=""><span class="tool">🔦</span></div><div class="tbtns gvonly"><button class="gbtn aqua" data-a="sweep"></button><button class="gbtn yel" data-a="reveal">⭐ Answer</button><button class="gbtn gray" data-a="treset">↻ Reset</button></div><div class="tctlr gvonly"><button class="twt" data-set="tctl=hover">🖱 Rê chuột</button><button class="twt" data-set="tctl=drag">✊ Giữ & kéo</button></div></div>`},
   upd(tm,w,word,b){if(!$('.tb',tm))return;$('.tdoor',tm).textContent=`${w.n||1} / ${(curSlide().items||[]).length}`;
-   $('.tlab1',tm).textContent=w.tmode==='pin'?'📍 Pin spots to look':'〰 Sweep to look';
+   $$('.tctlr .twt',tm).forEach(x=>x.classList.toggle('on',x.dataset.set==='tctl='+(w.tctl||TWDEF.tctl)));$('.tlab1',tm).textContent=w.tmode==='pin'?'📍 Pin spots to look':'〰 Sweep to look';
    const sb=$('[data-a="sweep"]',tm);if(sb){sb.textContent=w.t0?'⏸ Stop':'🔦 Sweep';sb.disabled=!!w.reveal;}
    const ry=$('[data-a="reveal"]',tm);if(ry)ry.disabled=!!w.reveal;
    $('.tdark',tm).classList.toggle('lit',!!w.reveal);$('.tbeam',tm).classList.toggle('off',!!w.reveal);$('.twlab',tm).classList.toggle('on',!!w.reveal);$('.tcap',tm).classList.toggle('hide',!!w.reveal);
@@ -988,9 +996,9 @@ const TWV={
    g.innerHTML=[...pins,c].map(p=>`<circle cx="${(p.x*9).toFixed(1)}" cy="${(p.y*5).toFixed(1)}" r="${R}" fill="url(#twsg)"/>`).join('');
    const T={x:1000,y:222},X=40+c.x*9,Y=10+c.y*5,dx=X-T.x,dy=Y-T.y,L=Math.hypot(dx,dy)||1,nx=-dy/L*R*.92,ny=dx/L*R*.92;
    $('.bm',tm).setAttribute('points',`${T.x},${T.y-5} ${T.x},${T.y+5} ${(X-nx).toFixed(1)},${(Y-ny).toFixed(1)} ${(X+nx).toFixed(1)},${(Y+ny).toFixed(1)}`);}},
- puzzle:{html:(w,word)=>`<div class="pcard"><div class="tape t1"></div><div class="tape t2"></div><div class="pimg">${twWordHTML(word)}</div><svg class="ppcs" viewBox="0 0 800 420">${twPieces(w.pcs||12,twHash(word+'|'+(w.hi||0)))}</svg><div class="pfoot"><span class="pst"></span><span class="q">? ? ?</span><span class="pleft"></span></div><div class="twlab">🔊 ${esc(word)} 🔊</div></div>`,
+ puzzle:{html:(w,word)=>`<div class="pcard"><div class="tape t1"></div><div class="tape t2"></div><div class="pimg">${twWordHTML(word)}</div><svg class="ppcs" viewBox="0 0 800 420">${twPieces(w.pcs||12,twHash(word+'|'+(w.hi||0)))}</svg><div class="pfoot"><span class="pstat"></span><span class="q">? ? ?</span><span class="pleft"></span></div><div class="twlab">🔊 ${esc(word)} 🔊</div></div>`,
   upd(tm,w){if(!$('.pcard',tm))return;const N=w.pcs||12,off=w.off||[];$$('.pc',tm).forEach(p=>p.classList.toggle('off',!!w.reveal||off.includes(+p.dataset.i)));
-   $('.pleft',tm).textContent=`${w.reveal?0:N-off.length} / ${N} left`;$('.pst',tm).textContent=w.reveal?'✔ Done':(w.prun?`● Peeling ${w.pspd||1.5}s`:'⏸ Paused');$('.pst',tm).classList.toggle('run',!!w.prun&&!w.reveal);
+   $('.pleft',tm).textContent=`${w.reveal?0:N-off.length} / ${N} left`;$('.pstat',tm).textContent=w.reveal?'✔ Done':(w.prun?`● Peeling ${w.pspd||1.5}s`:'⏸ Paused');$('.pstat',tm).classList.toggle('run',!!w.prun&&!w.reveal);
    $('.q',tm).classList.toggle('hide',!!w.reveal);$('.twlab',tm).classList.toggle('on',!!w.reveal);}},
  pen:{html:(w,word)=>`<div class="pnight">${[...Array(16)].map((_,i)=>{const r=twRnd(i*331+7);return `<i style="left:${(r()*96).toFixed(1)}%;top:${(r()*80+8).toFixed(1)}%;--d:${(3+r()*4).toFixed(1)}s;--s:${(.6+r()*.7).toFixed(2)}"></i>`}).join('')}</div>
   <div class="twmas pmas"><img src="${twMas()}" alt=""><span class="tool">✏️</span></div>
@@ -1192,7 +1200,7 @@ const K={
  twg:{mount(b,sl){
    b.style.padding='0';
    const MODES=[['wall','🧱','Wall Blast'],['torch','🔦','Flashlight'],['puzzle','🧩','Sticker Puzzle'],['pen','✏️','Magic Drawing'],['race','🏎','Flash Dash']];
-   b.innerHTML=`<div class="tw" id="tw"><div class="twtop"><span class="twname" id="twn"></span><span class="twcat">Tricky words</span><span class="twcnt" id="twc"></span><div class="twset gvonly" id="tws"></div><div class="twmodes">${MODES.map(([m,t,n])=>`<button class="twmode" data-m="${m}" title="${n}">${t}</button>`).join('')}</div></div>
+   b.innerHTML=`<div class="tw" id="tw"><div class="twtop"><span class="twname" id="twn"></span><span class="twcat">Tricky words</span><span class="twcnt" id="twc"></span><div class="twmodes">${MODES.map(([m,t,n])=>`<button class="twmode" data-m="${m}" title="${n}">${t}</button>`).join('')}</div><div class="twset gvonly" id="tws"></div></div>
    <div class="twm" id="twm"></div>
    <div class="twbot"><div class="twctl gvonly" id="twk"></div><div class="twsc">${scoreHTML()}</div></div><div class="twhint gvonly" id="twh"></div></div>`;
    bindScore(b);
@@ -1201,7 +1209,7 @@ const K={
    if(ROLE!=='gv')return;
    const fx=n=>{if(S.w.sfx!==false)media('sfx',{n});};
    const say=w=>{if(S.w.voice!==false&&w)setTimeout(()=>media('speak',{text:w,rate:.75}),450);};
-   const fresh=()=>({reveal:false,holes:[],pend:null,mas:null,pins:[],spot:{x:50,y:50},t0:null,off:[],prun:true,plast:Date.now(),pen:{base:0,t0:Date.now(),run:true},phase:'ready',ft0:0,dur:1,path:0,slow:false});
+   const fresh=()=>({reveal:false,holes:[],pend:null,mas:null,pins:[],spot:{x:7,y:90},t0:null,off:[],prun:true,plast:Date.now(),pen:{base:0,t0:Date.now(),run:true},phase:'ready',ft0:0,dur:1,path:0,slow:false});
    const go=(hi,hist,deck)=>{const word=hist[hi];setW(Object.assign(fresh(),{hi,hist,deck,word,n:hi+1}));fx('whoosh');};
    const next=()=>{const w=S.w;let hist=w.hist||[],hi=w.hi==null?-1:w.hi;if(hi<hist.length-1)return go(hi+1,hist,w.deck);let d=w.deck&&w.deck.length?w.deck:shuffle(sl.items);if(hist.length&&d[d.length-1]===hist[hist.length-1]&&d.length>1)d=[d[d.length-1],...d.slice(0,-1)];go(hist.length,[...hist,d[d.length-1]],d.slice(0,-1));};
    const prev=()=>{const w=S.w;if(w.hi>0)go(w.hi-1,w.hist,w.deck);};
@@ -1215,7 +1223,7 @@ const K={
    const A={
     prev,next,reveal,blast,spotRand,sweep,penToggle,penRedraw,
     rebuild:()=>{setW({holes:[],pend:null,reveal:false,mas:null});fx('pop');},
-    treset:()=>{setW({reveal:false,pins:[],spot:{x:50,y:50},t0:null});fx('click');},
+    treset:()=>{setW({reveal:false,pins:[],spot:{x:7,y:90},t0:null});fx('click');},
     ppause:()=>{const w=S.w;if(w.reveal)return;setW({prun:!w.prun,plast:Date.now()});},
     preplay:()=>{setW({off:[],reveal:false,prun:true,plast:Date.now()});fx('pop');},
     go:()=>launch(false),replay:()=>launch(false),slowmo:()=>launch(true),
@@ -1268,7 +1276,7 @@ const K={
     const tg=(k,v,t)=>`<button class="twt ${w[k]===v||(w[k]==null&&TWDEF[k]===v)?'on':''}" data-set="${k}=${v}">${t}</button>`;
     const vs=`<button class="twt ${w.voice!==false?'on':''}" data-set="voice=${w.voice===false}">🗣 ${w.voice!==false?'ON':'OFF'}</button><button class="twt ${w.sfx!==false?'on':''}" data-set="sfx=${w.sfx===false}">🔔 ${w.sfx!==false?'ON':'OFF'}</button>`;
     const SET={wall:`<span>Tool</span>${tg('tool','bomb','💣')}${tg('tool','hammer','🔨')}<span>Hole</span>${tg('hsz','S','S')}${tg('hsz','M','M')}${tg('hsz','L','L')}`,
-      torch:`<span>Mode</span>${tg('tmode','sweep','Sweep')}${tg('tmode','pin','Pin Spots')}<span>Đèn</span>${tg('tctl','hover','Rê chuột')}${tg('tctl','drag','Giữ & kéo')}<span>Beam</span>${tg('beam','S','S')}${tg('beam','M','M')}${tg('beam','L','L')}${tg('beam','XL','XL')}`,
+      torch:`<span>Mode</span>${tg('tmode','sweep','Sweep')}${tg('tmode','pin','Pin Spots')}<span>Beam</span>${tg('beam','S','S')}${tg('beam','M','M')}${tg('beam','L','L')}${tg('beam','XL','XL')}`,
       puzzle:`<span>Pieces</span>${tg('pcs',9,'9')}${tg('pcs',12,'12')}${tg('pcs',16,'16')}<button class="twt on" data-set="pspd=${{1:1.5,1.5:2.5,2.5:1}[w.pspd||1.5]}">⏱ ${w.pspd||1.5}s</button>`,
       pen:`<span>Speed</span>${tg('pspeed','slow','Slow')}${tg('pspeed','normal','Normal')}${tg('pspeed','fast','Fast')}`,
       race:`<span>Speed</span>${tg('rspd','slow','Slow')}${tg('rspd','normal','Normal')}${tg('rspd','flash','Flash')}${tg('rspd','turbo','Turbo')}`}[m]+vs;
@@ -1367,7 +1375,7 @@ const NOTES={
  missing:sl=>({say:`Look at the cards for 10 seconds… Now close your eyes! 🙈\nOpen your eyes! Which card is missing?`,tip:'Bấm “Close your eyes” → sau 2,5 giây 1 thẻ biến mất và các thẻ được xáo lại. HS giơ tay nói thẻ bị mất.',ss:'HS nhớ và đọc thẻ bị mất.'}),
  lnr:sl=>({say:'Look! What letter is it? → It is the letter …\nWhat sound does it make? → It makes the /…/ sound.',tip:'Giống bài tập về nhà: gọi từng HS. Bấm 1 chữ (hoặc 🔀) → máy hỏi “What letter is it?”; HS trả lời → bấm “👀 Tên chữ”. Rồi bấm 🔊 câu 2 → HS nói âm + làm động tác → “👀 Âm”. Ôn cả chữ của bài trước để HS quen dạng câu hỏi ở nhà.',ss:'HS: It is the letter … / It makes the /…/ sound.'}),
  hello:sl=>({say:'Hello, everyone! 👋\nWhat’s your name? → My name is …\nHow old are you? → I’m … years old.\nNice to meet you!',tip:'Gọi lần lượt từng HS (mở mic). Gõ tên em vào ô rồi Enter → tên hiện trên bảng; bấm số tuổi → máy đọc mẫu “I’m … years old.”. Em ngại: cô làm mẫu, cả lớp nói cùng, rồi em nhắc lại. Sau đó cho 2 bạn hỏi – đáp nhau. Bấm “↺ Bạn tiếp theo” để xoá bảng.',ss:'HS trả lời: My name is … / I’m … years old.'}),
- twg:sl=>({say:`Look! The word is hiding. What word is it? Raise your hand! ✋\nYes! It’s “${(S.w&&S.w.word)||'…'}”. Let’s read it together!`,tip:'Chọn kiểu chơi ở hàng nút trên (🧱 Tường gạch · 🔦 Đèn pin · 🧩 Ghép hình · ✏️ Bút thần · 🏎 Đua xe). Mỗi lần bấm nút xanh lại lộ thêm một phần; HS giơ tay đoán, đúng → “⭐ Reveal Word” (có tiếng đọc mẫu) và “✅ +1” cho đội đang lượt.\nĐua xe: bấm “🏁 GO!” → xe chở từ chạy vụt qua, HS chọn 1 trong 3 đáp án; sai thì GO lần nữa (xe chạy nhanh dần) .\nGợi ý 4 phút: Tường gạch → Bút thần → Đua xe. Ưu tiên cho HS đọc to cả lớp sau mỗi từ.',ss:'HS giơ tay đoán từ, cả lớp đọc to từ khi lộ ra.'}),
+ twg:sl=>({say:`Look! The word is hiding. What word is it? Raise your hand! ✋\nYes! It’s “${(S.w&&S.w.word)||'…'}”. Let’s read it together!`,tip:'Chọn kiểu chơi ở hàng nút trên (🧱 Tường gạch · 🔦 Đèn pin · 🧩 Ghép hình · ✏️ Bút thần · 🏎 Đua xe). Mỗi lần bấm nút xanh lại lộ thêm một phần; HS giơ tay đoán, đúng → “⭐ Reveal Word” (có tiếng đọc mẫu) và “✅ +1” cho đội đang lượt.\nBấm thẳng lên trò chơi: Tường gạch bấm chỗ nào nổ lỗ chỗ đó; Đèn pin rê chuột để soi (lăn chuột đổi cỡ đèn); Ghép hình bấm miếng nào bóc miếng đó.\nĐua xe: bấm “🏁 GO!” → xe chở từ chạy vụt qua, HS hô to từ vừa thấy; chưa đọc được thì Replay (R) hoặc Slow-Mo (S), rồi Reveal (Enter).\nGợi ý 4 phút: Tường gạch → Bút thần → Đua xe. Ưu tiên cho HS đọc to cả lớp sau mỗi từ.',ss:'HS giơ tay đoán từ, cả lớp đọc to từ khi lộ ra.'}),
  peek:sl=>({say:`Peeking! The card is hiding. Can you guess the word?\nLet’s open a little bit more…`,tip:'Mở càng ít mà đoán đúng càng giỏi. “Đúng +1” cộng điểm cho đội đang đến lượt.',ss:'HS đoán âm/từ khi thẻ mở dần.'}),
  bomb:sl=>({say:`Team snake, choose a number! Read the word.\nOh no — a bomb! 💣`,tip:'Đọc đúng +1, gặp 💣 mất 2 điểm. Ghi lại tên HS còn chậm để ôn ở Buổi 5 (Ôn Group 1–2 + Mini test 1).\nGame dự phòng Wordwall Group 1 ở dưới.',ss:'HS chọn ô và đọc từ.'}),
  wrap:sl=>({say:`What did we learn today? Let’s say the sounds and do the actions!`,tip:'Bấm từng thẻ để phát âm mẫu. Học được từ 4 chữ cái trở lên → dành 10 phút cuối ôn tất cả.'}),
