@@ -400,6 +400,238 @@ s9:[
 {t:"mc",k:"Time",clock:[7,40],p:"What time is it?",o:["It's twenty to eight.","It's twenty past seven.","It's twenty to seven.","It's twenty past eight."],x:"Kim dài ở 8 (40 phút), kim ngắn gần 8 → twenty to eight.",tr:"B24"},
 {t:"mc",k:"Time",p:"How many hours are there in a day?",o:["twenty-four","twelve","sixty","thirty"],tr:"B24"},
 {t:"mc",k:"Maths",p:"There are twelve months in a year. How many months are there in two years?",o:["twenty-four","fourteen","twenty-two","thirty-six"],tr:"B24"},
-{t:"mc",k:"General knowledge",p:"What is the capital city of Thailand?",o:["Bangkok","Ha Noi","Tokyo","Beijing"],tr:"B22"}]}
+{t:"mc",k:"General knowledge",p:"What is the capital city of Thailand?",o:["Bangkok","Ha Noi","Tokyo","Beijing"],tr:"B22"}]},
+{id:"d8",date:"22/12",hw:"w2d2",title:"Địa điểm · phương tiện · kiến thức chung",
+s1:[
+{t:"ord",c:["My uncle","goes to work","by bus","every day."],tr:"B02"},
+{t:"ord",c:["Is","the post office","near","your house?"],tr:"B10"},
+{t:"ord",c:["The train","is faster","than the bus,","but","it is","more expensive."],x:"Cụm có dấu phẩy “than the bus,” đứng trước but.",tr:"B15"},
+{t:"ord",c:["Mai","didn't go","to the museum","yesterday","because","she","was ill."],tr:"B15"},
+{t:"build",w:["Look","the","plane","fly","over","our","house"],a:["look the plane is flying over our house","look the plane's flying over our house"],x:"Look! → đang xảy ra: is flying.",tr:"B20"},
+{t:"build",w:["Last","summer","my","family","go","to","Da Nang","by","train"],a:["last summer my family went to da nang by train"],x:"Last summer → quá khứ: go → went.",tr:"B20"}],
+s2:[
+{t:"fill",p:"You must stop when the traffic light is ___.",a:["red"],tr:"B22"},
+{t:"fill",p:"We buy bread and cakes at the bak___.",a:["ery","bakery"],tr:"B17"},
+{t:"fill",k:"Unscramble the letters",p:"t – i – l – h – o – a – p – s",a:["hospital"],tr:"B17"},
+{t:"fill",p:"My father usually ___ (drive) to work, but today he is walking.",a:["drives"],x:"usually → hiện tại đơn; father → drives.",tr:"B13"}],
+s3:[
+{t:"mc",p:"Can your brother drive a car? – ___",o:["No, he can't. He's only nine.","No, he doesn't. He's only nine.","No, he can. He's only nine.","Yes, he can't. He's only nine."],x:"Hỏi Can → trả lời can / can't.",tr:"B09"},
+{t:"mc",k:"Complete the dialogue",p:"A: Excuse me, where is the bank? – B: ___",o:["It's next to the post office.","It's a very big bank.","Yes, it is.","I go to the bank."],tr:"B11"},
+{t:"mc",p:"___ – It's in the north of Viet Nam.",o:["Where is Ha Noi?","What is Ha Noi like?","Where is Ho Chi Minh City?","When do you go to Ha Noi?"],x:"Ha Noi ở miền Bắc (north); Ho Chi Minh City ở miền Nam.",tr:"B22"}],
+s4:[
+{t:"err",s:["There","are","a bank","and a cinema in my street."],a:1,fix:"are → is",x:"There + danh từ đầu tiên số ít (a bank) → There is.",tr:"B14"},
+{t:"err",s:["Hue","is","more big","than Hoi An."],a:2,fix:"more big → bigger",x:"Tính từ ngắn: big → bigger.",tr:"B16"},
+{t:"err",s:["Yesterday","we","go","to the park by bike."],a:2,fix:"go → went",x:"Yesterday → quá khứ.",tr:"B13"},
+{t:"mc",k:"Choose the correct sentence",p:"Choose the correct sentence.",o:["My brother rides his bike to school every day.","My brother ride his bike to school every day.","My brother rides her bike to school every day.","My brother is ride his bike to school every day."],x:"brother → his; every day → rides.",tr:"B08"},
+{t:"mc",k:"Choose the correct sentence",p:"What is true about the sentence “There is a big supermarket next to.”?",o:["This sentence is incomplete.","This sentence is correct.","The word “is” is wrong.","The word “big” is wrong."],x:"next to cần thêm một nơi chốn phía sau (next to the bank).",tr:"B23"}],
+s5:[
+{t:"mc",art:"carsBus",p:"Choose the correct sentence about the picture.",o:["There are three cars and a bus.","There is three cars and a bus.","There are two cars and a bus.","There are three buses and a car."],tr:"B14"},
+{t:"mc",art:"boyBetweenTrees",p:"Where is the boy?",o:["He is between the two trees.","He is in the tree.","He is behind the two trees.","He is under the tree."],tr:"B12"},
+{t:"mc",art:"planeBirds",p:"How many birds are there in the sky?",o:["two","three","one","four"],x:"Máy bay không phải là chim.",tr:"B18"},
+{t:"mc",art:"girlTallerBoy",p:"Choose the correct sentence about the picture.",o:["Mai is taller than Nam.","Nam is taller than Mai.","Mai is tall than Nam.","Mai is more taller than Nam."],tr:"B16"}],
+s6:[
+{t:"mc",k:"Odd one out",p:"Choose the odd one out.",o:["museum","bus","taxi","train"],x:"museum là nơi chốn; 3 từ kia là phương tiện.",tr:"B18"},
+{t:"mc",k:"Pronunciation",html:true,p:"Which word has the underlined part pronounced differently?",o:["<u>c</u>ity","<u>c</u>ar","<u>c</u>at","<u>c</u>ountryside"],x:"city đọc /s/; 3 từ kia đọc /k/.",tr:"B17"},
+{t:"match",k:"Matching",p:"Match the person with the place where he or she works.",pairs:[["doctor","hospital"],["teacher","school"],["farmer","farm"],["pilot","airport"]],tr:"B18"},
+{t:"mc",k:"Word meaning",p:"A place where you can see old things and learn about history is a ___.",o:["museum","cinema","supermarket","bakery"],tr:"B18"}],
+s7:[
+{t:"txt",text:"Hi, I'm Tom. I live in a small town near the sea. Every morning, I walk to school with my sister because it is near our house. My father works in the city, so he goes to work by train. Last Saturday, we went to Ha Noi by plane. It was faster than the train! We visited the zoo and a big museum. Next summer, we are going to visit Hue."},
+{t:"mc",k:"Reading",p:"How does Tom go to school?",o:["on foot","by bike","by bus","by train"],x:"I walk to school = đi bộ (on foot).",tr:"B19"},
+{t:"mc",k:"Reading",p:"Why does Tom's father go to work by train?",o:["because he works in the city","because the train is faster than the plane","because he lives near the sea","because he likes the zoo"],tr:"B19"},
+{t:"mc",k:"Reading",p:"Where did Tom's family go last Saturday?",o:["Ha Noi","Hue","the sea","the city"],x:"Hue là nơi họ sẽ đi vào mùa hè tới.",tr:"B19"},
+{t:"tf",p:"Tom's family went to Ha Noi by train.",a:false,x:"Last Saturday, we went to Ha Noi by plane.",tr:"B19"},
+{t:"dlg",k:"Reorder the dialogue",c:["Excuse me, is there a bakery near here?","Yes, there is. It's next to the bank.","Thank you very much.","You're welcome."],tr:"B11"}],
+s8:[
+{t:"ls",say:["G: Dad, are we going to Grandma's house by bus?","M: No, not by bus. The bus is very slow. We're going by taxi."],p:"How are they going to Grandma's house?",o:["by taxi","by bus","by car","by train"],tr:"B19"},
+{t:"lsw",say:["B: There are twelve people on the bus.","W: Look! Two more people are getting on now."],p:"How many people are on the bus at the end? Write a number.",a:["14","fourteen"],x:"12 + 2 = 14.",tr:"B19"},
+{t:"lstf",say:["N: The supermarket is next to the cinema. The bakery isn't next to the cinema. It's opposite the bank."],p:"The bakery is next to the cinema.",a:false,tr:"B19"},
+{t:"ls",k:"Listen and choose the best response",say:["B: Would you like to go to the park with me?"],p:"Choose the best response.",o:["Yes, I'd love to.","Yes, I would like.","I like the park.","No, I don't."],tr:"B09"},
+{t:"ls",say:["W: The train leaves at a quarter to nine.","B: A quarter past nine?","W: No, a quarter to nine. Don't be late!"],p:"What time does the train leave?",o:["8:45","9:15","9:45","8:15"],x:"a quarter to nine = 8 giờ 45.",tr:"B24"}],
+s9:[
+{t:"mc",k:"Maths",p:"What comes next? 3, 6, 12, 24, ___",o:["forty-eight","thirty","twenty-seven","thirty-six"],x:"Mỗi số gấp đôi số trước: 24 × 2 = 48.",tr:"B24"},
+{t:"mc",k:"Time",clock:[9,15],p:"What time is it?",o:["It's a quarter past nine.","It's a quarter to nine.","It's a quarter past three.","It's nine fifty."],x:"Kim dài ở số 3 → a quarter past; kim ngắn ở số 9.",tr:"B24"},
+{t:"mc",k:"Date",p:"Today is Tuesday. What day is it the day after tomorrow?",o:["Thursday","Wednesday","Friday","Saturday"],x:"the day after tomorrow = ngày kia: Tuesday + 2 = Thursday.",tr:"B24"},
+{t:"mc",k:"General knowledge",p:"Which city is in the south of Viet Nam?",o:["Ho Chi Minh City","Ha Noi","Hue","Ha Long"],x:"Ha Noi, Ha Long ở miền Bắc; Hue ở miền Trung.",tr:"B22"}]},
+{id:"d9",date:"23/12",hw:"w2d3",title:"Số · ngày tháng · giờ phút giây",
+s1:[
+{t:"ord",c:["Our English lesson","starts","at half past eight","on Mondays."],tr:"B02"},
+{t:"ord",c:["How many","days","are there","in","February?"],tr:"B10"},
+{t:"ord",c:["My birthday","is","on the first","of June."],tr:"B12"},
+{t:"ord",c:["Lan's birthday","is in May,","but","her brother's birthday","is in June."],tr:"B08"},
+{t:"build",w:["She","get","up","at","six","o'clock","every","morning"],a:["she gets up at six o'clock every morning"],x:"She + every morning → gets.",tr:"B20"},
+{t:"build",w:["Yesterday","I","not","have","breakfast","at","home"],a:["yesterday i didn't have breakfast at home","yesterday i did not have breakfast at home"],x:"Yesterday + not → didn't have.",tr:"B20"}],
+s2:[
+{t:"fill",p:"Christmas Day is on the twenty-___ of December.",a:["fifth","5th"],tr:"B24"},
+{t:"fill",p:"We have English on Wedn___day and Friday.",a:["es","wednesday"],tr:"B17"},
+{t:"fill",k:"Unscramble the letters",p:"t – e – n – i – m – u",a:["minute"],tr:"B17"},
+{t:"fill",p:"Shh! The baby ___ (sleep) now.",a:["is sleeping","'s sleeping"],x:"now → is sleeping.",tr:"B13"}],
+s3:[
+{t:"mc",p:"We waited for ___ hour at the bus stop.",o:["an","a","any","two"],x:"hour đọc âm đầu /aʊ/ (chữ h câm) → an hour.",tr:"B05"},
+{t:"mc",k:"Complete the dialogue",p:"A: What's the date today? – B: ___",o:["It's the twenty-third of December.","It's Wednesday.","It's half past seven.","It's December."],x:"What's the date? hỏi ngày tháng, không hỏi thứ.",tr:"B11"},
+{t:"mc",p:"___ – It's at seven o'clock.",o:["What time is the party?","When is your birthday?","What day is it today?","How old is she?"],tr:"B10"}],
+s4:[
+{t:"err",s:["There","is","thirteen","students in my class."],a:1,fix:"is → are",tr:"B14"},
+{t:"err",s:["My mother","get up","at six","every morning."],a:1,fix:"get up → gets up",tr:"B02"},
+{t:"err",s:["He","is doing","his homework","every evening."],a:1,fix:"is doing → does",x:"every evening → hiện tại đơn.",tr:"B13"},
+{t:"mc",k:"Choose the correct sentence",p:"Choose the correct sentence.",o:["We usually have a party on the first of June.","We usually has a party on the first of June.","We usually have a party in the first of June.","This sentence is incomplete."],x:"on + ngày tháng. Câu đủ nghĩa nên không chọn “incomplete”.",tr:"B23"},
+{t:"mc",k:"Choose the correct sentence",p:"Choose the correct sentence.",o:["What time do you go to bed? – At nine o'clock.","What time do you go to bed? – On nine o'clock.","What time does you go to bed? – At nine o'clock.","What time you go to bed? – At nine o'clock."],x:"at + giờ.",tr:"B12"}],
+s5:[
+{t:"mc",art:"calendarDec",p:"When is Christmas Day?",o:["It's on the twenty-fifth of December.","It's in the twenty-fifth of December.","It's on the twenty-fourth of December.","It's on the fifteenth of December."],tr:"B24"},
+{t:"mc",art:"cake8",p:"How old is Lan today?",o:["She's eight.","She's eighteen.","She's eight year.","She are eight."],x:"Đếm nến: 8.",tr:"B24"},
+{t:"mc",art:"number40",p:"Which word is the number in the picture?",o:["forty","fourteen","fourty","four"],x:"40 = forty (không có chữ u).",tr:"B17"},
+{t:"mc",art:"applesOranges",p:"How many apples are there on the plate?",o:["four","six","two","five"],x:"Chỉ đếm táo, không đếm cam.",tr:"B19"}],
+s6:[
+{t:"mc",k:"Odd one out",p:"Choose the odd one out.",o:["Monday","second","minute","hour"],x:"Monday là thứ; 3 từ kia là đơn vị thời gian.",tr:"B18"},
+{t:"mc",k:"Pronunciation",html:true,p:"Which word has the underlined part pronounced differently?",o:["<u>th</u>ree","<u>th</u>is","<u>th</u>at","<u>th</u>ese"],x:"three đọc /θ/; 3 từ kia đọc /ð/.",tr:"B17"},
+{t:"match",k:"Matching",p:"Match the number with the word.",pairs:[["12","twelve"],["20","twenty"],["13","thirteen"],["30","thirty"]],tr:"B24"},
+{t:"mc",k:"Opposite",p:"The opposite of FIRST is ___.",o:["last","second","next","one"],tr:"B18"}],
+s7:[
+{t:"txt",text:"My name is Linh. I am nine years old. My birthday is on the twelfth of May. This year, my birthday is on a Saturday, so I am going to have a party at home. Last year, my party was at a restaurant because our old house was very small. Now we have a bigger house. My party starts at three o'clock and finishes at a quarter past five. My cousin Nam is two years older than me."},
+{t:"mc",k:"Reading",p:"When is Linh's birthday?",o:["on the twelfth of May","on the twentieth of May","on the second of May","on the twelfth of March"],tr:"B19"},
+{t:"mc",k:"Reading",p:"How old is Nam?",o:["eleven","nine","seven","twelve"],x:"Linh 9 tuổi, Nam lớn hơn 2 tuổi → 11.",tr:"B19"},
+{t:"mc",k:"Reading",p:"How long is the party?",o:["two hours and fifteen minutes","three hours","two hours","five hours and fifteen minutes"],x:"Từ 3:00 đến 5:15 = 2 giờ 15 phút.",tr:"B24"},
+{t:"tf",p:"Linh's party is at a restaurant this year.",a:false,x:"This year … I am going to have a party at home.",tr:"B19"},
+{t:"dlg",k:"Reorder the dialogue",c:["When is your birthday?","It's on the tenth of October.","What do you want for your birthday?","I want a new bike."],tr:"B11"}],
+s8:[
+{t:"ls",say:["B: Is your birthday on the thirteenth of May?","G: No, it's on the thirtieth. The thirteenth is my brother's birthday."],p:"When is the girl's birthday?",o:["on the thirtieth of May","on the thirteenth of May","on the third of May","on the thirtieth of March"],tr:"B24"},
+{t:"lsw",say:["W: The film starts at seven fifteen. It is one hour and thirty minutes long."],p:"What time does the film finish? Write the time, for example 9:30.",a:["8:45","8.45","8h45","eight forty-five","a quarter to nine"],x:"7:15 + 1 giờ 30 phút = 8:45.",tr:"B24"},
+{t:"lstf",say:["N: I usually go swimming on Saturdays. But this Saturday I can't go, because I have a piano lesson."],p:"The speaker is going swimming this Saturday.",a:false,tr:"B19"},
+{t:"ls",k:"Listen and choose the best response",say:["G: Happy birthday, Tom! This present is for you."],p:"Choose the best response.",o:["Thank you very much.","Happy birthday to you, too.","You're welcome.","Yes, it is."],tr:"B11"},
+{t:"ls",say:["M: There are thirty pupils in my class. Fifteen of them are boys."],p:"How many girls are there in the class?",o:["fifteen","thirty","fourteen","forty-five"],x:"30 − 15 = 15.",tr:"B19"}],
+s9:[
+{t:"mc",k:"Maths",p:"What comes next? Monday, Wednesday, Friday, ___",o:["Sunday","Saturday","Thursday","Tuesday"],x:"Cách một ngày: Friday → (Saturday) → Sunday.",tr:"B24"},
+{t:"mc",k:"Time",clock:[3,45],p:"What time is it?",o:["It's a quarter to four.","It's a quarter past three.","It's a quarter to three.","It's nine fifteen."],x:"Kim dài ở số 9 → a quarter to; kim ngắn gần số 4.",tr:"B24"},
+{t:"mc",k:"Date",p:"How many days are there in December?",o:["thirty-one","thirty","twenty-eight","thirteen"],tr:"B24"},
+{t:"mc",k:"General knowledge",p:"What is the capital city of Japan?",o:["Tokyo","Beijing","Bangkok","London"],tr:"B22"}]},
+{id:"d10",date:"24/12",hw:"w2d4",title:"Quần áo · mùa · đồ chơi",
+s1:[
+{t:"ord",c:["She","is wearing","a beautiful","pink dress","today."],tr:"B16"},
+{t:"ord",c:["Whose","teddy bear","is","this?"],tr:"B10"},
+{t:"ord",c:["It's cold","in winter,","so","we wear","warm coats."],x:"Cụm có dấu phẩy “in winter,” đứng trước so.",tr:"B15"},
+{t:"ord",c:["This","is","the biggest kite","in the shop."],tr:"B16"},
+{t:"build",w:["Mary","wear","her","new","boots","yesterday"],a:["mary wore her new boots yesterday"],x:"yesterday → wear → wore.",tr:"B20"},
+{t:"build",w:["Listen","the","children","sing","a","song"],a:["listen the children are singing a song"],x:"Listen! → đang xảy ra: are singing.",tr:"B20"}],
+s2:[
+{t:"fill",p:"I'm hot. Can I take off my jack___?",a:["et","jacket"],tr:"B17"},
+{t:"fill",k:"Unscramble the letters",p:"s – e – r – s – t – o – u – r",a:["trousers"],tr:"B17"},
+{t:"fill",p:"My new shoes ___ black and white.",a:["are"],x:"shoes luôn số nhiều → are.",tr:"B25"},
+{t:"fill",p:"It ___ (snow) a lot last winter.",a:["snowed"],x:"last winter → quá khứ.",tr:"B13"}],
+s3:[
+{t:"mc",p:"___ are these gloves? – They're my sister's.",o:["Whose","Who","What","Where"],x:"Hỏi của ai → Whose.",tr:"B10"},
+{t:"mc",k:"Complete the dialogue",p:"A: What's your favourite toy? – B: ___",o:["It's my red car.","Yes, I like toys.","I'm playing with my car.","It's in the toy box."],tr:"B11"},
+{t:"mc",p:"___ – It's yellow and blue.",o:["What colour is your kite?","Where is your kite?","Whose kite is it?","How many kites have you got?"],tr:"B10"}],
+s4:[
+{t:"err",s:["She","doesn't","likes","wearing hats."],a:2,fix:"likes → like",x:"Sau doesn't dùng nguyên mẫu.",tr:"B03"},
+{t:"err",s:["My","sister's","glasses","is on the table."],a:3,fix:"is → are",x:"glasses luôn số nhiều → are.",tr:"B25"},
+{t:"err",s:["I","have","a red small","ball."],a:2,fix:"red small → small red",x:"Kích thước đứng trước màu: a small red ball.",tr:"B16"},
+{t:"mc",k:"Choose the correct sentence",p:"Choose the correct sentence.",o:["Look! Peter is putting on his coat.","Look! Peter puts on his coat.","Look! Peter is putting on her coat.","Look! Peter putting on his coat."],tr:"B13"},
+{t:"mc",k:"Choose the correct sentence",p:"What is true about the sentence “In summer, we usually wear.”?",o:["This sentence is incomplete.","This sentence is correct.","The word “wear” is wrong.","The word “summer” is wrong."],x:"wear cần thêm thứ để mặc (wear T-shirts).",tr:"B23"}],
+s5:[
+{t:"mc",art:"balls2",p:"Choose the correct sentence about the picture.",o:["There is a big red ball and a small blue ball.","There is a red big ball and a blue small ball.","There is a small red ball and a big blue ball.","There are a big red ball and a small blue ball."],x:"Kích thước đứng trước màu: a big red ball.",tr:"B16"},
+{t:"mc",art:"girlYellowDress",p:"What is the girl wearing?",o:["She is wearing a yellow dress.","She wears a yellow dress.","She is wearing a yellow skirt.","She is wearing a green dress."],tr:"B13"},
+{t:"mc",art:"toysShelf",p:"How many teddy bears are there on the shelf?",o:["two","three","one","four"],x:"Chỉ đếm gấu bông, không đếm người máy.",tr:"B19"},
+{t:"mc",art:"snowman",p:"Which season is it in the picture?",o:["It's winter.","It's summer.","It's spring.","It's autumn."],tr:"B18"}],
+s6:[
+{t:"mc",k:"Odd one out",p:"Choose the odd one out.",o:["kite","jacket","shirt","skirt"],x:"kite là đồ chơi; 3 từ kia là quần áo.",tr:"B18"},
+{t:"mc",k:"Pronunciation",html:true,p:"Which word has the underlined part pronounced differently?",o:["w<u>ar</u>m","c<u>ar</u>","p<u>ar</u>k","sc<u>ar</u>f"],x:"warm đọc /ɔː/; 3 từ kia đọc /ɑː/.",tr:"B17"},
+{t:"match",k:"Matching",p:"Match the toy with what it is.",pairs:[["doll","a toy girl or baby"],["kite","it flies in the wind"],["robot","a toy machine"],["puzzle","you put the pieces together"]],tr:"B18"},
+{t:"mc",k:"Word meaning",p:"You wear these on your hands when it is very cold. They are ___.",o:["gloves","socks","boots","scarves"],tr:"B25"}],
+s7:[
+{t:"txt",text:"It's December and it's very cold in our town. Today Ben is wearing a thick coat, a hat and a long blue scarf. His sister Kim is wearing a red jacket and black boots. After school, they went to the toy shop. Ben bought a robot because he likes robots more than cars. Kim wanted a doll, but the doll was too expensive, so she bought a small puzzle. Tomorrow they are going to make a snowman in the garden."},
+{t:"mc",k:"Reading",p:"What colour is Ben's scarf?",o:["blue","red","black","white"],tr:"B19"},
+{t:"mc",k:"Reading",p:"Why didn't Kim buy a doll?",o:["because it was too expensive","because she likes puzzles more","because the shop didn't have dolls","because Ben wanted the doll"],tr:"B19"},
+{t:"mc",k:"Reading",p:"What did Ben buy?",o:["a robot","a car","a puzzle","a doll"],tr:"B19"},
+{t:"tf",p:"Kim is wearing a red jacket and black boots.",a:true,tr:"B19"},
+{t:"dlg",k:"Reorder the dialogue",c:["Whose scarf is this?","It's my brother's.","It's very long!","Yes. My grandma made it for him."],tr:"B08"}],
+s8:[
+{t:"ls",say:["G: Mum, can I wear my white dress to the party?","W: Not the white one. It's dirty. Wear your pink dress, please."],p:"Which dress is the girl going to wear?",o:["the pink dress","the white dress","the red dress","the blue dress"],tr:"B19"},
+{t:"lsw",say:["B: I had fifteen toy cars. Yesterday my brother gave me five more."],p:"How many toy cars does the boy have now? Write a number.",a:["20","twenty"],x:"15 + 5 = 20.",tr:"B19"},
+{t:"lstf",say:["N: In spring it's warm and in summer it's hot. But in autumn it's cool and windy."],p:"The speaker says autumn is hot.",a:false,tr:"B19"},
+{t:"ls",k:"Listen and choose the best response",say:["W: Put on your coat. It's very cold outside."],p:"Choose the best response.",o:["OK, Mum.","Yes, it is.","No, I don't.","It's my coat."],tr:"B11"},
+{t:"ls",say:["M: My son is wearing a green T-shirt, blue shorts and a red cap. Oh, sorry, his cap isn't red. It's yellow."],p:"What colour is the boy's cap?",o:["yellow","red","green","blue"],tr:"B19"}],
+s9:[
+{t:"mc",k:"Maths",p:"What comes next? A, C, E, G, ___",o:["I","H","J","K"],x:"Cách một chữ cái: G → (H) → I.",tr:"B24"},
+{t:"mc",k:"Time",clock:[10,50],p:"What time is it?",o:["It's ten to eleven.","It's ten past eleven.","It's ten to ten.","It's eleven fifty."],x:"Kim dài ở số 10 → còn 10 phút nữa đến 11 giờ.",tr:"B24"},
+{t:"mc",k:"Date",p:"Christmas Day is on the twenty-fifth of December. Today is the twenty-fourth. When is Christmas Day?",o:["tomorrow","today","the day after tomorrow","yesterday"],tr:"B24"},
+{t:"mc",k:"General knowledge",p:"Water turns into ___ when it is very, very cold.",o:["ice","rain","cloud","sand"],tr:"B22"}]},
+{id:"d11",date:"25/12",hw:"w2d5",title:"Sở thích · gia đình",
+s1:[
+{t:"ord",c:["My grandfather","likes","playing chess","in the evening."],tr:"B02"},
+{t:"ord",c:["What","does","your brother","like","doing?"],tr:"B10"},
+{t:"ord",c:["Can","your mother","play","the piano?"],tr:"B03"},
+{t:"ord",c:["Nam","is good at","drawing,","but","he","can't sing."],x:"Cụm có dấu phẩy “drawing,” đứng trước but.",tr:"B15"},
+{t:"build",w:["My","aunt","teach","English","at","a","primary","school"],a:["my aunt teaches english at a primary school"],x:"My aunt (she) → teaches.",tr:"B20"},
+{t:"build",w:["Last","weekend","my","cousins","play","badminton","with","us"],a:["last weekend my cousins played badminton with us"],x:"Last weekend → quá khứ: played.",tr:"B20"}],
+s2:[
+{t:"fill",p:"My mother's brother is my ___.",a:["uncle"],tr:"B18"},
+{t:"fill",p:"I like listening to mus___ in my free time.",a:["ic","music"],tr:"B17"},
+{t:"fill",k:"Unscramble the letters",p:"n – c – i – g – n – a – d",a:["dancing"],tr:"B17"},
+{t:"fill",p:"Be quiet! Grandpa ___ (read) the newspaper.",a:["is reading","'s reading"],x:"Be quiet! → đang xảy ra: is reading.",tr:"B13"}],
+s3:[
+{t:"mc",p:"My sister and I love dancing. ___ favourite hobby is dancing.",o:["Our","Their","My","Her"],x:"My sister and I = we → our.",tr:"B08"},
+{t:"mc",k:"Complete the dialogue",p:"A: Who is that man? – B: ___",o:["He's my uncle.","He's very tall.","His name is my uncle.","Yes, he is."],x:"Who hỏi người đó là ai → He's my uncle.",tr:"B11"},
+{t:"mc",p:"___ – Yes, she does. She plays it every Sunday.",o:["Does your sister play tennis?","Can your sister play tennis?","Is your sister playing tennis?","Do your sister play tennis?"],x:"Câu trả lời “she does” → câu hỏi bắt đầu bằng Does.",tr:"B09"}],
+s4:[
+{t:"err",s:["My parents","like","play","badminton together."],a:2,fix:"play → playing",x:"like + V-ing.",tr:"B03"},
+{t:"err",s:["Lan","and","her brother","is good at swimming."],a:3,fix:"is → are",x:"Lan and her brother = 2 người → are.",tr:"B14"},
+{t:"err",s:["This","is","Tom.","Her hobby is fishing."],a:3,fix:"Her → His",x:"Tom là con trai → his.",tr:"B08"},
+{t:"mc",k:"Choose the correct sentence",p:"Choose the correct sentence.",o:["My uncle is a pilot and he flies planes.","My uncle is a pilot and he fly planes.","My uncle is pilot and he flies planes.","This sentence is incomplete."],x:"Câu đủ nghĩa nên không chọn “incomplete”.",tr:"B23"},
+{t:"mc",k:"Choose the correct sentence",p:"Choose the correct sentence.",o:["Which do you like better, drawing or singing? – Drawing.","Which do you like better, drawing or singing? – Yes, I do.","Which do you like better, drawing and singing? – Drawing.","Which you like better, drawing or singing? – Drawing."],x:"Câu hỏi chọn một trong hai không trả lời Yes/No.",tr:"B09"}],
+s5:[
+{t:"mc",art:"girlSinging",p:"What is Hoa doing?",o:["She is singing.","She is dancing.","She is reading.","She sings."],tr:"B13"},
+{t:"mc",art:"family4b",p:"How many children are there in the picture?",o:["two","four","three","one"],x:"Có 2 người lớn và 2 trẻ em.",tr:"B19"},
+{t:"mc",art:"boyKite",p:"What is the boy doing?",o:["He is flying a kite.","He is riding a bike.","He flies a kite.","He is flying a plane."],tr:"B13"},
+{t:"mc",art:"girlPainting",p:"What is the girl doing?",o:["She is painting a picture.","She is playing the piano.","She is reading a book.","She is singing a song."],tr:"B18"}],
+s6:[
+{t:"mc",k:"Odd one out",p:"Choose the odd one out.",o:["teacher","aunt","uncle","cousin"],x:"teacher là nghề; 3 từ kia là người trong gia đình.",tr:"B18"},
+{t:"mc",k:"Pronunciation",html:true,p:"Which word has the underlined part pronounced differently?",o:["watch<u>es</u>","play<u>s</u>","read<u>s</u>","sing<u>s</u>"],x:"watches đọc /ɪz/; 3 từ kia đọc /z/.",tr:"B17"},
+{t:"match",k:"Matching",p:"Match the words.",pairs:[["play","the guitar"],["fly","a kite"],["ride","a bike"],["do","puzzles"]],tr:"B18"},
+{t:"mc",k:"Word meaning",p:"Your father's father is your ___.",o:["grandfather","uncle","father","cousin"],tr:"B18"}],
+s7:[
+{t:"txt",text:"Hello, I'm Mai. There are five people in my family: my parents, my two brothers and me. My father is a doctor. He likes reading books. My mother is a teacher, and she can play the guitar very well. My older brother, Minh, is twelve. He loves football, and he played in a big match last Sunday. My younger brother is only four. He likes playing with his toy cars. My hobby is drawing. I draw pictures of my family every week."},
+{t:"mc",k:"Reading",p:"Who can play the guitar?",o:["Mai's mother","Mai's father","Minh","Mai"],tr:"B19"},
+{t:"mc",k:"Reading",p:"How many brothers does Mai have?",o:["two","five","one","three"],x:"my two brothers; five là cả gia đình.",tr:"B19"},
+{t:"mc",k:"Reading",p:"What did Minh do last Sunday?",o:["He played in a football match.","He read books.","He drew pictures.","He played with toy cars."],tr:"B19"},
+{t:"tf",p:"Mai's father is a teacher.",a:false,x:"My father is a doctor.",tr:"B19"},
+{t:"dlg",k:"Reorder the dialogue",c:["What's your hobby?","I like collecting stamps.","How many stamps have you got?","About two hundred."],tr:"B11"}],
+s8:[
+{t:"ls",say:["B: Is that your sister in the photo?","G: No, it isn't my sister. It's my cousin, Linda. My sister is the girl next to her."],p:"Who is Linda?",o:["the girl's cousin","the girl's sister","the boy's sister","the girl's aunt"],tr:"B19"},
+{t:"lsw",say:["G: My grandmother is sixty-five years old, and my grandfather is three years older."],p:"How old is the grandfather? Write a number.",a:["68","sixty-eight"],x:"65 + 3 = 68.",tr:"B24"},
+{t:"lstf",say:["N: My brother can swim, but he can't ride a bike. He wants to learn next summer."],p:"The speaker's brother can ride a bike.",a:false,tr:"B19"},
+{t:"ls",k:"Listen and choose the best response",say:["B: What do you do in your free time?"],p:"Choose the best response.",o:["I play chess with my dad.","I'm free today.","Yes, I do.","It's my free time."],tr:"B11"},
+{t:"ls",say:["W: What does your father do?","B: He's a teacher at my school. He was a pilot when he was young."],p:"What is the boy's father's job now?",o:["a teacher","a pilot","a doctor","a driver"],x:"was a pilot = trước kia; bây giờ là teacher.",tr:"B19"}],
+s9:[
+{t:"mc",k:"Maths",p:"What comes next? 2, 5, 8, 11, ___",o:["fourteen","thirteen","twelve","fifteen"],x:"Mỗi lần cộng 3: 11 + 3 = 14.",tr:"B24"},
+{t:"mc",k:"Maths",p:"Tom has four brothers and three sisters. How many children are there in Tom's family?",o:["eight","seven","six","nine"],x:"4 + 3 + Tom = 8.",tr:"B19"},
+{t:"mc",k:"Time",clock:[6,30],p:"What time is it?",o:["It's half past six.","It's half past twelve.","It's six thirteen.","It's half past seven."],x:"Kim dài ở số 6 → half past; kim ngắn giữa 6 và 7.",tr:"B24"},
+{t:"mc",k:"General knowledge",p:"What is the capital city of England?",o:["London","Paris","Tokyo","New York"],tr:"B22"}]},
+{id:"d12",date:"26/12",hw:"w2d6",title:"IOE nhẹ · ôn các bẫy hay sai (26–27/12)",min:10,
+s1:[
+{t:"ord",c:["Where","did","you","go","last summer?"],tr:"B13"},
+{t:"ord",c:["Lucy's brother","is","two years","younger","than her."],tr:"B08"},
+{t:"build",w:["Look","my","dog","run","after","the","ball"],a:["look my dog is running after the ball","look my dog's running after the ball"],x:"Look! → is running.",tr:"B20"},
+{t:"build",w:["We","not","go","to","school","last","Saturday"],a:["we didn't go to school last saturday","we did not go to school last saturday"],x:"last Saturday + not → didn't go.",tr:"B20"}],
+s2:[
+{t:"fill",p:"Listen! Someone ___ (knock) at the door.",a:["is knocking","'s knocking"],x:"Listen! → is knocking.",tr:"B13"},
+{t:"fill",p:"That is Mr Brown. ___ car is very big.",a:["his"],x:"Mr Brown là đàn ông → his.",tr:"B08"}],
+s3:[
+{t:"mc",p:"Is there a cinema in your town? – ___",o:["Yes, there is.","Yes, it is.","Yes, there are.","Yes, I do."],tr:"B09"},
+{t:"mc",p:"Did you watch TV last night? – ___",o:["No, I didn't.","No, I don't.","No, I wasn't.","No, I haven't."],tr:"B09"}],
+s4:[
+{t:"err",s:["She","usually","is playing","the piano after school."],a:2,fix:"is playing → plays",x:"usually → hiện tại đơn.",tr:"B13"},
+{t:"mc",k:"Choose the correct sentence",p:"What is true about the sentence “My brother is taller than.”?",o:["This sentence is incomplete.","This sentence is correct.","The word “taller” is wrong.","The word “is” is wrong."],x:"than cần thêm người để so sánh (than me).",tr:"B23"},
+{t:"mc",k:"Choose the correct sentence",p:"Choose the correct sentence.",o:["The children's teacher is very kind.","The childrens' teacher is very kind.","The children teacher is very kind.","The childs' teacher is very kind."],x:"children đã là số nhiều → children's.",tr:"B08"}],
+s5:[
+{t:"mc",art:"booksUnderChair",p:"Choose the correct sentence about the picture.",o:["There are two books under the chair.","There is two books under the chair.","There are two books on the chair.","There are three books under the chair."],tr:"B14"},
+{t:"mc",art:"boysFootball",p:"What are the boys doing?",o:["They are playing football.","They play football.","They are playing basketball.","They is playing football."],tr:"B13"}],
+s8:[
+{t:"ls",say:["G: Let's meet at the park at four o'clock.","B: Sorry, I can't. I have a piano lesson until four. Let's meet at five."],p:"What time are they going to meet?",o:["at five o'clock","at four o'clock","at half past four","at three o'clock"],tr:"B19"},
+{t:"lsw",say:["W: I bought six eggs at the shop. Then I used two eggs to make a cake."],p:"How many eggs are there now? Write a number.",a:["4","four"],x:"6 − 2 = 4.",tr:"B19"},
+{t:"lstf",say:["N: My bag isn't on the chair. It's under my desk."],p:"The speaker's bag is on the chair.",a:false,tr:"B19"},
+{t:"ls",k:"Listen and choose the best response",say:["M: Thank you for your help."],p:"Choose the best response.",o:["You're welcome.","Thank you.","Yes, please.","I'm fine."],tr:"B11"}],
+s9:[
+{t:"mc",k:"Maths",p:"What comes next? 1, 4, 9, 16, ___",o:["twenty-five","twenty","twenty-four","thirty-six"],x:"1×1, 2×2, 3×3, 4×4, 5×5 = 25.",tr:"B24"},
+{t:"mc",k:"Time",clock:[2,40],p:"What time is it?",o:["It's twenty to three.","It's twenty past two.","It's twenty to two.","It's two forty-five."],x:"Kim dài ở số 8 → còn 20 phút nữa đến 3 giờ.",tr:"B24"},
+{t:"mc",k:"General knowledge",p:"Which city is in the centre of Viet Nam?",o:["Hue","Ha Noi","Ho Chi Minh City","Can Tho"],tr:"B22"}]}
 ];
 const TRAPS={B01:"be phải hợp với chủ ngữ",B02:"he/she/it → V-s, has, does",B03:"Sau can / did / didn't / Let's / please dùng nguyên mẫu",B04:"V-ing luôn cần am/is/are",B05:"a/an theo âm đọc",B06:"Số nhiều",B07:"this/these",B08:"Đại từ, tính từ sở hữu, 's",B09:"Trả lời ngắn phải khớp câu hỏi",B10:"Từ để hỏi",B11:"Câu đáp đúng ngữ pháp nhưng lạc đề",B12:"Giới từ",B13:"Dấu hiệu thời gian quyết định thì (now, Look!, usually, yesterday, last…)",B14:"There is/are, was/were, any/some, chủ ngữ ghép",B15:"than, because, but",B16:"So sánh hơn, so sánh nhất, trật tự từ",B17:"Chính tả, phát âm",B18:"Từ cùng nhóm dễ nhầm, định nghĩa",B19:"Nghe/đọc: sửa lời, tính số, chi tiết gần giống",B20:"Từ gợi ý nguyên mẫu phải tự chia",B21:"Câu có 2 vế, dấu câu dính cụm",B22:"Kiến thức chung",B23:"Phương án “This sentence is incomplete”",B24:"Số, giờ, ngày dễ nhầm",B25:"Từ luôn số nhiều"};
