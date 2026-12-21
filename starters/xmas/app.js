@@ -279,12 +279,18 @@ const GAMES={
 };
 
 /* ---- Yourhomework (lộ trình xoắn ốc, 1 bài/ngày, không tính vào 30 phút) ---- */
-function yhw(d){const L=(GSX[d.date]||[])[0];return L?{t:L[1],u:L[2],unit:L[0]}:null}
+function yhw(d){const O=(typeof ONTHI!="undefined"&&ONTHI[d.date])||null;if(O&&O.length)return {exam:O,t:O.map(x=>x[0]).join(" · "),u:O[0][1],unit:"Ôn thi học kì 1"};const L=(GSX[d.date]||[])[0];return L?{t:L[1],u:L[2],unit:L[0]}:null}
 
-function paneYhw(d){const Y=yhw(d);$("#pane-yhw").innerHTML=`<div class="card"><h2>🌐 Yourhomework hôm nay</h2><p class="muted">Bài của trường theo lộ trình Global Success 3 (${esc(Y.unit)}). Làm riêng, không tính vào 30 phút.</p>
+function paneYhw(d){const Y=yhw(d);if(Y.exam)return paneOnthi(d,Y);$("#pane-yhw").innerHTML=`<div class="card"><h2>🌐 Yourhomework hôm nay</h2><p class="muted">Bài của trường theo lộ trình Global Success 3 (${esc(Y.unit)}). Làm riêng, không tính vào 30 phút.</p>
  <div class="label"><b>${esc(Y.t)}</b><div class="row"><a class="btn blue" href="${Y.u}" target="_blank" rel="noopener" data-yl>▶ Mở bài Yourhomework</a></div></div>
  <label class="chk"><input type="checkbox" data-yh ${STATE.yhw?"checked":""}> Em đã làm xong bài Yourhomework</label></div>`;
  const yl=$("[data-yl]"),yh=$("[data-yh]");yh.onchange=()=>{if(yh.checked&&!STATE.yhOpen){yh.checked=false;alert("Em bấm nút xanh để mở bài Yourhomework trước nhé!");return}STATE.yhw=yh.checked;saveState()};yl.onclick=()=>{STATE.yhOpen=true;saveState()}}
+function paneOnthi(d,Y){const n=Y.exam.length,op=STATE.yhOpenN||{};
+ $("#pane-yhw").innerHTML=`<div class="card"><h2>🌐 Yourhomework · Ôn thi học kì 1</h2><p class="muted">Hôm nay em làm ${n==1?"1 đề":n+" đề"} kiểm tra cuối học kì 1 Tiếng Anh 3 của trường. Làm riêng, không tính vào 30 phút.</p>
+ ${Y.exam.map((x,i)=>`<div class="label"><b>Đề ${i+1}: ${esc(x[0])}</b> <span data-yo="${i}">${op[i]?"✓ đã mở":""}</span><div class="row"><a class="btn blue" href="${x[1]}" target="_blank" rel="noopener" data-yl="${i}">▶ Mở đề ${i+1}</a></div></div>`).join("")}
+ <label class="chk"><input type="checkbox" data-yh ${STATE.yhw?"checked":""}> Em đã làm xong ${n==1?"đề ôn thi":"cả "+n+" đề ôn thi"}</label></div>`;
+ const yh=$("[data-yh]");document.querySelectorAll("#pane-yhw [data-yl]").forEach(b=>b.onclick=()=>{const i=b.dataset.yl;STATE.yhOpenN=Object.assign({},STATE.yhOpenN,{[i]:1});if(Object.keys(STATE.yhOpenN).length>=n)STATE.yhOpen=true;saveState();const s=$(`#pane-yhw [data-yo="${i}"]`);if(s)s.textContent="✓ đã mở"});
+ yh.onchange=()=>{const k=Object.keys(STATE.yhOpenN||{}).length;if(yh.checked&&k<n){yh.checked=false;alert(n==1?"Em bấm nút xanh để mở đề trước nhé!":"Em bấm nút xanh mở đủ "+n+" đề trước nhé! (em mới mở "+k+" đề)");return}STATE.yhw=yh.checked;saveState()}}
 /* ---- Nộp bài ---- */
 function collect(){const d=DAY;let s=0,t=0,miss=0;const wr=[];let n=0;
  const add=(q,ans,g,v)=>{n++;t++;if(g==null){miss++;return}if(g)s++;else wr.push({n,q:String(q).slice(0,90),a:String(v||"").slice(0,80),c:String(ans).slice(0,90)})};
@@ -301,7 +307,7 @@ function checklist(){const d=DAY,c=collect(),items=[];
  if(d.zalo)items.push(["speak","📲 Gửi video Speaking lên Zalo",STATE.zalo?"✅":"⬜",STATE.zalo?"đã gửi":"chưa tick"]);
  if(d.write)items.push(["write","📝 Đoạn văn trong vở",STATE.vo?"✅":"⬜",STATE.vo?"đã viết":"chưa viết"]);
  if(d.book)items.push(["book","📒 Sách trang "+d.book.p,STATE.book?"✅":"⬜",STATE.book?"đã làm":"chưa làm"]);
- if(yhw(d))items.push(["yhw","🌐 Yourhomework",STATE.yhw?"✅":"⬜",STATE.yhw?"đã làm":"chưa làm"]);
+ if(yhw(d)){const Y=yhw(d);items.push(["yhw",Y.exam?"🌐 Yourhomework · Ôn thi ("+Y.exam.length+" đề)":"🌐 Yourhomework",STATE.yhw?"✅":"⬜",STATE.yhw?"đã làm":"chưa làm"])}
  return {c,items}}
 function paneSubmit(d){const Y=yhw(d);$("#pane-submit").innerHTML=`<div class="card"><h2>📤 Nộp bài</h2>
  
