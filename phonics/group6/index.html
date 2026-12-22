@@ -377,8 +377,8 @@ S.tw={icon:'⭐',name:'Tricky words',req:s=>`${s.new.length?`Học từ mới <b
   el.innerHTML=s.new.length?`<div class="twnew">⭐ <b>Tricky word mới:</b> ${s.new.map(w=>`<span class="tw">${w}</span><button class="btn w" data-say="${w}">🔊</button>`).join('')}<span style="color:var(--mut)">Từ đặc biệt: em nhìn và nhớ cả từ.</span></div>`:'';el.appendChild(host);
   el.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{heard.add(b.dataset.say);say(b.dataset.say)});
   const sub={};({pop:twPop,memory:twMem,scramble:twScr})[s.game](host,s,sub);
-  const iv=setInterval(()=>{if(sub.done&&s.new.every(w=>heard.has(w))){clearInterval(iv);result(st,el,sub.items,sub.s,sub.n)}},400);
-  need(st,()=>[...s.new.filter(w=>!heard.has(w)).map(w=>`Bấm 🔊 nghe từ mới “${w}”`),!sub.done&&'Chơi hết trò chơi tricky words'])}};
+  const iv=setInterval(()=>{if(sub.done){clearInterval(iv);result(st,el,sub.items,sub.s,sub.n)}},400);
+  need(st,()=>[!sub.done&&'Chơi hết trò chơi tricky words'])}};
 function twPop(el,s,R){const run=()=>{const pool=s.pool,n=Math.min(6,pool.length),order=shuffle((s.new.length?[...s.new]:[]).concat(shuffle(pool.filter(w=>!s.new.includes(w)))).slice(0,n));
   const gb=gameShell(el,'Bắn bóng bay',n),items=[];let i=0,sc=0;const cols=['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316'];
   const next=()=>{if(i>=n){if(!R.done){Object.assign(R,{done:true,items,s:sc,n})}endGame(gb,sc,n,run);return}const w=order[i];let tried=false;el.querySelector('[data-pg]').textContent=`Câu ${i+1}/${n}`;
