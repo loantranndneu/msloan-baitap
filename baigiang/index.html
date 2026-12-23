@@ -713,15 +713,15 @@ const LETTERS={
     form:'Kéo thẳng xuống qua dòng kẻ, đi ngược lên rồi vòng ra phía trước thành bụng chữ p.',path:'M34 42 L34 112 M34 56 C 42 38, 74 40, 74 64 C 74 88, 44 90, 34 74',dot:null},
  n:{kw:'net',name:'en',yt:[67,82],action:'Make a noise like a plane. Hold your arms out.',actionVi:'Dang tay như máy bay, kéo dài “nnnn…”',
     form:'Kéo thẳng xuống, đi ngược lên, uốn cầu sang phải rồi kéo xuống.',path:'M34 42 L34 90 M34 60 C 38 42, 68 40, 68 58 L68 90',dot:null},
- ck:{kw:'cat',name:'see, kay',disp:'C c · K k',ipa:'k',yt:[194,228],ytv:'4Egx_jg-j8w',intro:'Today’s new letters are c and k. Can you say that?',actName:'c and k',action:'Raise your hands and snap your fingers, as if you are playing castanets.',actionVi:'Giơ hai tay lên, búng ngón tay như gõ phách castanet, nói “k, k, k”.',
+ ck:{kw:'cat',name:'see, kay',disp:'C c · K k',ipa:'k',yt:[0,24],ytv:'Gx3FBlNBr-0',intro:'Today’s new letters are c and k. Can you say that?',actName:'c and k',action:'Raise your hands and snap your fingers, as if you are playing castanets.',actionVi:'Giơ hai tay lên, búng ngón tay như gõ phách castanet, nói “k, k, k”.',
     form:'c: bắt đầu ở trên bên phải, vòng ngược chiều kim đồng hồ thành nửa vòng tròn, dừng ở dưới. k: kéo một nét thẳng dài từ trên xuống, rồi nét xiên vào giữa và nét xiên ra chân.',path:'M68 50 C 60 38, 32 38, 32 66 C 32 92, 60 94, 68 80',dot:null},
- c:{kw:'cat',name:'see',ipa:'k',yt:[194,228],ytv:'4Egx_jg-j8w',action:'Raise your hands and snap your fingers, as if you are playing castanets.',actionVi:'Búng ngón tay như gõ phách castanet, nói “k, k, k”.',
+ c:{kw:'cat',name:'see',ipa:'k',yt:[0,24],ytv:'Gx3FBlNBr-0',action:'Raise your hands and snap your fingers, as if you are playing castanets.',actionVi:'Búng ngón tay như gõ phách castanet, nói “k, k, k”.',
     form:'Bắt đầu ở trên bên phải, vòng ngược chiều kim đồng hồ thành nửa vòng tròn, dừng ở dưới bên phải — như chữ a chưa có nét thẳng.',path:'M68 50 C 60 38, 32 38, 32 66 C 32 92, 60 94, 68 80',dot:null},
- k:{kw:'kit',name:'kay',ipa:'k',yt:[194,228],ytv:'4Egx_jg-j8w',action:'Raise your hands and snap your fingers, as if you are playing castanets.',actionVi:'Búng ngón tay như gõ phách castanet, nói “k, k, k”.',
+ k:{kw:'kit',name:'kay',ipa:'k',yt:[0,24],ytv:'Gx3FBlNBr-0',action:'Raise your hands and snap your fingers, as if you are playing castanets.',actionVi:'Búng ngón tay như gõ phách castanet, nói “k, k, k”.',
     form:'Kéo một nét thẳng dài từ trên xuống. Nhấc bút, kẻ nét xiên từ phải vào giữa nét thẳng, rồi nét xiên ra chân bên phải.',path:'M36 18 L36 90 M66 44 L36 70 M46 62 L70 90',dot:null},
- e:{kw:'egg',name:'ee',yt:[229,262],ytv:'4Egx_jg-j8w',action:'Pretend to tap an egg on the side of a pan and crack it into the pan.',actionVi:'Giả vờ gõ quả trứng vào thành chảo rồi tách vỏ, nói “e, e, e”.',
+ e:{kw:'egg',name:'ee',yt:[24,38.4],ytv:'Gx3FBlNBr-0',action:'Pretend to tap an egg on the side of a pan and crack it into the pan.',actionVi:'Giả vờ gõ quả trứng vào thành chảo rồi tách vỏ, nói “e, e, e”.',
     form:'Kẻ nét ngang ở giữa từ trái sang phải, vòng lên trên rồi vòng ngược chiều kim đồng hồ xuống dưới, dừng ở bên phải.',path:'M32 66 L68 66 C 68 44, 34 38, 32 64 C 30 90, 60 94, 68 82',dot:null},
- h:{kw:'hop',name:'aitch',yt:[263,296],ytv:'4Egx_jg-j8w',action:'Hold your hand in front of your mouth and pant, as if you are out of breath.',actionVi:'Đưa tay lên trước miệng, thở hổn hển như vừa chạy xong, nói “h, h, h”.',
+ h:{kw:'hop',name:'aitch',yt:[38.5,63],ytv:'Gx3FBlNBr-0',action:'Hold your hand in front of your mouth and pant, as if you are out of breath.',actionVi:'Đưa tay lên trước miệng, thở hổn hển như vừa chạy xong, nói “h, h, h”.',
     form:'Kéo một nét thẳng dài từ trên xuống, đi ngược lên một nửa, uốn cầu sang phải rồi kéo thẳng xuống.',path:'M34 18 L34 90 M34 60 C 38 42, 68 40, 68 58 L68 90',dot:null},
 };
 // Câu hỏi dẫn nhập (file "Bộ câu hỏi dẫn nhập vào phần story") – dòng bắt đầu bằng → là câu trả lời
@@ -1095,7 +1095,7 @@ const head=(sl,kick)=>`<div class="thead"><h1 class="stitle">${ttl(esc(sl.title)
 function tgOf(sl){if(sl&&sl.tg!==undefined)return sl.tg;const L=LESSONS[S.lesson].slides;for(let i=L.indexOf(sl);i>=0;i--)if(L[i].l)return L[i].l;return '';}
 function hiW(w,tg){w=String(w);tg=String(tg||'').toLowerCase().replace(/[^a-z|]/g,'');if(!tg)return esc(w);return w.split(new RegExp('('+tg+')','gi')).map((p,i)=>i%2?`<span class="tg">${esc(p)}</span>`:esc(p)).join('');}
 const YT_OK=!/claude|anthropic/.test(location.hostname)&&location.protocol!=='file:'||/[?&]yt=1/.test(location.search);
-const ytEmbed=(id,a,b,l)=>!YT_OK?`<div class="ytfb" style="position:relative;width:100%;height:100%;background:#fff7d1">${l?(String(l).startsWith('act')?pic('action_'+l.slice(3),bigL(l.slice(3),260),720,405,'border:0;border-radius:0'):pic('story_'+l,bigL(l,260),720,405,'border:0;border-radius:0')):'<div style="height:100%;display:grid;place-items:center;font-size:90px">🎵</div>'}</div>`:`<iframe class="yt" src="https://www.youtube-nocookie.com/embed/${String(id).startsWith('PL')?`videoseries?list=${id}&`:`${id}?start=${a||0}${b?`&end=${b}`:''}&`}enablejsapi=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen title="Jolly Phonics song"></iframe>`;
+const ytEmbed=(id,a,b,l)=>!YT_OK?`<div class="ytfb" style="position:relative;width:100%;height:100%;background:#fff7d1">${l?(String(l).startsWith('act')?pic('action_'+l.slice(3),bigL(l.slice(3),260),720,405,'border:0;border-radius:0'):pic('story_'+l,bigL(l,260),720,405,'border:0;border-radius:0')):'<div style="height:100%;display:grid;place-items:center;font-size:90px">🎵</div>'}</div>`:`<iframe class="yt" src="https://www.youtube-nocookie.com/embed/${String(id).startsWith('PL')?`videoseries?list=${id}&`:`${id}?start=${Math.floor(a||0)}${b?`&end=${Math.ceil(b)}`:''}&`}enablejsapi=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen title="Jolly Phonics song"></iframe>`;
 function bigL(l,size){return `<div class="bigL ${lc(l)}" style="width:${size}px;height:${size}px;font-size:${size*.72}px">${l}</div>`;}
 function scoreHTML(){return `<div class="score"><div class="team a" data-team="a">Team 🐍 <button class="gvonly" data-sc="a-1">−</button><span class="sa">0</span><button class="gvonly" data-sc="a+1">+</button></div><div class="team b" data-team="b">Team 🐜 <button class="gvonly" data-sc="b-1">−</button><span class="sb">0</span><button class="gvonly" data-sc="b+1">+</button></div></div>`;}
 function bindScore(box){$$('[data-sc]',box).forEach(b=>b.onclick=()=>{const t=b.dataset.sc[0],d=+b.dataset.sc.slice(1);setW({['s'+t]:S.w['s'+t]+d});});}
@@ -1113,7 +1113,7 @@ function qaBind(b,l){const q=QA(l);$('#aq1',b).onclick=()=>{setW({on:1});media('
 function qaUpd(b,l,w){const q=QA(l);$('#a1',b).innerHTML=w.r1?q.a1t:'<span class="hide">.</span>';$('#a2',b).innerHTML=w.r2?q.a2t:'<span class="hide">.</span>';$('#q1',b).classList.toggle('on',w.on===1);$('#q2',b).classList.toggle('on',w.on===2);}
 
 const YT_ACT='4Egx_jg-j8w'; // Mr Bates Creates – Jolly Phonics songs with words and ACTIONS
-const ACT_YT={s:[7,35],a:[36,68],t:[69,97],i:[98,128],p:[129,161],n:[162,193],c:[194,228],k:[194,228],ck:[194,228],e:[229,262],h:[263,296]};
+const ACT_YT={s:[7,35],a:[36,68],t:[69,97],i:[98,128],p:[129,161],n:[162,193],c:[194,240],k:[194,240],ck:[194,240],e:[241,273],h:[274,327]};
 const ACT_ANIM={
  s:{aa:'asway',h:`<div class="mv">🖐️</div><svg viewBox="0 0 420 210"><path d="M330 40 C 250 0, 150 40, 210 95 C 270 150, 170 200, 80 170" fill="none" stroke="#ffffffcc" stroke-width="10" stroke-dasharray="4 16" stroke-linecap="round"/></svg><div class="asy">sss…</div>`},
  a:{aa:'ashake',h:`<div class="arm"></div><div class="mv">🐜</div><div class="mv">🐜</div><div class="mv">🐜</div><div class="asy">a, a, a</div>`},
@@ -1294,21 +1294,22 @@ const K={
    update(b,sl,w){const Q=STORYQ[sl.l],q=w.q??-1,st=$('#stx',b);st.classList.toggle('on',!!w.tell);
     st.innerHTML=q<0?`<div class="stl">📖 ${esc(Q.story)}</div>`:`<div class="stl">❓ ${esc(Q.qa[q][0])}</div><div class="stl sta" style="visibility:${w.a?'visible':'hidden'}">→ ${esc(Q.qa[q][1])}</div>`;}},
  action:{mount(b,sl){const l=sl.l,D=LETTERS[l],T=ACT_YT[l]||[0,0];b.innerHTML=head(sl,`Learning Letter Sound – ${l} · Action & Song`)+`<div class="asrow">
-   <div class="ytbox asv">${YT_OK?`<div class="vv" data-v="act">${ytEmbed(YT_ACT,T[0],T[1])}</div><div class="vv off" data-v="song">${ytEmbed(D.ytv||YT_G1,D.yt[0],D.yt[1])}</div>`:pic('action_'+l,bigL(l,260),680,383,'border:0;border-radius:0;outline:0;width:100%;height:100%')}</div>
+   <div class="ytbox asv">${YT_OK?`<div class="vv" data-v="act">${ytEmbed(YT_ACT,T[0],T[1])}</div>`:pic('action_'+l,bigL(l,260),680,383,'border:0;border-radius:0;outline:0;width:100%;height:100%')}</div>
    <div class="ascol"><div style="display:flex;gap:14px;align-items:center">${bigL(l,96)}<div class="qa" style="font-size:30px;font-weight:800">Say /${IPA(l)}/, /${IPA(l)}/, /${IPA(l)}/!</div></div>
    <div class="qa" style="font-size:25px;font-weight:700;line-height:1.25">${esc(D.action)}</div>
    <div class="pillrow" style="flex-direction:column;align-items:flex-start;gap:8px"><span class="pill" data-rd="1">1st time: Listen 👂</span><span class="pill" data-rd="2">2nd time: Sing + action 🎵</span><span class="pill" data-rd="3">3rd time: Sing + action + sound 🙌</span></div>
    <div class="btns gvonly"><button class="btn b" id="ap">▶ Động tác /${l}/</button><button class="btn o" id="yp">🎵 Bài hát</button><button class="btn w" id="aq">⏸ Dừng</button><button class="btn y" id="s3">🔊 Âm × 3</button><a class="btn w" id="ylk" target="_blank" href="https://www.youtube.com/watch?v=${YT_ACT}&t=${T[0]}s">↗ YouTube</a></div></div></div>`;
    if(ROLE==='gv'){let tm=0;const stop=()=>{clearTimeout(tm);media('yt',{func:'pauseVideo'});};
-     $('#ap',b).onclick=()=>{stop();setW({v:'act'});media('yt',{func:'seekTo',args:[T[0],true]}).then(()=>media('yt',{func:'playVideo'}));tm=setTimeout(()=>media('yt',{func:'pauseVideo'}),(T[1]-T[0]+1.5)*1000);};
-     $('#yp',b).onclick=()=>{stop();setW({v:'song',rd:Math.min((S.w.rd||0)+1,3)});media('yt',{func:'seekTo',args:[D.yt[0],true]}).then(()=>media('yt',{func:'playVideo'}));};
+     const seg=(id,a,e)=>{stop();media('yt',{func:'loadVideoById',args:[{videoId:id,startSeconds:a,endSeconds:e}]});tm=setTimeout(()=>media('yt',{func:'pauseVideo'}),(e-a+3)*1000);};
+     $('#ap',b).onclick=()=>{setW({v:'act'});seg(YT_ACT,T[0],T[1]);};
+     $('#yp',b).onclick=()=>{setW({v:'song',rd:Math.min((S.w.rd||0)+1,3)});seg(D.ytv||YT_G1,D.yt[0],D.yt[1]);};
      $('#aq',b).onclick=stop;
      $('#s3',b).onclick=async()=>{for(let k=0;k<3;k++){await media('snd',l);await sleep(900);}};}},
-   update(b,sl,w){const D=LETTERS[sl.l],T=ACT_YT[sl.l]||[0,0],v=w.v||'act';$$('.vv',b).forEach(x=>x.classList.toggle('off',x.dataset.v!==v));
-    const a=$('#ylk',b);if(a)a.href=v==='song'?`https://www.youtube.com/watch?v=${D.ytv||YT_G1}&t=${D.yt[0]}s`:`https://www.youtube.com/watch?v=${YT_ACT}&t=${T[0]}s`;
+   update(b,sl,w){const D=LETTERS[sl.l],T=ACT_YT[sl.l]||[0,0],v=w.v||'act';
+    const a=$('#ylk',b);if(a)a.href=v==='song'?`https://www.youtube.com/watch?v=${D.ytv||YT_G1}&t=${Math.floor(D.yt[0])}s`:`https://www.youtube.com/watch?v=${YT_ACT}&t=${T[0]}s`;
     $$('[data-rd]',b).forEach(p=>{const r=+p.dataset.rd;p.className='pill'+(r<(w.rd||0)?' done':'')+(r===(w.rd||0)?' on':'');});}},
  song:{mount(b,sl){const l=sl.l,D=LETTERS[l];b.innerHTML=head(sl,`Learning Letter Sound – ${l} · Song`)+`<div style="display:flex;gap:30px;flex:1;align-items:center">
-   <div class="ytbox">${ytEmbed(YT_G1,D.yt[0],D.yt[1],l)}</div>
+   <div class="ytbox">${ytEmbed(D.ytv||YT_G1,D.yt[0],D.yt[1],l)}</div>
    <div style="flex:1"><div class="pillrow" style="flex-direction:column;align-items:flex-start;gap:14px"><span class="pill" data-rd="1">1st time: Listen 👂</span><span class="pill" data-rd="2">2nd time: Sing + action 🎵</span><span class="pill" data-rd="3">3rd time: Sing + action + sound 🙌</span></div>
    <div class="btns gvonly"><button class="btn b" id="yp">▶ Phát lượt tiếp</button><button class="btn w" id="yq">⏸</button><a class="btn w" target="_blank" href="https://www.youtube.com/watch?v=${D.ytv||YT_G1}&t=${D.yt[0]}s">↗ Mở trên YouTube</a></div>
    <div class="gvonly" style="font-size:18px;color:var(--muted);margin-top:8px">Video Jolly Learning chỉ hiện ở bản GitHub (trang riêng). Nếu khung đen: bấm “Mở trên YouTube”.</div></div></div>`;
