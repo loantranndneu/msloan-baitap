@@ -16,7 +16,7 @@ const norm=s=>String(s??"").toLowerCase().replace(/[’`´]/g,"'").replace(/[–
   .replace(/\bit's\b/g,"it is").replace(/\bthey're\b/g,"they are").replace(/\bi'm\b/g,"i am").replace(/\bi've\b/g,"i have").replace(/\bhasn't\b/g,"has not")
   .replace(/\bhaven't\b/g,"have not").replace(/\bdoesn't\b/g,"does not").replace(/\bdon't\b/g,"do not").replace(/\bisn't\b/g,"is not").replace(/\bwhat's\b/g,"what is")
   .replace(/\b(he|she|mum|dad|grandpa|grandma|lucy|tom|sam) ?'s got\b/g,"$1 has got").replace(/\s+/g," ").trim();
-const ok=(ans,given)=>String(ans).split("|").some(a=>norm(a)===norm(given));
+const ok=(ans,given)=>String(ans).split("|").some(a=>String(given).split("|").some(g=>norm(a)===norm(g)));
 const first=a=>String(a).split("|")[0];
 
 /* ---- trạng thái ---- */
@@ -147,7 +147,7 @@ function listenPart(sec,L,key){
     sec.querySelectorAll(".lrow").forEach(r=>r.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{r.querySelectorAll(".opts button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");STATE[r.dataset.k]={v:b.dataset.o};saveState()}))}
 }
 function listenAnswers(L){if(L.k=="tick")return L.items.map(it=>({a:String(it.a),show:it.o[it.a],q:it.say}));if(L.k=="abc")return L.items.map(it=>({a:String(it.a),show:it.o[it.a],q:it.q}));
-  if(L.k=="write")return L.items.map(it=>({a:it.a,txt:1,show:it.a,q:"Nghe viết từ"}));if(L.k=="match")return L.a.map((j,i)=>({a:String(j),show:L.o[j],q:L.people[i]}));
+  if(L.k=="write")return L.items.map(it=>({a:it.a,txt:1,show:first(it.a),q:"Nghe viết từ"}));if(L.k=="match")return L.a.map((j,i)=>({a:String(j),show:L.o[j],q:L.people[i]}));
   if(L.k=="num")return L.a.map((j,i)=>({a:String(j+1),show:String(j+1),q:L.o[i]}));if(L.k=="fill")return L.a.map((a,i)=>({a,txt:1,show:first(a),q:"chỗ ("+(i+1)+")"}));
   if(L.k=="tf")return L.items.map(([s,v])=>({a:v?"0":"1",show:v?"True":"False",q:s}))}
 function gradeListen(L,key){let s=0,t=0,miss=0;listenAnswers(L).forEach((A,i)=>{const k=key+"_"+i,v=(STATE[k]||{}).v;const row=document.querySelector(`[data-k="${k}"]`);t++;
