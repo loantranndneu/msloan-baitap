@@ -30,7 +30,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Luyện IOE cấp huyện – TP · Ms. Loan Starters</title>
+<title>Luyện IOE · Ms. Loan Starters</title>
 <meta name="claude:search" content="Trang luyện thi IOE tiếng Anh lớp 3 cho 1 tuần (15–21/12), mỗi ngày 40 câu theo ma trận IOE: từ vựng và bẫy từ vựng, nhìn tranh chọn câu đúng, tìm lỗi sai, sắp xếp câu, đọc và hội thoại, bài nghe có bẫy đọc bằng giọng máy, toán quy luật, đọc giờ, thủ đô. Đếm giờ từng phần, báo dạng sai nhiều và làm chậm, liệt kê bẫy còn dính.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
@@ -108,6 +108,7 @@ input[type=text]{font-size:17px;border:2px solid var(--blue);background:var(--an
 .mrow{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}.mrow span:first-child{min-width:120px}
 select{font:inherit;font-size:17px;border:2px solid var(--blue);background:var(--ans);color:var(--ink);border-radius:10px;padding:6px 10px;min-height:44px}
 .srcx{font-size:11px;color:var(--soft);margin-left:6px}
+.ub{white-space:nowrap;font-weight:700;padding:0 1px}
 </style>
 </head>
 <body>
@@ -121,13 +122,13 @@ select{font:inherit;font-size:17px;border:2px solid var(--blue);background:var(-
 <main id="main"><p>Đang tải bài…</p></main>
 <script>
 </script>
-<script src="art.js?v=2"></script>
-<script src="data.js?v=2"></script>
+<script src="art.js?v=3"></script>
+<script src="data.js?v=3"></script>
 <script>
 {
 const SEC=[
-{id:"s1",name:"1. Sắp xếp · viết câu",per:25,tip:"<b>Mẹo:</b><ul><li>Cụm <b>viết hoa</b> là <b>đầu câu</b> (trừ tên riêng như Mary, Nam). Đề đã đảo vị trí của nó.</li><li>Cụm có <b>. ?</b> đứng cuối. Có <b>2 cụm có dấu chấm</b> → 2 câu.</li><li><b>Viết câu từ từ gợi ý:</b> động từ ở dạng nguyên mẫu → phải <b>tự chia</b> theo dấu hiệu thời gian (yesterday → had, now → is sleeping).</li></ul>"},
-{id:"s2",name:"2. Điền từ · điền chữ",per:20,tip:"<b>Mẹo:</b> đọc cả câu, tìm <b>dấu hiệu</b>: than → so sánh; Look!/Listen!/now → am/is/are + V-ing; yesterday/last… → quá khứ. Từ trong ngoặc phải chia đúng dạng. Chỗ trống trong một từ (favo___) → gõ phần chữ thiếu. Sắp xếp chữ cái: tìm từ có đủ các chữ đó."},
+{id:"s1",name:"1. Sắp xếp · viết câu",per:25,tip:"<b>Mẹo:</b><ul><li>Cụm <b>viết hoa</b> là <b>đầu câu</b> (trừ tên riêng như Mary, Nam). Đề đã đảo vị trí của nó.</li><li>Cụm có <b>. ?</b> đứng cuối. Có <b>2 cụm có dấu chấm</b> → 2 câu.</li><li><b>Viết câu từ từ gợi ý:</b> động từ ở dạng nguyên mẫu → phải <b>tự chia</b> theo dấu hiệu thời gian (every day → has, now → is sleeping).</li></ul>"},
+{id:"s2",name:"2. Điền từ · điền chữ",per:20,tip:"<b>Mẹo:</b> đọc cả câu, tìm <b>dấu hiệu</b>: than → so sánh; Look!/Listen!/now → am/is/are + V-ing; usually/every day → hiện tại đơn. Từ trong ngoặc phải chia đúng dạng. Chỗ trống trong một từ (favo___) → gõ phần chữ thiếu. Sắp xếp chữ cái: tìm từ có đủ các chữ đó."},
 {id:"s3",name:"3. Chọn đáp án · hội thoại",per:20,tip:"<b>Mẹo:</b> nhìn <b>từ để hỏi</b> trước. Cẩn thận câu <b>đúng ngữ pháp nhưng lạc đề</b>. Dạng “___ – câu trả lời”: tìm câu hỏi khớp đại từ và số ít/nhiều."},
 {id:"s4",name:"4. Câu đúng · câu sai",per:22,tip:"<b>Mẹo:</b> rà chủ ngữ ↔ động từ → số nhiều → his/her → giới từ → <b>trật tự từ</b>. “This sentence is incomplete” chỉ đúng khi câu thật sự thiếu."},
 {id:"s5",name:"5. Tranh",per:25,tip:"<b>Mẹo:</b> nhìn kỹ <b>ai, mấy cái, màu gì, ở đâu</b>. Chỉ chọn điều <b>có trong tranh</b>."},
@@ -135,18 +136,33 @@ const SEC=[
 {id:"s7",name:"7. Đọc",per:30,tip:"<b>Mẹo:</b> đọc câu hỏi trước rồi tìm từ khóa. Câu False thường chỉ sai <b>1 chi tiết</b>. Sắp xếp hội thoại: câu hỏi mở đầu, cảm ơn ở cuối."},
 {id:"s8",name:"8. Nghe",per:30,tip:"<b>Mẹo nghe:</b> đọc câu hỏi trước; đáp án thường nằm <b>sau</b> No, … / but / not; nhiều số → xem hỏi số nào; mỗi câu nghe <b>2 lần</b>."},
 {id:"s9",name:"9. Toán · giờ · kiến thức",per:20,tip:"<b>Mẹo:</b> quy luật (+, ×2); kim dài ở 3 = <b>a quarter past</b>, ở 6 = <b>half past</b>, ở 9 = <b>a quarter to</b>; the day after tomorrow = ngày kia; Bắc <b>north</b>, Nam <b>south</b>, Trung <b>centre</b>."},
-{id:"s10",name:"10. Tốc độ",per:10,tip:"<b>Phần tốc độ:</b> mỗi câu khoảng <b>10 giây</b>. Nhìn ngay dấu hiệu (than, now, yesterday, số ít/số nhiều, a/an), chọn rồi đi tiếp. Câu chưa chắc thì chọn đáp án em thấy đúng nhất, không dừng lâu."}];
+{id:"s10",name:"10. Tốc độ",per:10,tip:"<b>Phần tốc độ:</b> mỗi câu khoảng <b>10 giây</b>. Nhìn ngay dấu hiệu (than, now, every day, số ít/số nhiều, a/an), chọn rồi đi tiếp. Câu chưa chắc thì chọn đáp án em thấy đúng nhất, không dừng lâu."}];
 const L="ABCD";
-const SX=d=>SEC.filter(s=>Array.isArray(d[s.id]));
+// v:2 = bài ngày theo kiểu đề thật; v:3 = đề trộn dạng, chia chặng 20 câu
+const NOTE1="<b>Mỗi gạch _ là 1 chữ cái.</b> Gõ phần còn thiếu, hoặc gõ cả từ đều được.";
+const SEC2=[
+{id:"s1",name:"1. Sắp xếp · viết câu",per:22,tip:"<b>Mẹo:</b><ul><li>Cụm <b>viết hoa</b> đứng <b>đầu câu</b> (trừ tên riêng như Mai, Nam).</li><li>Cụm có <b>. ?</b> đứng <b>cuối câu</b>. Cụm có <b>dấu phẩy</b> đứng ngay trước and / but / so / please.</li><li>Câu hỏi: từ để hỏi → am/is/are/do/does → chủ ngữ → động từ.</li><li><b>Viết câu từ từ gợi ý:</b> giữ thứ tự từ, tự chia động từ (now, Look! → am/is/are + V-ing; every day → V-s/es; not → doesn't / don't).</li></ul>"},
+{id:"s2",name:"2. Điền chữ · điền từ",per:15,tip:"<b>Mẹo:</b> "+NOTE1+" Đọc cả câu và <b>câu trả lời phía sau</b> rồi mới điền."},
+{id:"s3",name:"3. Chọn đáp án",per:12,tip:"<b>Mẹo:</b> nhìn <b>từ để hỏi</b> và <b>chủ ngữ</b> trước. Loại câu sai số ít/số nhiều, sai he/she."},
+{id:"s4",name:"4. Câu đúng · câu sai",per:18,tip:"<b>Mẹo:</b> rà chủ ngữ ↔ động từ → số nhiều → sau do/does/can/let's → giới từ → nghĩa có đúng thực tế không."},
+{id:"s5",name:"5. Tranh",per:15,tip:"<b>Mẹo:</b> đọc kỹ đề hỏi câu <b>đúng</b> hay câu <b>INCORRECT (sai)</b>. Nhìn ai, mấy cái, màu gì, ở đâu."},
+{id:"s6",name:"6. Từ vựng · phát âm",per:12,tip:"<b>Mẹo:</b> từ khác loại → tìm 3 từ cùng nhóm. Phát âm → đọc thầm <b>phần gạch chân</b>; xem đề hỏi <b>giống</b> hay <b>khác</b>."},
+{id:"s7",name:"7. Đọc · nối · hội thoại",per:35,tip:"<b>Mẹo:</b> đọc câu hỏi trước rồi tìm từ khóa trong bài. Câu False thường chỉ sai <b>1 chi tiết</b>. Nối cặp chắc chắn trước. Hội thoại: câu hỏi mở đầu."},
+{id:"s8",name:"8. Nghe",per:25,tip:"<b>Mẹo nghe:</b> đọc câu và các đáp án trước khi bấm nghe; để ý <b>từ gần âm</b> và chỗ người nói <b>sửa lại</b>. Mỗi câu nghe <b>2 lần</b>."},
+{id:"s9",name:"9. Số · giờ · kiến thức",per:20,tip:"<b>Mẹo:</b> plus = cộng, minus = trừ. Đếm chân: con vật 4 chân, chim 2 chân. Được gõ <b>số</b> hoặc <b>chữ</b>."}];
+const SEC3=[1,2,3,4,5,6].map(n=>({id:"m"+n,name:"Chặng "+n,per:17,tip:"<b>Trộn dạng như đề thật.</b> Đọc dòng yêu cầu của từng câu. "+NOTE1+" Câu khó quá <b>30 giây</b> thì chọn tạm rồi đi tiếp."}));
+const SV={id:"sv",name:"Ôn từ nhanh",per:35,tip:"<b>Ôn từ nhanh:</b> nối cặp em chắc chắn trước, cặp còn lại sẽ dễ hơn. Từ nào nối sai, em đọc lại nghĩa bên cạnh dấu ✗ và nhớ nhé."};[SEC,SEC2,SEC3].forEach(a=>a.push(SV));
+const secsOf=d=>d.v===3?SEC3:d.v===2?SEC2:SEC;
+const SX=d=>secsOf(d).filter(s=>Array.isArray(d[s.id]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=s=>{s=s||0;const m=Math.floor(s/60),x=s%60;return m?`${m} phút ${x} giây`:`${x} giây`};
 function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 // mỗi câu trắc nghiệm: trộn thứ tự (đáp án đúng luôn ở o[0] trong dữ liệu)
-DAYS.forEach(d=>SX(d).forEach(s=>d[s.id].forEach((q,i)=>{if(q.t==="dlg"){q.t="ord";q.dl=true}if(q.t==="match"){const r=rng(d.id+s.id+i+"m");let idx;do{idx=q.pairs.map((_,j)=>j);for(let j=idx.length-1;j>0;j--){const k=Math.floor(r()*(j+1));[idx[j],idx[k]]=[idx[k],idx[j]]}}while(idx.every((v,j)=>v===j));q.rord=idx}if(q.t==="ord"){const r=rng(d.id+s.id+i+"o");let idx;do{idx=q.c.map((_,j)=>j);for(let j=idx.length-1;j>0;j--){const k=Math.floor(r()*(j+1));[idx[j],idx[k]]=[idx[k],idx[j]]}}while(idx.every((v,j)=>v===j));q.dis=idx;q.lab=q.c.slice();q.a=[q.c.join(" ")]}if(q.o){const r=rng(d.id+s.id+i),rest=q.o.map((_,j)=>j).slice(1);for(let j=rest.length-1;j>0;j--){const k=Math.floor(r()*(j+1));[rest[j],rest[k]]=[rest[k],rest[j]]}d._c=(d._c||0);const pos=(d._c*3+1)%q.o.length;d._c++;rest.splice(pos,0,0);q.ord=rest}})));
+DAYS.forEach(d=>SX(d).forEach(s=>d[s.id].forEach((q,i)=>{if(q.t==="dlg"){q.t="ord";q.dl=true}if(q.t==="match"){const r=rng(d.id+s.id+i+"m");let idx;do{idx=q.pairs.map((_,j)=>j);for(let j=idx.length-1;j>0;j--){const k=Math.floor(r()*(j+1));[idx[j],idx[k]]=[idx[k],idx[j]]}}while(idx.every((v,j)=>v===j));q.rord=idx}if(q.t==="ord"){const r=rng(d.id+s.id+i+"o");let idx;do{idx=q.c.map((_,j)=>j);for(let j=idx.length-1;j>0;j--){const k=Math.floor(r()*(j+1));[idx[j],idx[k]]=[idx[k],idx[j]]}}while(idx.every((v,j)=>v===j));q.dis=idx;q.lab=q.c.slice();q.a=[q.c.join(" "),...(q.alt||[])]}if(q.o){const r=rng(d.id+s.id+i),rest=q.o.map((_,j)=>j).slice(1);for(let j=rest.length-1;j>0;j--){const k=Math.floor(r()*(j+1));[rest[j],rest[k]]=[rest[k],rest[j]]}d._c=(d._c||0);const pos=(d._c*3+1)%q.o.length;d._c++;rest.splice(pos,0,0);q.ord=rest}})));
 const qs=(d,s)=>d[s].filter(q=>q.t!=="txt");
 const total=d=>SX(d).reduce((n,s)=>n+qs(d,s.id).length,0);
 
-const ST={};const S=id=>{if(!ST[id]){let o=null;try{o=JSON.parse(localStorage.getItem("ioe:"+id)||"null")}catch(e){}ST[id]=o&&o.ans?o:{tab:"s1",ans:{},done:{},secs:{},start:{},plays:{},sec:0,stop:false}}return ST[id]};
+const ST={};const S=id=>{if(!ST[id]){let o=null;try{o=JSON.parse(localStorage.getItem("ioe:"+id)||"null")}catch(e){}ST[id]=o&&o.ans?o:{tab:SX(DAYS.find(d=>d.id===id))[0].id,ans:{},done:{},secs:{},start:{},plays:{},sec:0,stop:false}}return ST[id]};
 const save=()=>{try{localStorage.setItem("ioe:"+day.id,JSON.stringify(st()))}catch(e){}};
 let day=DAYS[0];
 (function(){const t=new Date(),dd=String(t.getDate()).padStart(2,"0")+"/"+String(t.getMonth()+1).padStart(2,"0");const f=DAYS.find(d=>d.date===dd);if(f)day=f})();
@@ -161,10 +177,15 @@ return `<svg viewBox="0 0 120 120" role="img" aria-label="clock"><circle cx="60"
 
 // ---------- giọng đọc ----------
 const TTS="speechSynthesis" in window;let VO=[];
+const FEM=/female|zira|susan|hazel|sonia|libby|jenny|aria|samantha|karen|moira|tessa|kate|serena|martha|catherine|fiona|victoria|allison|ava|emma|linda|heera|natasha|michelle|google us english/i,MAL=/\bmale|david|mark|george|ryan|guy|daniel|alex|fred|oliver|arthur|james|thomas|aaron|gordon|rishi|william|brian|eric|christopher/i;
 function loadV(){if(!TTS)return;const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));VO=[...all.filter(v=>/GB/i.test(v.lang)),...all.filter(v=>!/GB/i.test(v.lang))]}
+const isF=v=>FEM.test(v.name),isM=v=>!isF(v)&&MAL.test(v.name);
 if(TTS){loadV();speechSynthesis.onvoiceschanged=loadV}
-const PITCH={G:1.45,B:1.2,W:1.1,M:.8,N:1.3};
-function speak(lines,done){speechSynthesis.cancel();let i=0;const next=()=>{if(i>=lines.length){done&&done();return}const [who,...rest]=lines[i++].split(": ");const u=new SpeechSynthesisUtterance(rest.join(": "));u.lang="en-GB";if(VO[0])u.voice=VO[0];if(VO.length>1&&(who==="M"||who==="B"))u.voice=VO[1];u.rate=.82;u.pitch=PITCH[who]||1;u.onend=()=>setTimeout(next,450);u.onerror=()=>setTimeout(next,100);speechSynthesis.speak(u)};next()}
+// Mỗi câu nghe có file thu sẵn: vai nữ giọng nữ, vai nam giọng nam. Chỉ khi file không tải được mới dùng giọng của máy.
+const akey=say=>{const s=say.join("|");let h=0;for(let i=0;i<s.length;i++)h=(Math.imul(h,31)+s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,"0")};
+let AU=null;const hush=()=>{if(AU){AU.onended=AU.onerror=null;AU.pause();AU=null}if(TTS)speechSynthesis.cancel()};
+function playSay(say,done,fail){hush();const a=AU=new Audio((window.NGHE&&window.NGHE[akey(say)])||"audio/"+akey(say)+".mp3");let off=false;const bad=()=>{if(off)return;off=true;a.onended=null;if(TTS&&speechSynthesis.getVoices().length)speak(say,done);else fail()};a.onended=()=>{off=true;done()};a.onerror=bad;const p=a.play();if(p&&p.catch)p.catch(err=>{if(AU===a&&err&&err.name!=="AbortError")bad()})}
+function speak(lines,done){speechSynthesis.cancel();let i=0;const next=()=>{if(i>=lines.length){done&&done();return}const [who,...rest]=lines[i++].split(": ");const u=new SpeechSynthesisUtterance(rest.join(": "));u.lang="en-GB";const man=who==="M"||who==="B",v=VO.find(man?isM:isF);if(v||VO[0])u.voice=v||VO[0];u.rate=.82;u.pitch=v?(who==="G"||who==="B"?1.1:1):(man?.6:1.4);u.onend=()=>setTimeout(next,450);u.onerror=()=>setTimeout(next,100);speechSynthesis.speak(u)};next()}
 const WHO={G:"Girl",B:"Boy",W:"Woman",M:"Man",N:"Speaker"};
 
 // ---------- vẽ ----------
@@ -180,24 +201,24 @@ const k=sid+"_"+i,v=s.ans[k],d=s.done[sid],ok=d&&isOk(q,v);let body="";
 const H=x=>q.html?x:esc(x);
 const pic=q.art?`<div class="pic art">${ART(q.art)}${q.cap?`<small>${esc(q.cap)}</small>`:""}</div>`:q.clock?`<div class="pic">${clock(q.clock[0],q.clock[1])}</div>`:"";
 const optBtns=(labels,vals)=>{const long=labels.some(o=>String(o).replace(/<[^>]+>/g,"").length>24);return `<div class="opts ${long?"one":""}">${labels.map((o,j)=>`<button data-k="${k}" data-v="${vals[j]}" aria-pressed="${v===vals[j]}" ${d?"disabled":""} class="${d&&isOk(q,vals[j])?"right":""}">${L[j]}. ${H(o)}</button>`).join("")}</div>`};
-const blank=t=>H(t).replace(/___/g,"<span class='r'>____</span>");
+const blank=t=>day.v&&!q.free?H(t).replace(/_+/g,m=>`<span class="r ub">${m.split("").join("&nbsp;")}</span>`):H(t).replace(/___/g,"<span class='r'>____</span>");
 const LS=["ls","lsw","lstf"].includes(q.t);
-let audio="";if(LS){const used=s.plays[k]||0;audio=TTS?`<button class="play" data-play="${k}" ${used>=2&&!d?"disabled":""}>🔊 ${d?"Nghe lại":used?"Nghe lần 2":"Nghe"}${d?"":` · còn ${2-used} lần`}</button>`:`<p class="note">Máy này chưa đọc được tiếng Anh. Nhờ bố mẹ đọc lời bên dưới:</p><div class="script">${q.say.map(l=>esc(l.replace(/^(\w): /,(m,w)=>WHO[w]+": "))).join("<br>")}</div>`}
+let audio="";if(LS){const used=s.plays[k]||0;audio=`<button class="play" data-play="${k}" ${used>=2&&!d?"disabled":""}>🔊 ${d?"Nghe lại":used?"Nghe lần 2":"Nghe"}${d?"":` · còn ${2-used} lần`}</button>`}
 const input=()=>`<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="${k}" value="${esc(v||"")}" ${d?"disabled":""} placeholder="Gõ đáp án">`;
 if(q.t==="mc"||q.t==="ls")body=`${audio}${pic}<p class="p">${blank(q.p||"Choose the correct sentence.")}</p>${optBtns(q.ord.map(j=>q.o[j]),q.ord)}`;
-else if(q.t==="lsw")body=`${audio}<p class="p">${esc(q.p)}</p>${input()}`;
+else if(q.t==="lsw")body=`${audio}<p class="p">${blank(q.p)}</p>${input()}`;
 else if(q.t==="lstf"||q.t==="tf")body=`${audio}<p class="p">${esc(q.p)}</p>${optBtns(["True","False"],[true,false])}`;
 else if(q.t==="fill")body=`${pic}<p class="p">${blank(q.p)}</p>${input()}`;
 else if(q.t==="build")body=`<p class="p">${q.w.map(esc).join(" / ")}</p>${input().replace("Gõ đáp án","Viết cả câu")}`;
 else if(q.t==="match"){const vv=Array.isArray(v)?v:[];body=`<p class="p">${esc(q.p)}</p><div class="mright">${q.rord.map((ri,j)=>`<div><b>${L[j]}.</b> ${esc(q.pairs[ri][1])}</div>`).join("")}</div>${q.pairs.map((pr,r)=>`<div class="mrow"><span>${r+1}. <b>${esc(pr[0])}</b></span><select data-mk="${k}" data-row="${r}" ${d?"disabled":""}><option value="">—</option>${q.rord.map((ri,j)=>`<option value="${ri}" ${vv[r]===ri?"selected":""}>${L[j]}</option>`).join("")}</select>${d?(vv[r]===r?" <span class='g'>✓</span>":` <span class='r'>✗ ${L[q.rord.indexOf(r)]}</span>`):""}</div>`).join("")}`}
 else if(q.t==="err")body=`<p class="p">${q.s.map((x,j)=>`<span class="seg">${esc(x)}<sub>${L[j]}</sub></span>`).join(" ")}</p>${optBtns(q.s.map(x=>x),[0,1,2,3])}`;
-else if(q.t==="ord"){const used=s.ans[k+"_u"]||[];body=`<div class="built ${q.dl?"dl":""}">${used.map((ci,j)=>`<button data-un="${k}" data-j="${j}" ${d?"disabled":""}>${esc(q.lab[ci])}</button>`).join("")||"<span class='note'>Bấm theo thứ tự</span>"}</div><div class="chips ${q.dl?"dl":""}">${q.dis.map(ci=>`<button data-use="${k}" data-wi="${ci}" ${used.includes(ci)||d?"disabled":""}>${esc(q.lab[ci])}</button>`).join(q.dl?"":" / ")}</div>`}
-if(LS&&d&&TTS)body+=`<div class="script">${q.say.map(l=>esc(l.replace(/^(\w): /,(m,w)=>WHO[w]+": "))).join("<br>")}</div>`;
+else if(q.t==="ord"){const used=s.ans[k+"_u"]||[];body=`${pic}<div class="built ${q.dl?"dl":""}">${used.map((ci,j)=>`<button data-un="${k}" data-j="${j}" ${d?"disabled":""}>${esc(q.lab[ci])}</button>`).join("")||"<span class='note'>Bấm theo thứ tự</span>"}</div><div class="chips ${q.dl?"dl":""}">${q.dis.map(ci=>`<button data-use="${k}" data-wi="${ci}" ${used.includes(ci)||d?"disabled":""}>${esc(q.lab[ci])}</button>`).join(q.dl?"":" / ")}</div>`}
+if(LS&&d)body+=`<div class="script">${q.say.map(l=>esc(l.replace(/^(\w): /,(m,w)=>WHO[w]+": "))).join("<br>")}</div>`;
 let fb="";if(d)fb=ok?`<p class="fb g">✓ Correct!</p>`:`<p class="fb"><span class="r">✗ Answer: ${H(right(q))}</span><span class="why">${q.x?esc(q.x)+" ":""}${q.tr&&TRAPS[q.tr]?"· Bẫy: "+esc(TRAPS[q.tr]):""}</span></p>`;
 const kind=q.k||{build:"Sentence building",tf:"True or False",err:"Choose the incorrect part",ord:"Reorder the words",ls:"Listen and choose",lsw:"Listen and write",lstf:"Listen: True or False",fill:"Fill in the blank",mc:q.art?"Look at the picture":"Choose the correct answer"}[q.t]||"";
 return `<div class="q ${d?(ok?"ok":"no"):""}"><p class="kind">Câu ${numOf(sid,i)} · ${esc(kind)}</p>${body}${fb}</div>`}
 
-function secPage(sid){const s=st(),sec=SEC.find(x=>x.id===sid),idx=SX(day).indexOf(sec),next=SX(day)[idx+1]||{id:"sub",name:"Nộp bài"};if(s.start[sid]==null&&!s.done[sid])s.start[sid]=s.sec;
+function secPage(sid){const s=st(),sec=SX(day).find(x=>x.id===sid),idx=SX(day).indexOf(sec),next=SX(day)[idx+1]||{id:"sub",name:"Nộp bài"};if(s.start[sid]==null&&!s.done[sid])s.start[sid]=s.sec;
 const n=qs(day,sid).length,goal=n*sec.per;
 return `<div class="tip">${sec.tip}</div><p class="sec">${s.done[sid]?`Em làm phần này trong <b>${fmt(s.secs[sid])}</b> · mục tiêu ${fmt(goal)}`:`${n} câu · mục tiêu dưới <b>${fmt(goal)}</b>`}</p>${day[sid].map((q,i)=>qHtml(sid,q,i)).join("")}<div class="go">${s.done[sid]?"":`<button class="check" data-check="${sid}">Kiểm tra phần này</button>`}<button data-tab="${next.id}">Tiếp: ${next.name.replace(/^\d+\. /,"")} →</button></div>`}
 
@@ -211,10 +232,13 @@ const tl=Object.entries(traps).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<li><b>${n} 
 return `<h2>Kết quả ngày ${day.date}</h2><p class="score">${ok}/${tot}</p><p>Tổng thời gian: <b>${fmt(s.sec)}</b> (mục tiêu khoảng ${day.min||15} phút)</p>
 <table class="res"><tr><th>Phần</th><th>Đúng</th><th>Thời gian</th></tr>${rows}</table>
 ${weak.length?`<p>📌 <b>Phần em còn sai nhiều:</b> ${nm(weak)}.</p>`:""}${slow.length?`<p>⏱ <b class="r">Phần em làm chậm:</b> ${nm(slow)}.</p>`:""}
+${day.v===3?byG():""}
 ${tl?`<h3>Bẫy em còn dính</h3><ul>${tl}</ul>`:`<p class="g">Em không dính bẫy nào. Tuyệt vời!</p>`}
 <div class="go"><button id="sub" class="check">${s.sent?"Nộp lại cho cô":"📤 Nộp bài cho cô"}</button></div>${s.sent?`<p class="g">✓ Em đã nộp bài cho cô lúc ${s.sent}.</p>`:""}${s.msg?`<p class="note">${esc(s.msg)}</p>`:""}`}
+function gs(){const s=st(),m={};SX(day).forEach(x=>day[x.id].forEach((q,i)=>{if(q.t==="txt")return;const r=m[q.g]||(m[q.g]=[0,0]);r[1]++;if(isOk(q,s.ans[x.id+"_"+i]))r[0]++}));return Object.entries(m)}
+function byG(){return `<h3>Điểm theo dạng bài</h3><table class="res"><tr><th>Dạng</th><th>Đúng</th></tr>${gs().map(([g,[c,n]])=>`<tr><td>${esc(g)}</td><td class="${c/n<.8?"slow":""}">${c}/${n}</td></tr>`).join("")}</table>`}
 function sendRes(){const s=st();let tot=0,ok=0;const wr=[];SX(day).forEach(x=>day[x.id].forEach((q,i)=>{if(q.t==="txt")return;tot++;const v=s.ans[x.id+"_"+i];if(isOk(q,v)){ok++;return}const a=v==null||v===""?"(bỏ trống)":q.o&&typeof v==="number"?q.o[v]:q.s&&typeof v==="number"?q.s[v]:Array.isArray(v)?v.join(","):String(v);wr.push({n:numOf(x.id,i),q:String(q.p||q.k||"").replace(/<[^>]+>/g,"").slice(0,90),a:String(a).replace(/<[^>]+>/g,"").slice(0,60),c:String(right(q)).replace(/<[^>]+>/g,"").slice(0,90)})}));
-const slow=SX(day).filter(x=>(s.secs[x.id]||0)>qs(day,x.id).length*x.per).map(x=>x.name.replace(/^\d+\. /,""));const note="IOE "+day.date+" · "+fmt(s.sec)+(slow.length?" · chậm: "+slow.join(", "):"");
+const slow=SX(day).filter(x=>(s.secs[x.id]||0)>qs(day,x.id).length*x.per).map(x=>x.name.replace(/^\d+\. /,""));const note="IOE "+day.date+" · "+fmt(s.sec)+(slow.length?" · chậm: "+slow.join(", "):"")+(day.v===3?" · yếu: "+(gs().filter(([g,[c,n]])=>c/n<.8).map(([g,[c,n]])=>g+" "+c+"/"+n).join(", ")||"không"):"");
 if(typeof window.__STSUBMIT==="function"){try{window.__STSUBMIT(ok,tot,wr,note);s.sent=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});s.msg=""}catch(err){s.msg="Chưa gửi được. Em bấm lại nhé."}}else s.msg="Bài này mở ngoài Sổ tay nên chưa gửi được cho cô. Em chụp màn hình kết quả gửi cô qua Zalo nhé.";render()}
 
 
@@ -223,9 +247,9 @@ function render(){save();head();const s=st();document.getElementById("main").inn
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=st();
 if(b.id==="sub"){const miss=SX(day).filter(x=>!s.done[x.id]);if(miss.length&&!s.force){if(!s.conf){s.conf=true;b.insertAdjacentHTML("beforebegin",`<p class="r">Em còn ${miss.length} phần chưa làm xong. Bấm <b>Nộp bài</b> lần nữa để nộp luôn.</p>`);save();return}miss.forEach(x=>{s.done[x.id]=true;s.secs[x.id]=s.sec-(s.start[x.id]!=null?s.start[x.id]:s.sec)});s.force=true}sendRes();return}
-if(b.dataset.day){if(TTS)speechSynthesis.cancel();day=DAYS.find(d=>d.id===b.dataset.day);render();window.scrollTo(0,0);return}
-if(b.dataset.tab){if(TTS)speechSynthesis.cancel();s.tab=b.dataset.tab;render();window.scrollTo(0,0);return}
-if(b.dataset.play){const k=b.dataset.play,[sid,i]=k.split("_"),q=day[sid][+i];if(!s.done[sid]){if((s.plays[k]||0)>=2)return;s.plays[k]=(s.plays[k]||0)+1}b.disabled=true;b.textContent="🔊 Đang đọc…";speak(q.say,()=>render());return}
+if(b.dataset.day){hush();day=DAYS.find(d=>d.id===b.dataset.day);render();window.scrollTo(0,0);return}
+if(b.dataset.tab){hush();s.tab=b.dataset.tab;render();window.scrollTo(0,0);return}
+if(b.dataset.play){const k=b.dataset.play,[sid,i]=k.split("_"),q=day[sid][+i];if(!s.done[sid]){if((s.plays[k]||0)>=2)return;s.plays[k]=(s.plays[k]||0)+1}b.disabled=true;b.textContent="🔊 Đang đọc…";playSay(q.say,()=>render(),()=>{if(!s.done[sid])s.plays[k]=Math.max(0,(s.plays[k]||1)-1);b.disabled=false;b.textContent="🔊 Mạng yếu, bấm nghe lại"});return}
 if(b.dataset.k&&b.dataset.v!=null){const raw=b.dataset.v;s.ans[b.dataset.k]=raw==="true"?true:raw==="false"?false:+raw;render();return}
 if(b.dataset.use){const k=b.dataset.use,u=s.ans[k+"_u"]||[];u.push(+b.dataset.wi);s.ans[k+"_u"]=u;sync(k);render();return}
 if(b.dataset.un){const k=b.dataset.un,u=s.ans[k+"_u"]||[];u.splice(+b.dataset.j,1);s.ans[k+"_u"]=u;sync(k);render();return}
