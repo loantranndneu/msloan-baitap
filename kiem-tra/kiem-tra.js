@@ -4,9 +4,11 @@
    Chạy:  node kiem-tra/kiem-tra.js            (tất cả)
           node kiem-tra/kiem-tra.js phonics    (chỉ Phonics)
           node kiem-tra/kiem-tra.js starters   (chỉ Starters)
+          node kiem-tra/kiem-tra.js baigiang   (chỉ trang bài giảng)
    Cần:   Node 18+ và Playwright (npm i -g playwright && npx playwright install chromium)
 
-   - Tự tìm mọi nhóm bài: phonics/(nhóm)/index.html, starters/(unit)/index.html
+   - Tự tìm mọi nhóm bài: phonics/(nhóm)/index.html, starters/(unit)/index.html, baigiang(-lớp)/index.html
+   - Bài giảng: mỗi bài (tự đếm trong LESSONS): trang giáo viên chuyển hết mọi slide không lỗi, trang bài tập #hs mở được
    - Tự đếm số tuần / ngày / mức trong dữ liệu bài (không ghi cứng số bài)
    - Phonics: mỗi bài, mỗi mức: thu âm → Gửi cô (ngày nộp qua Zalo: bấm ✅) → mở quiz → NỘP BÀI → phải có sự kiện 'submit'
    - Starters (kiểu Unit 4): mỗi ngày: mở được, không lỗi, nộp được
@@ -182,11 +184,46 @@ async function testMic() {
   }
 }
 
+/* ---------------- BÀI GIẢNG (trang trình chiếu trên lớp) ---------------- */
+async function testBaigiang(browser) {
+  const dirs = fs.readdirSync(ROOT).filter(d => /^baigiang/.test(d) && fs.existsSync(path.join(ROOT, d, 'index.html')));
+  if (!dirs.length) { add('Bài giảng', '(không có trang)', false, 'không tìm thấy baigiang*/index.html'); return; }
+  for (const d of dirs) {
+    const src = fs.readFileSync(path.join(ROOT, d, 'index.html'), 'utf8');
+    const ls = [...src.matchAll(/\n\s*(\d+):\{title:'/g)].map(m => +m[1]);
+    if (!ls.length) { add('Bài giảng', d, false, 'không đếm được bài nào trong LESSONS'); continue; }
+    const ctx = await newCtx(browser, { viewport: { width: 1600, height: 1000 } });
+    for (const n of ls) {
+      const page = await ctx.newPage(), st = watch(page);
+      try {
+        await page.goto(`${SITE}${d}/#gv${n}`); await page.waitForTimeout(1500);
+        const info = (await page.textContent('#info').catch(() => '')) || '';
+        const m = info.match(/(\d+)\s*\/\s*(\d+)/);
+        if (!m) { add('Bài giảng', `${d} · Bài ${n}`, false, 'không mở được trang giáo viên'); await page.close(); continue; }
+        const total = +m[2];
+        for (let i = 1; i < total; i++) { await page.click('#next'); await page.waitForTimeout(120); }
+        const end = ((await page.textContent('#info')) || '').match(/(\d+)\s*\/\s*(\d+)/);
+        const okNav = end && +end[1] === total;
+        const p2 = await ctx.newPage(), st2 = watch(p2);
+        await p2.goto(`${SITE}${d}/#hs${n}`); await p2.waitForTimeout(1200);
+        const hsOk = await p2.evaluate(() => document.body.innerText.trim().length > 20);
+        await p2.close();
+        const errs = st.errs.concat(st2.errs);
+        add('Bài giảng', `${d} · Bài ${n} (${total} slide)`, okNav && hsOk && !errs.length,
+          !okNav ? 'không chuyển hết được các slide' : !hsOk ? 'trang bài tập (#hs) trống' : (errs[0] || ''));
+      } catch (e) { add('Bài giảng', `${d} · Bài ${n}`, false, e.message); }
+      await page.close();
+    }
+    await ctx.close();
+  }
+}
+
 (async () => {
   const t0 = Date.now();
   const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
   if (!ONLY || ONLY === 'phonics') await testPhonics(browser);
   if (!ONLY || ONLY === 'starters') await testStarters(browser);
+  if (!ONLY || ONLY === 'baigiang') await testBaigiang(browser);
   await browser.close();
   if (!ONLY || ONLY === 'thuam' || ONLY === 'phonics') await testMic();
   const bad = results.filter(r => !r.ok), by = {};
