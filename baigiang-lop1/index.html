@@ -144,7 +144,11 @@ body.present.pnotes #center{right:330px}
 body.present.pnotes #notes{display:block!important;position:fixed;right:0;top:0;bottom:0;width:330px;z-index:30;border-left:3px solid #f2c94c;padding:12px 14px 70px}
 .pwarn{font-size:12.5px;background:#fff1e6;border:1px dashed #e8833a;border-radius:10px;padding:6px 8px;margin-bottom:8px;line-height:1.4}
 body:not(.present) .pwarn{display:none}
-.pbar{position:fixed;left:12px;bottom:12px;z-index:40;display:flex;gap:6px;opacity:.3;transition:opacity .2s}
+#notesTop{display:none}
+body.present.pnotes #notesTop{display:flex;align-items:center;justify-content:flex-end;position:fixed;right:0;top:0;width:330px;height:54px;padding:0 12px;z-index:31;background:#fffdf6;border-left:3px solid #f2c94c;border-bottom:1px dashed var(--line)}
+body.present.pnotes #notes{top:54px}
+body:not(.pnotes) #pNotes .nOff,body.pnotes #pNotes .nOn{display:none}
+.pbar{position:fixed;left:12px;bottom:12px;z-index:40;display:flex;gap:6px;opacity:.45;transition:opacity .2s}
 .pbar:hover{opacity:1}
 .pbar .btn{padding:8px 12px;font-size:15px}
 .ptoast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:60;background:#1f2340;color:#fff;border-radius:14px;padding:12px 18px;max-width:640px;font-size:15px;line-height:1.45;box-shadow:0 6px 24px #0006}
@@ -619,7 +623,7 @@ body.role-screen .twmodes .twmode:not(.on){display:none}
 .pl text{font:700 230px Andika,sans-serif;fill:transparent;stroke:#1f2340;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1400 4000;stroke-dashoffset:1400;transition:fill .8s}
 .pl.full text{fill:var(--c);stroke:#1f2340}
 .ptip{position:absolute;font-size:34px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 8px #ffd54a);pointer-events:none;transition:opacity .2s}
-.pbar{position:absolute;left:30px;right:30px;bottom:14px;height:6px;border-radius:9px;background:#eee6cf;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8e7cf8,#f5b942)}
+.pcd .pbar{position:absolute;left:30px;right:30px;bottom:14px;height:6px;border-radius:9px;background:#eee6cf;overflow:hidden;display:block;opacity:1;z-index:auto}.pcd .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8e7cf8,#f5b942)}
 .plab{position:absolute;left:50%;bottom:28px;transform:translateX(-50%) scale(.5);opacity:0;font:800 48px Andika,sans-serif;color:#1f2340;transition:all .4s cubic-bezier(.3,1.6,.5,1);white-space:nowrap}
 .plab span{font-size:30px;vertical-align:middle}.plab.on{opacity:1;transform:translateX(-50%) scale(1)}
 /* đường đua */
@@ -703,7 +707,8 @@ body.role-screen .twmodes .twmode:not(.on){display:none}
   </section>
   <aside id="notes"></aside>
 </div>
-<div class="pbar hidden" id="pbar"><button class="btn w" id="pPrev" title="Slide trước (←)">◀</button><button class="btn w" id="pNext" title="Slide sau (→)">▶</button><button class="btn w" id="pNotes" title="Ẩn/hiện ghi chú (N)">📝 Ghi chú</button><button class="btn w" id="pPip" title="Ghi chú ở cửa sổ nổi riêng, HS không thấy">🪟 Ghi chú cửa sổ nổi</button><button class="btn w" id="exitPresent">✕ Thoát</button></div>
+<div id="notesTop"><button class="btn" id="hideNotes" title="Ẩn ghi chú (N)">🙈 Ẩn ghi chú</button></div>
+<div class="pbar hidden" id="pbar"><button class="btn w" id="pPrev" title="Slide trước (←)">◀</button><button class="btn w" id="pNext" title="Slide sau (→)">▶</button><button class="btn w" id="pNotes" title="Ẩn/hiện ghi chú (N)"><span class="nOff">🙈 Ẩn ghi chú</span><span class="nOn">📝 Hiện ghi chú</span></button><button class="btn w" id="pPip" title="Ghi chú ở cửa sổ nổi riêng, HS không thấy">🪟 Ghi chú cửa sổ nổi</button><button class="btn w" id="exitPresent">✕ Thoát</button></div>
 
 <div id="screenWrap"><div class="stage" id="sstage"></div></div>
 <div id="unlock" class="hidden"><div><b>🖥 Màn chiếu</b>Bấm vào đây 1 lần để bật âm thanh.<br><small>Để cửa sổ này trên TV hoặc máy chiếu.</small></div></div>
@@ -1844,6 +1849,7 @@ if(ROLE==='screen'){
   $('#pPrev').onclick=()=>gotoSlide(S.i-1);$('#pNext').onclick=()=>gotoSlide(S.i+1);
   $('#pNotes').onclick=()=>{if(pipW){pipW.close();return;}document.body.classList.toggle('pnotes');setTimeout(fitStage,60);};
   $('#pPip').onclick=openPip;
+  $('#hideNotes').onclick=()=>$('#pNotes').click();
   document.addEventListener('keydown',e=>{if(!document.body.classList.contains('present')||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='n'||e.key==='N'){$('#pNotes').click();}});
   new ResizeObserver(fitStage).observe($('#stageWrap'));
 }
