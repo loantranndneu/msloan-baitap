@@ -93,6 +93,8 @@ async function testPhonics(browser) {
         }
         await page.click(`[data-tab="${n - 1}"]`); await page.waitForTimeout(300);
         await page.click('[data-submit]'); await page.waitForTimeout(1200);
+        // còn thiếu bản thu âm: trang nhắc 1 lần, bấm lần nữa thì nộp được
+        if (!st.ev.includes('submit')) { await page.click('[data-submit]'); await page.waitForTimeout(1200); }
         const miss = await page.evaluate(() => { const w = document.querySelector('[data-warn]'); return w && w.offsetParent ? w.innerText.trim() : ''; });
         if (!st.ev.includes('submit')) throw new Error('bấm NỘP BÀI nhưng cô không nhận được bài' + (miss ? ' – ' + miss.slice(0, 80) : ''));
         if (st.errs.length) throw new Error('lỗi trang: ' + st.errs[0].slice(0, 100));
@@ -112,9 +114,9 @@ async function testPhonics(browser) {
       if (i < 0) throw new Error('không có mục thu âm ở bài đầu');
       await pg.click(`[data-tab="${i}"]`); const rec = await pg.$(`[data-sec="${i}"] [data-rec]`); await rec.click(); await pg.waitForTimeout(600); await rec.click(); await pg.waitForTimeout(600); await (await pg.$(`[data-sec="${i}"] [data-send]`)).click(); await pg.waitForTimeout(900);
       const miss = async () => { const n = await pg.evaluate(() => document.querySelectorAll('[data-tab]').length); await pg.click(`[data-tab="${n - 1}"]`); await pg.waitForTimeout(300); return pg.evaluate(() => ((document.querySelector('[data-cklist]') || {}).innerText || '').split('chưa gửi thu âm').length - 1); };
-      const m1 = await miss();
+      const m1 = await miss(); const bar = () => pg.evaluate(() => ((document.querySelector('[data-recbar]') || {}).innerText || '').split('\n')[0]); await pg.waitForTimeout(700); const b1 = await bar();
       await pg.evaluate(() => localStorage.clear()); await pg.goto('about:blank'); await pg.goto(URL); await pg.waitForTimeout(3500);
-      const m2 = await miss(); const ok = m2 === m1;
+      const m2 = await miss(); await pg.waitForTimeout(700); const b2 = await bar(); const ok = m2 === m1 && b1 === b2 && /thu âm/.test(b1);
       add('Phonics ' + g, 'Mở lại sau khi mất bộ nhớ (Zalo)', ok, ok ? '' : 'không lấy lại được phần đã gửi thu âm');
       await c2.close();
     } catch (e) { add('Phonics ' + g, 'Mở lại sau khi mất bộ nhớ (Zalo)', false, e.message); }
