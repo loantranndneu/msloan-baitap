@@ -4,6 +4,7 @@ Cô Loan là giáo viên, không rành kỹ thuật. Trả lời cô bằng ti�
 
 ## Bắt buộc trước khi đẩy (push) lên GitHub
 1. Chạy bộ kiểm tra: `node kiem-tra/kiem-tra.js` (khoảng 7–10 phút; cần Playwright + Chromium).
+   Chạy thêm `node kiem-tra/tien-do.js` (khoảng 3 phút): mọi trang gửi tiến độ làm dở về Sổ tay, mở máy khác bài vẫn còn, đúng Mức cho từng lớp.
 2. Có dòng **LỖI** → **không được đẩy**. Sửa cho hết lỗi rồi chạy lại.
 3. Bộ kiểm tra tự đếm số tuần/ngày/mức và tự tìm nhóm bài mới (`phonics/<nhóm>/`, `starters/<unit>/`).
    Nếu thêm kiểu bài mới mà bộ kiểm tra không tự nhận ra thì **phải bổ sung bộ kiểm tra** trước.
@@ -21,3 +22,10 @@ Cô Loan là giáo viên, không rành kỹ thuật. Trả lời cô bằng ti�
 
 ## Không ghi vào kho này
 Kho đang công khai: không ghi mật khẩu, mã bí mật, khoá riêng.
+
+## Hệ thống chung, nội dung riêng
+- **Hệ thống giống nhau ở mọi nhóm bài**: thu âm, gửi cô, lưu bài dở, nộp bài, điểm và câu sai, gửi tiến độ về Sổ tay.
+- **Nội dung do cô chọn cho từng nhóm**: bài, dạng bài, độ khó, phần thêm (ví dụ giới thiệu bản thân). Phần cô thêm cho một nhóm hiện ở đúng nhóm đó.
+- Trang Starters dùng chung `starters/tiendo.js` để lưu và gửi tiến độ. Trang Starters mới gọi `TIENDO({...})` như `starters/newyear/app.js`.
+- Trang Phonics mới: chép từ trang mới nhất đang chạy (`phonics/k4`), chỉ thay phần nội dung.
+- Sửa phần hệ thống ở một trang Phonics thì sửa cùng lúc ở mọi trang Phonics.

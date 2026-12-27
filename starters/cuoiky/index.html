@@ -109,6 +109,7 @@ input[type=text]{font-size:17px;border:2px solid var(--blue);background:var(--an
 select{font:inherit;font-size:17px;border:2px solid var(--blue);background:var(--ans);color:var(--ink);border-radius:10px;padding:6px 10px;min-height:44px}
 .srcx{font-size:11px;color:var(--soft);margin-left:6px}
 </style>
+<script src="../tiendo.js?v=1"></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -230,6 +231,12 @@ document.addEventListener("change",e=>{const t=e.target;if(t.dataset.mk){const s
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.k)st().ans[t.dataset.k]=t.value});
 setInterval(()=>{const s=st();if(!s.stop)s.sec++;const m=String(Math.floor(s.sec/60)).padStart(2,"0"),x=String(s.sec%60).padStart(2,"0");if(s.sec%15===0)save();document.getElementById("timer").textContent=`⏱ ${m}:${x} · mục tiêu khoảng ${day.min||15} phút`},1000);
 render();
+/* Lưu bài đang làm dở lên Google Sheet (mã chung: ../tiendo.js) */
+if(window.TIENDO)TIENDO({
+ p(){let n=0,c=0;SX(day).forEach(x=>day[x.id].forEach((q,i)=>{if(q.t==="txt")return;n++;const v=st().ans[x.id+"_"+i];if(v!=null&&v!==""&&!(Array.isArray(v)&&!v.length))c++}));return {d:c,dn:n,r:0,rn:0,u:"câu"}},
+ snap(){const s=st();return {ans:s.ans,done:s.done,secs:s.secs,sec:s.sec}},
+ restore(g){const s=st();let n=0;["ans","done","secs"].forEach(k=>Object.keys((g||{})[k]||{}).forEach(q=>{if(s[k][q]==null){s[k][q]=g[k][q];n++}}));if(n){if((g.sec||0)>(s.sec||0))s.sec=g.sec;render()}return n>0},
+ skip(){return !!st().sent}});
 }
 </script>
 </body>

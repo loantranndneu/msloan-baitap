@@ -574,7 +574,7 @@ let WK=0,DY=0;const HM=location.hash.match(/^#hw-k4-w([1-9])d([1-7])/);if(HM){WK
 let ON_DONE=()=>{};
 const PREVIEW=!HM;
 /* Mức bài: Mức 1 = Lớp 1–2 (nhẹ hơn), Mức 2 = Lớp 3–5. Mở từ Sổ tay thì tự theo lớp của em. */
-const LVF=()=>{if(CTX&&CTX.g!=null&&CTX.g!=='')return (+CTX.g||3)<=2?1:2;const o=LS.get('lv',0);if(o)return o;const x=STU.find(z=>z[0]===LS.get('me',null));return x?(x[2]<=2?1:2):2};
+const LVF=()=>{if(CTX&&CTX.g!=null&&CTX.g!=='')return (+CTX.g||3)<=2||+CTX.g===101||+CTX.g===102?1:2;const o=LS.get('lv',0);if(o)return o;const x=STU.find(z=>z[0]===LS.get('me',null));return x?(x[2]<=2?1:2):2};
 let LV=LVF();
 /* em tên "Test" (cô thử bài): mở sẵn mọi mục, không bắt làm lần lượt */
 const TESTER=!!(CTX&&/^\s*test\s*$/i.test(CTX.n||''))||(!CTX&&/^test$/i.test(((STU.find(z=>z[0]===LS.get('me',null))||[])[1])||'')),FREE=true;

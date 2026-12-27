@@ -376,3 +376,10 @@ function exItems(d){if(!d.ws)return d.ex.map((it,i)=>[it,"ex"+i]);const r=[];d.w
  const scan=()=>document.querySelectorAll(".recbar,.recbox,[data-rec]").forEach(enhance);
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
 })();
+
+/* ===== Lưu bài đang làm dở lên Google Sheet (mã chung: ../tiendo.js) ===== */
+if(DAY&&window.TIENDO)TIENDO({
+ p(){const d=DAY,it=checklist().items,R=window.__STREC?[d.read&&d.read.aloud?"read":"",d.zalo?"":"speak",d.noProj||d.shadowZalo?"":"proj"].filter(Boolean):[];return {d:it.filter(x=>x[2]!="⬜").length,dn:it.length,r:R.filter(k=>STATE["sent_"+k]).length,rn:R.length,u:"mục"}},
+ snap(){const g={};Object.keys(STATE).forEach(k=>{if(k!="submitted")g[k]=STATE[k]});return g},
+ restore(g){const same=document.activeElement===document.body||!document.activeElement;let n=0;Object.keys(g||{}).forEach(k=>{if(STATE[k]==null||STATE[k]===false||(STATE[k].v==null&&g[k]&&g[k].v!=null)){STATE[k]=g[k];n++}});if(n){saveState();if(same&&!document.querySelector(".recbar.live"))run(DAY)}return n>0},
+ skip(){return !!STATE.submitted}});
