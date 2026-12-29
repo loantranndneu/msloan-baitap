@@ -10,3 +10,7 @@
 - `ioe/art.js`: tranh vẽ SVG dùng trong câu hỏi.
 - Phần nghe dùng file thu sẵn trong `ioe/audio/` (vai nữ giọng nữ, vai nam giọng nam); tên file tính từ lời nghe `say`, đổi lời nghe thì thu lại file. File không tải được mới dùng giọng của máy. Nộp bài gửi điểm và câu sai về Sheet qua Sổ tay như Unit 4.
 
+## Trang có 2 mức (`level.js`)
+- Level của từng em ghi ở Google Sheet, tab **Học sinh**: Mã em | Tên | Lớp | Level (1 hoặc 2). Ô Level trống là Level 2. Mỗi ngày vẫn một link cho cả lớp.
+- Trang nào có 2 mức thì nạp `../level.js` và lấy level bằng `LEVEL.ngay()` như `clothes/app.js`. Em mở từ Sổ tay chỉ thấy bài của mình; cô mở xem thì có nút xem thử từng mức.
+- Trang mới có 2 mức: thêm vào danh sách `TRANG` trong `kiem-tra/level.js`.

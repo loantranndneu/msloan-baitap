@@ -34,6 +34,7 @@ const first=a=>String(a).split("|")[0];
 const HID=(location.hash.slice(1).split("~")[0]||"").split(".")[0];
 const CT=(window.__STCTX)||null;
 const ME=(CT&&CT.name)||LS.get("u4name","");
+let SLV=(CT&&CT.sid&&window.LEVEL)?-1:0;   // level của em: -1 đang đọc Sheet, 0 chưa biết hoặc cô xem, 1/2 theo tab Học sinh
 let DAY=null,STATE={};      // STATE[key]={v,ok}
 const SKEY=()=>"u4_"+(DAY&&DAY.id)+"_"+(CT&&CT.sid||ME||"x");
 function saveState(){LS.set(SKEY(),STATE)}
@@ -215,7 +216,7 @@ function paneSpeak(d){const P=$("#pane-speak"),C=d.cam,k=C.proj,L=PROJECT.lines;
  const shPlan=lv=>(SHPLAN[lv]||[])[k]||null;
  function shLink(V,t){return V.yt?`https://www.youtube.com/watch?v=${V.yt}&t=${Math.floor(t)}s`:V.url}
  function shadowHTML(lv){const P=shPlan(lv);if(!P)return "";const [vk,segs,zalo]=P,V=SHV[vk];
-  return `<div class="pstep"><h3>🎧 Shadowing <small class="muted">${lv=="1"?"Mức 1":"Mức 2"}</small></h3>
+  return `<div class="pstep"><h3>🎧 Shadowing${SLV>0?"":` <small class="muted">${lv=="1"?"Mức 1":"Mức 2"}</small>`}</h3>
   <div class="label"><b>Video: ${esc(V.name)}</b> <span class="small muted">(${esc(V.by)}${V.len?" · "+V.len:""})</span><br>
   <span class="small">Video có chữ trên màn hình: em vừa nghe vừa nhìn chữ.${V.yt?" Bấm nút <b>CC</b> trên YouTube nếu chưa thấy chữ.":""}</span></div>
   <div class="label"><b>Hôm nay luyện:</b>
@@ -225,7 +226,7 @@ function paneSpeak(d){const P=$("#pane-speak"),C=d.cam,k=C.proj,L=PROJECT.lines;
    ${zalo&&d.shadowZalo?`<div class="small r" style="margin-top:6px"><b>📹 Hôm nay quay video: ${esc(zalo)}.</b></div>`:""}</div>
   <div class="label small">🌟 <b>Nâng cao:</b> ${PROJECT.adv}</div></div>`}
  function lv1HTML(){const L=PROJECT.lv1[k],items=L.items;
-  return `<div class="pstep"><h3>🗣 Bài nói · Mức 1 <small class="muted">nói theo mẫu câu trên lớp</small></h3>
+  return `<div class="pstep"><h3>🗣 Bài nói${SLV>0?"":" · Mức 1"} <small class="muted">nói theo mẫu câu trên lớp</small></h3>
   <div class="label"><b>Mẫu câu hôm nay:</b> <b class="r" style="font-size:1.15em">${esc(L.frame)}</b><div class="small muted">${esc(L.vi)}</div>
   <ol style="margin:6px 0 0 18px;padding:0"><li>Nhìn tranh, bấm 🔊 nghe câu mẫu, nhìn <b>chữ chạy</b>.</li><li>Nói theo <b>3 lần</b>, to và rõ.</li>${L.about?`<li>Thay từ để nói về <b>em</b>: tên em, quần áo của em.</li>`:`<li>Bấm 🙈 che câu, nhìn tranh tự nói cả 5 câu.</li>`}<li>Bấm 🎤 ở thanh dưới cùng, thu âm ${L.about?"5 câu về em":"5 câu"} rồi <b>Gửi cô</b>.</li></ol>
   <div class="small" style="margin-top:4px"><b class="tm">Chữ xanh: câu hỏi (giọng nam)</b> · <b class="tf">Chữ hồng: câu trả lời (giọng nữ)</b></div></div>
@@ -234,7 +235,7 @@ function paneSpeak(d){const P=$("#pane-speak"),C=d.cam,k=C.proj,L=PROJECT.lines;
    <div class="l1i">${IMG[w]?`<img src="${IMG[w]}" alt="" style="width:${w2?72:110}px;height:${w2?72:110}px">`:""}${mk&&!w2?`<b style="font-size:30px;color:${mk=="✓"?"#2E9D46":"#E53935"}">${mk}</b>`:""}${w2&&IMG[w2]?`${mk=="→"?`<b style="color:#2B79BD;font-size:26px">➜</b>`:`<b style="color:#E53935;font-size:24px">✗</b>`}<img src="${IMG[w2]}" alt="" style="width:72px;height:72px">`:""}</div>
    <div class="l1t">${karHTML(t)}</div><button type="button" class="btn blue sm" data-say="${esc(t)}">🔊 Nghe</button></div>`).join("")}</div></div>`}
  function class2HTML(){const C=PROJECT.class2,F=C.focus[k]||[];
-  return `<div class="pstep"><h3>🗣 Bài nói · Mức 2 <small class="muted">Project trên lớp</small></h3>
+  return `<div class="pstep"><h3>🗣 Bài nói${SLV>0?"":" · Mức 2"} <small class="muted">Project trên lớp</small></h3>
   <div class="label"><b>Project: ${esc(C.name)}</b> · nói về em và quần áo của em, giống bài trên lớp.<br><span class="small">Hôm nay nói các phần đóng khung đỏ. Thay ___ bằng thông tin của em. Câu mẫu là của bạn Lucy.</span></div>
   <img class="scene" src="${C.img}" alt="Mindmap Me and My Friend">
   <div class="row"><button type="button" class="btn blue" data-c2all>▶ Nghe cả bài mẫu</button> <button type="button" class="btn ghost sm" data-sstop>⏹ Dừng</button> ${hideBtn(".c2 .kar")}</div>
@@ -242,13 +243,15 @@ function paneSpeak(d){const P=$("#pane-speak"),C=d.cam,k=C.proj,L=PROJECT.lines;
    <div class="st">🧩 <span class="r">${esc(x.st)}</span></div><div class="c2m">${karHTML(x.m)} <button type="button" class="btn blue sm" data-say="${esc(x.m)}">🔊</button></div></div>`).join("")}</div>
   <p class="small muted">Bấm 🎤 ở thanh dưới cùng, nói cả bài của em rồi <b>Gửi cô</b>.</p></div>`}
  function lvKey(){return "ny_lv_"+(ME||LS.get("u4name","")||"")}
- function getLv(){try{return localStorage.getItem(lvKey())||""}catch(e){return ""}}
- function drawShadow(){const lv=getLv();
+ /* Học sinh mở từ Sổ tay: level lấy ở Google Sheet, tab Học sinh, em chỉ thấy bài của mình. Cô mở xem, hoặc không đọc được Sheet: hiện 2 nút chọn mức. */
+ function getLv(){if(SLV>0)return String(SLV);try{return localStorage.getItem(lvKey())||""}catch(e){return ""}}
+ window.__lvDraw=()=>{if(d.shadow&&DAY===d){if(mode=="proj")drawShadow();else if(mode=="shadow")drawShadow3()}};
+ function drawShadow(){if(SLV<0){body.innerHTML=`<p class="muted">⏳ Đang mở bài của em…</p>`;return}const own=SLV>0,lv=getLv();
   const vid1=PROJECT.lv1[k].about?"5 câu về em":"5 câu mẫu hôm nay",z1=(shPlan("1")||[])[2]||"",z2=(shPlan("2")||[])[2]||"";
-  const top=`${d.shadowZalo?`<div class="zalobig">📹 HÔM NAY EM PHẢI QUAY VIDEO<br>VÀ GỬI LÊN NHÓM ZALO<div class="zs">Quay 2 video: <b>bài nói</b> ở bước ② (Mức 1: ${vid1} · Mức 2: Project Me and My Friend) và <b>shadowing</b> ở bước ③.<br>Bố mẹ giúp con quay và gửi video vào nhóm Zalo của lớp nhé!</div></div>`:""}
-  <div class="label"><b>Chọn mức của em</b> <span class="small muted">(làm theo mức cô đã giao)</span>
+  const top=`${d.shadowZalo?`<div class="zalobig">📹 HÔM NAY EM PHẢI QUAY VIDEO<br>VÀ GỬI LÊN NHÓM ZALO<div class="zs">Quay 2 video: <b>bài nói</b> ở bước ② (${own?(lv==="1"?vid1:"Project Me and My Friend"):`Mức 1: ${vid1} · Mức 2: Project Me and My Friend`}) và <b>shadowing</b> ở bước ③.<br>Bố mẹ giúp con quay và gửi video vào nhóm Zalo của lớp nhé!</div></div>`:""}
+  ${own?"":`<div class="label"><b>Chọn mức của em</b> <span class="small muted">(làm theo mức cô đã giao)</span>
   <div class="row" style="margin-top:6px"><button type="button" class="btn ${lv==="1"?"blue":"ghost"}" data-lv="1">⭐ Mức 1 · Nói theo mẫu câu</button> <button type="button" class="btn ${lv==="2"?"blue":"ghost"}" data-lv="2">⭐⭐ Mức 2 · Nói Project</button></div>
-  ${lv?"":`<p class="small" style="margin:6px 0 0"><b>Mức 1:</b> nói 5 câu theo mẫu câu trên lớp. <b>Mức 2:</b> nói bài Project Me and My Friend. Shadowing ở bước ③. Em chọn mức để bắt đầu.</p>`}</div>`;
+  ${lv?"":`<p class="small" style="margin:6px 0 0"><b>Mức 1:</b> nói 5 câu theo mẫu câu trên lớp. <b>Mức 2:</b> nói bài Project Me and My Friend. Shadowing ở bước ③. Em chọn mức để bắt đầu.</p>`}</div>`}`;
   body.innerHTML=top+(lv?(lv==="1"?lv1HTML():class2HTML())+`<div class="row" style="justify-content:flex-end"><button type="button" class="btn pink" data-go3>Tiếp: ③ Shadowing ▶</button></div>`:"");
   body.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{try{localStorage.setItem(lvKey(),b.dataset.lv)}catch(e){}drawShadow()});
   if(!lv)return;
@@ -258,10 +261,10 @@ function paneSpeak(d){const P=$("#pane-speak"),C=d.cam,k=C.proj,L=PROJECT.lines;
   const a2=body.querySelector("[data-c2all]");if(a2){const C=PROJECT.class2,F=C.focus[k]||[];a2.onclick=()=>playList(F.map(i=>C.parts[i].m),1500)}
   const g3=body.querySelector("[data-go3]");if(g3)g3.onclick=()=>goMode("shadow");
   const c=body.querySelector("[data-shadow]");if(c)c.onchange=()=>{STATE.shadow=c.checked;saveState()}}
- function lvPick(lv,again){return `<div class="label"><b>Chọn mức của em</b> <span class="small muted">(làm theo mức cô đã giao)</span>
+ function lvPick(lv){return SLV>0?"":`<div class="label"><b>Chọn mức của em</b> <span class="small muted">(làm theo mức cô đã giao)</span>
   <div class="row" style="margin-top:6px"><button type="button" class="btn ${lv==="1"?"blue":"ghost"}" data-lv="1">⭐ Mức 1</button> <button type="button" class="btn ${lv==="2"?"blue":"ghost"}" data-lv="2">⭐⭐ Mức 2</button></div></div>`}
- function drawShadow3(){const lv=getLv(),z1=(shPlan("1")||[])[2]||"",z2=(shPlan("2")||[])[2]||"";
-  body.innerHTML=`${d.shadowZalo?`<div class="zalobig">📹 HÔM NAY QUAY VIDEO SHADOWING<br>GỬI LÊN NHÓM ZALO<div class="zs">Mức 1: ${esc(z1)} · Mức 2: ${esc(z2)}.<br>Nhớ gửi cả video bài nói ở bước ②. Bố mẹ giúp con quay và gửi nhé!</div></div>`:""}`+lvPick(lv)+(lv?shadowHTML(lv)+(d.shadowZalo?`<label class="chk"><input type="checkbox" data-shadow ${STATE.shadow?"checked":""}> 🎬 Em đã quay 2 video (bài nói + shadowing) và gửi lên nhóm Zalo</label>`:""):`<p class="small">Em chọn mức để thấy video shadowing hôm nay.</p>`);
+ function drawShadow3(){if(SLV<0){body.innerHTML=`<p class="muted">⏳ Đang mở bài của em…</p>`;return}const lv=getLv(),z1=(shPlan("1")||[])[2]||"",z2=(shPlan("2")||[])[2]||"";
+  body.innerHTML=`${d.shadowZalo?`<div class="zalobig">📹 HÔM NAY QUAY VIDEO SHADOWING<br>GỬI LÊN NHÓM ZALO<div class="zs">${SLV>0?"Quay: "+esc(lv==="1"?z1:z2):`Mức 1: ${esc(z1)} · Mức 2: ${esc(z2)}`}.<br>Nhớ gửi cả video bài nói ở bước ②. Bố mẹ giúp con quay và gửi nhé!</div></div>`:""}`+lvPick(lv)+(lv?shadowHTML(lv)+(d.shadowZalo?`<label class="chk"><input type="checkbox" data-shadow ${STATE.shadow?"checked":""}> 🎬 Em đã quay 2 video (bài nói + shadowing) và gửi lên nhóm Zalo</label>`:""):`<p class="small">Em chọn mức để thấy video shadowing hôm nay.</p>`);
   body.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{try{localStorage.setItem(lvKey(),b.dataset.lv)}catch(e){}drawShadow3()});
   const c=body.querySelector("[data-shadow]");if(c)c.onchange=()=>{STATE.shadow=c.checked;saveState()}}
  function drawProj(){if(d.shadow)return drawShadow();const PT=PROJECT.parts,F=(PROJECT.focus[k]||[]);body.innerHTML=`<p class="small">${PROJECT.intro}</p><div class="part">Ngày ${k+1}/${PROJECT.focus.length}</div>
@@ -403,6 +406,7 @@ function markTabs(){const d=DAY;const bad={ex:0,listen:0,read:0,write:0};
 /* ---- khởi động ---- */
 function route(){const id=(location.hash.slice(1).split("~")[0]||"").split(".")[0];const d=BTD.find(x=>x.id==id);if(d)run(d);else home();window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
+if(SLV<0)LEVEL.ngay().then(l=>{SLV=l||0},()=>{SLV=0}).then(()=>{if(window.__lvDraw)window.__lvDraw()});
 
 /* ---- Worksheet kiểu đề trên trường (Exercise 1, 2, 3...) ---- */
 function paneWS(d){const P=$("#pane-ex");let n=0;const all=[];
