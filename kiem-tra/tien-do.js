@@ -6,7 +6,7 @@ const ROOT=path.resolve(__dirname,'..'),SITE='https://loantranndneu.github.io/ms
 const b64=o=>Buffer.from(JSON.stringify(o)).toString('base64').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const T={'.js':'text/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'};let bad=0;
 const kq=(ok,t,g)=>{if(!ok)bad++;console.log((ok?'ĐẠT  ':'LỖI  ')+t+(g?' · '+g:''))};
-const BAI=[['starters/newyear/','hw-ny-w1d1'],['starters/xmas/','hw-xmas-w1d1'],['starters/unit4/','hw-u4-w1d1'],['starters/ioe/','hw-ioe-w3d1'],['starters/cuoiky/','hw-ck-w1d1']];
+const BAI=[['starters/clothes/','hw-cl-w1d1'],['starters/newyear/','hw-ny-w1d1'],['starters/xmas/','hw-xmas-w1d1'],['starters/unit4/','hw-u4-w1d1'],['starters/ioe/','hw-ioe-w3d1'],['starters/cuoiky/','hw-ck-w1d1']];
 const PHO=fs.readdirSync(path.join(ROOT,'phonics')).filter(d=>fs.existsSync(path.join(ROOT,'phonics',d,'index.html')));
 (async()=>{const br=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
  async function mo(p,hash,tsv,g){const c=await br.newContext(),rows=[],errs=[];await c.route('**/*',r=>{const u=r.request().url();
