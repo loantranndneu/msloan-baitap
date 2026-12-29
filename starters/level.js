@@ -8,16 +8,21 @@
  const URL_='https://docs.google.com/spreadsheets/d/e/2PACX-1vRRKSPnptmEjmCpCsWo4_a6IUYsMaE3BcdbQS-JgKzNhNzBGwVPUl7ha6ataYe_w5iSPNVuF1ig7YQl/pub?gid=1320085800&single=true&output=tsv';
  const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
  const sid=()=>(window.__STCTX&&window.__STCTX.sid)||'';let xem=+ls.get('lv_xem')||2;
- let hong=false;/* true: chưa đọc được Sheet và máy chưa từng nhớ level của em */
  const so=v=>{const m=String(v==null?'':v).match(/[12]/);return m?+m[0]:0};
- async function tra(s){const ctl=window.AbortController?new AbortController():null,t=setTimeout(()=>ctl&&ctl.abort(),8000);
-  try{const r=await fetch(URL_+'&_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined});if(!r.ok)throw 0;
+ /* Google có lúc trả lời chậm: gọi 2 đường cùng lúc (bản Google nhớ sẵn và bản mới nhất), đường nào về trước dùng trước */
+ async function doc(s,moi){const ctl=window.AbortController?new AbortController():null,t=setTimeout(()=>ctl&&ctl.abort(),30000);
+  try{const r=await fetch(URL_+(moi?'&_='+Date.now():''),{cache:'no-store',signal:ctl?ctl.signal:undefined});if(!r.ok)throw 0;
    const L=(await r.text()).split(/\r?\n/).map(x=>x.split('\t').map(y=>y.replace(/^"|"$/g,'').trim())),h=L[0].map(x=>x.normalize('NFC').toLowerCase()),a=h.indexOf('mã em'),b=h.indexOf('level');
-   if(a<0||b<0)throw 0;const d=L.slice(1).find(x=>x[a]===s),lv=(d&&so(d[b]))||2;ls.set('lv_'+s,lv);hong=false;return lv}
-  catch(e){const cu=so(ls.get('lv_'+s));hong=!cu;return cu||2}finally{clearTimeout(t)}}
+   if(a<0||b<0)throw 0;const d=L.slice(1).find(x=>x[a]===s);return (d&&so(d[b]))||2}finally{clearTimeout(t)}}
+ /* cb(level) mỗi khi biết level: máy đã nhớ thì gọi ngay, rồi gọi lại khi Sheet về. Sau 15 giây chưa biết thì cb(0) và vẫn thử tiếp */
+ function theo(cb){const s=sid();if(!s)return cb(0);let biet=so(ls.get('lv_'+s)),moiVe=false,lan=0;if(biet)cb(biet);
+  const nhan=(l,moi)=>{if(moiVe&&!moi)return;if(moi)moiVe=true;ls.set('lv_'+s,l);if(l!==biet){biet=l;cb(l)}};
+  const thu=()=>{lan++;Promise.all([false,true].map(m=>doc(s,m).then(l=>{nhan(l,m);return 1},()=>0))).then(k=>{if(!k[0]&&!k[1]&&lan<6)setTimeout(thu,3000*lan)})};thu();
+  setTimeout(()=>{if(!biet)cb(0)},15000)}
+ function tra(s){return new Promise(res=>{let xong=false;theo(l=>{if(!xong){xong=true;res(l||2)}})})}
  window.LEVEL={
   get(id){const s=sid();if(!s)return Promise.resolve(xem);const g=so(ls.get('lvd_'+id+'_'+s));return g?Promise.resolve(g):tra(s)},
-  ngay(){const s=sid();return s?tra(s).then(l=>hong?0:l):Promise.resolve(0)},/* level đang ghi trong Sheet; 0 = cô xem bài, hoặc không đọc được */
+  theo,
   pick(d,lv){const r=d.L1?Object.assign({},d,lv===1?d.L1:{},{id:d.id,lv}):d;window.__LV=r.lv||0;return r},
   keep(d){const s=sid();if(d&&d.lv&&s)ls.set('lvd_'+d.id+'_'+s,d.lv)},
   bar(d){if(!d.lv)return '';if(sid())return `<span class="lvpill">Level ${d.lv}</span>`;

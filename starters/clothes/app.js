@@ -406,7 +406,7 @@ function markTabs(){const d=DAY;const bad={ex:0,listen:0,read:0,write:0};
 /* ---- khởi động ---- */
 function route(){const id=(location.hash.slice(1).split("~")[0]||"").split(".")[0];const d=BTD.find(x=>x.id==id);if(d)run(d);else home();window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
-if(SLV<0)LEVEL.ngay().then(l=>{SLV=l||0},()=>{SLV=0}).then(()=>{if(window.__lvDraw)window.__lvDraw()});
+if(SLV<0)LEVEL.theo(l=>{SLV=l;if(window.__lvDraw)window.__lvDraw()});
 
 /* ---- Worksheet kiểu đề trên trường (Exercise 1, 2, 3...) ---- */
 function paneWS(d){const P=$("#pane-ex");let n=0;const all=[];
