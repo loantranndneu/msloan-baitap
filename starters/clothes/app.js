@@ -207,26 +207,25 @@ function paneSpeak(d){const P=$("#pane-speak"),C=d.cam,k=C.proj,L=PROJECT.lines;
   const md=body.querySelector("[data-md]");md.onclick=()=>{const m=md.nextElementSibling;m.hidden=!m.hidden;md.textContent=m.hidden?"💬 Xem câu mẫu":"🙈 Ẩn câu mẫu"};
   const z=body.querySelector("[data-zalo]");if(z)z.onchange=()=>{STATE.zalo=z.checked;saveState()}}
  /* ---- Project: chọn mức → A. Bài nói (Mức 1 mẫu câu / Mức 2 Project trên lớp) + B. Shadowing (cả 2 mức) ---- */
- const SH=PROJECT.shadow,FS=PROJECT.focus[k]||[],ALL=FS.length==SH.parts.length;
- const shTxt=ALL?"cả bài":"đoạn "+FS.map(p=>p+1).join(", ");
+ /* Shadowing theo video cô chọn cho từng mức (SHV, SHPLAN trong data.js) */
  const mmss=x=>Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0");
- const yt=x=>`https://www.youtube.com/watch?v=${SH.vid}&t=${Math.floor(x)}s`;
  function playList(list,gap){let my=++window.__plRun,n=0;const nx=()=>{if(my!=window.__plRun||n>=list.length)return;if(!playAud(list[n++],()=>setTimeout(nx,gap)))nx()};nx()}
  window.__plRun=window.__plRun||0;
  function hideBtn(sel){return `<button type="button" class="btn ghost sm" data-hide="${sel}">🙈 Che / hiện câu</button>`}
- function shadowHTML(){const fl=[];FS.forEach(p=>{for(let i=SH.parts[p][1];i<=SH.parts[p][2];i++)fl.push(i)});
-  const p0=ALL?0:SH.parts[FS[0]][1];
-  return `<div class="pstep"><h3>B. 🎧 Shadowing <small class="muted">cả 2 mức đều làm</small></h3><p class="small">${PROJECT.intro}</p>
-  <div class="row"><a class="btn pink" href="${yt(SH.lines[p0][2])}" target="_blank" rel="noopener">▶ Mở video gốc${ALL?"":" (đến đoạn hôm nay)"}</a></div>
-  ${PROJECT.tips&&PROJECT.tips[k]?`<div class="label"><b class="r">💡 ${PROJECT.tips[k]}</b></div>`:""}
-  <div class="label"><b>Hôm nay luyện:</b> ${ALL?`<b class="r">cả bài</b>`:FS.map(p=>`<b class="r">Đoạn ${p+1} · ${esc(SH.parts[p][0])}</b>`).join(" + ")}
-  <ol style="margin:6px 0 0 18px;padding:0"><li>Bấm <b>▶ Mở video gốc</b> xem ${Object.values(SH.who).map(x=>x[0].replace(/^\S+ /,"")).join(" và ")} nói (bấm ⏱ để mở đúng câu).</li><li>Bấm 🔊 nghe từng câu, nhìn <b>chữ chạy</b>, nói lại y hệt. Mỗi câu 3 lần.</li><li>Bấm <b>▶ Nghe đoạn hôm nay</b>, nói đuổi theo ngay sau mỗi câu.</li><li>Bấm 🎤 ở ô cuối phần này, thu âm rồi <b>Gửi cô</b>.</li></ol></div>
-  <div class="row"><button type="button" class="btn blue" data-sday>▶ Nghe đoạn hôm nay</button> <button type="button" class="btn ghost sm" data-sstop>⏹ Dừng</button> ${hideBtn(".shl .kar")} <span class="small muted">${Object.values(SH.who).map(x=>`<b class="${x[1]=="g"?"tf":"tm"}">${x[0]}</b>`).join(" · ")}</span></div>
-  <div class="shl">${SH.parts.map(([nm,a,b],p)=>`<div style="margin:8px 0;${FS.includes(p)&&!ALL?"border:2px solid var(--red);border-radius:12px;padding:6px":"padding:0 2px"}"><div class="small"><b>Đoạn ${p+1} · ${esc(nm)}</b></div>${SH.lines.slice(a,b+1).map(([w,t,t0])=>`<div class="dl ${SH.who[w][1]=="g"?"dlf":"dlm"}"><b class="who2">${SH.who[w][0]}</b>${karHTML(t)}<button type="button" class="btn blue sm" data-say="${esc(t)}" title="Nghe câu này">🔊</button><a class="btn ghost sm" href="${yt(t0)}" target="_blank" rel="noopener" title="Mở video đúng câu này">⏱ ${mmss(t0)}</a></div>`).join("")}</div>`).join("")}</div>
-  ${recBlock("shadow","🎤 Thu âm shadowing "+shTxt,"Nói đuổi theo "+shTxt+", thu âm lần tốt nhất rồi gửi cô.")}
+ const shPlan=lv=>(SHPLAN[lv]||[])[k]||null;
+ function shLink(V,t){return V.yt?`https://www.youtube.com/watch?v=${V.yt}&t=${Math.floor(t)}s`:V.url}
+ function shadowHTML(lv){const P=shPlan(lv);if(!P)return "";const [vk,segs,zalo]=P,V=SHV[vk];
+  return `<div class="pstep"><h3>B. 🎧 Shadowing <small class="muted">${lv=="1"?"Mức 1":"Mức 2"}</small></h3>
+  <div class="label"><b>Video: ${esc(V.name)}</b> <span class="small muted">(${esc(V.by)}${V.len?" · "+V.len:""})</span><br>
+  <span class="small">Video có chữ trên màn hình: em vừa nghe vừa nhìn chữ.${V.yt?" Bấm nút <b>CC</b> trên YouTube nếu chưa thấy chữ.":""}</span></div>
+  <div class="label"><b>Hôm nay luyện:</b>
+   <div class="row" style="margin-top:6px">${segs.map(g=>`<a class="btn pink" href="${shLink(V,V.seg[g][1])}" target="_blank" rel="noopener">▶ ${esc(V.seg[g][0])}${V.yt?` <small>⏱ ${mmss(V.seg[g][1])}</small>`:""}</a>`).join(" ")}</div>
+   ${V.pdf?`<div class="small" style="margin-top:6px">📄 <a href="${V.pdf}" target="_blank" rel="noopener">Xem lời câu chuyện (British Council)</a></div>`:""}
+   <ol style="margin:6px 0 0 18px;padding:0"><li>Bấm nút trên để mở video, xem và nghe 1 lần.</li><li>Xem lại: nghe 1 câu thì <b>dừng video</b>, nói lại y hệt (giọng, chỗ nhấn, chỗ lên giọng).</li><li>Nói đuổi theo video không dừng, 2 lần.</li><li>Bấm 🎤 ở ô dưới, thu âm lần tốt nhất rồi <b>Gửi cô</b>.</li></ol>
+   ${zalo&&d.shadowZalo?`<div class="small r" style="margin-top:6px"><b>📹 Hôm nay quay video: ${esc(zalo)}.</b></div>`:""}</div>
+  ${recBlock("shadow","🎤 Thu âm shadowing","Nói theo video hôm nay, thu âm lần tốt nhất rồi gửi cô.")}
   <div class="label small">🌟 <b>Nâng cao:</b> ${PROJECT.adv}</div></div>`}
- function bindShadow(){const fl=[];FS.forEach(p=>{for(let i=SH.parts[p][1];i<=SH.parts[p][2];i++)fl.push(i)});const list=(ALL?SH.lines.map((_,i)=>i):fl).map(i=>SH.lines[i][1]);
-  body.querySelector("[data-sday]").onclick=()=>playList(list,1500);mountRec(body,"shadow")}
+ function bindShadow(){if(shPlan(getLv()))mountRec(body,"shadow")}
  function lv1HTML(){const L=PROJECT.lv1[k],items=L.items;
   return `<div class="pstep"><h3>A. 🗣 Bài nói · Mức 1 <small class="muted">nói theo mẫu câu trên lớp</small></h3>
   <div class="label"><b>Mẫu câu hôm nay:</b> <b class="r" style="font-size:1.15em">${esc(L.frame)}</b><div class="small muted">${esc(L.vi)}</div>
@@ -247,12 +246,12 @@ function paneSpeak(d){const P=$("#pane-speak"),C=d.cam,k=C.proj,L=PROJECT.lines;
  function lvKey(){return "ny_lv_"+(ME||LS.get("u4name","")||"")}
  function getLv(){try{return localStorage.getItem(lvKey())||""}catch(e){return ""}}
  function drawShadow(){const lv=getLv();
-  const vid1=PROJECT.lv1[k].about?"5 câu về em":"5 câu mẫu hôm nay";
-  const top=`${d.shadowZalo?`<div class="zalobig">📹 HÔM NAY EM PHẢI QUAY VIDEO<br>VÀ GỬI LÊN NHÓM ZALO<div class="zs">Quay 2 video: <b>① bài nói</b> (Mức 1: ${vid1} · Mức 2: Project Me and My Friend) và <b>② shadowing ${shTxt}</b>.<br>Bố mẹ giúp con quay và gửi video vào nhóm Zalo của lớp nhé!</div></div>`:""}
+  const vid1=PROJECT.lv1[k].about?"5 câu về em":"5 câu mẫu hôm nay",z1=(shPlan("1")||[])[2]||"",z2=(shPlan("2")||[])[2]||"";
+  const top=`${d.shadowZalo?`<div class="zalobig">📹 HÔM NAY EM PHẢI QUAY VIDEO<br>VÀ GỬI LÊN NHÓM ZALO<div class="zs">Quay 2 video: <b>① bài nói</b> (Mức 1: ${vid1} · Mức 2: Project Me and My Friend) và <b>② shadowing</b> (Mức 1: ${esc(z1)} · Mức 2: ${esc(z2)}).<br>Bố mẹ giúp con quay và gửi video vào nhóm Zalo của lớp nhé!</div></div>`:""}
   <div class="label"><b>Chọn mức của em</b> <span class="small muted">(làm theo mức cô đã giao)</span>
   <div class="row" style="margin-top:6px"><button type="button" class="btn ${lv==="1"?"blue":"ghost"}" data-lv="1">⭐ Mức 1 · Nói theo mẫu câu</button> <button type="button" class="btn ${lv==="2"?"blue":"ghost"}" data-lv="2">⭐⭐ Mức 2 · Nói Project</button></div>
   ${lv?"":`<p class="small" style="margin:6px 0 0"><b>Mức 1:</b> nói 5 câu theo mẫu câu trên lớp. <b>Mức 2:</b> nói bài Project Me and My Friend. Cả 2 mức đều làm thêm phần Shadowing. Em chọn mức để bắt đầu.</p>`}</div>`;
-  body.innerHTML=top+(lv?(lv==="1"?lv1HTML():class2HTML())+shadowHTML()+(d.shadowZalo?`<label class="chk"><input type="checkbox" data-shadow ${STATE.shadow?"checked":""}> 🎬 Em đã quay 2 video (bài nói + shadowing) và gửi lên nhóm Zalo</label>`:""):"");
+  body.innerHTML=top+(lv?(lv==="1"?lv1HTML():class2HTML())+shadowHTML(lv)+(d.shadowZalo?`<label class="chk"><input type="checkbox" data-shadow ${STATE.shadow?"checked":""}> 🎬 Em đã quay 2 video (bài nói + shadowing) và gửi lên nhóm Zalo</label>`:""):"");
   body.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{try{localStorage.setItem(lvKey(),b.dataset.lv)}catch(e){}drawShadow()});
   if(!lv)return;
   body.querySelectorAll("[data-sstop]").forEach(b=>b.onclick=()=>{window.__plRun++;stopAud()});

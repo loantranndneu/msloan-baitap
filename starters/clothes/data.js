@@ -211,28 +211,30 @@ const SPK = {
 };
 
 /* ===== Project 2 mức =====
-   Mức 2: shadowing video "What Are You Wearing Today? | Slow English Conversation for Beginners A1" (LLBN English Stories).
-   Câu lấy đúng như video. Vài từ kiểu Mỹ (sweater, hoodie, sneakers, pants) chỉ ghi nghĩa, không bắt học. */
-const VID = "9DTh8NHqlGU";
+   Bài nói: Mức 1 nói theo mẫu câu trên lớp · Mức 2 nói Project trên lớp "Me and My Friend".
+   Shadowing (cô chọn video): Mức 1 English Singsing "Put on your coat" và "Put on your pants";
+   Mức 2 LearnEnglish Kids (British Council) "The monster shopping trip" và "My favourite clothes".
+   Các em nghe và nhìn chữ ngay trong video gốc (video có chữ trên màn hình). Trang không chép lời thoại của video. */
+const SHV = {
+ coat:{yt:"4p3SogmVYpQ", name:"Put on your coat", by:"English Singsing", len:"2:42",
+   seg:{A:["Xem hội thoại",16],B:["Nghe lại lần 2",45],C:["Nói theo: video dừng chờ em nói",84],D:["Đến lượt em: em nói 1 vai",122]}},
+ pants:{yt:"OJ1pCn0XK2o", name:"Put on your pants", by:"English Singsing", len:"5:38",
+   seg:{A:["Xem hội thoại",13],B:["Nghe lại lần 2",89],C:["Nói theo: video dừng chờ em nói",172],D:["Đến lượt em: em nói 1 vai",254]}},
+ monster:{yt:"BpGrac0Vm7M", name:"The monster shopping trip", by:"LearnEnglish Kids · British Council", len:"2:44",
+   seg:{P1:["Đoạn 1 (từ đầu đến 1:18)",0],P2:["Đoạn 2 (từ 1:18 đến hết)",78],ALL:["Cả bài",0]}},
+ clothes:{url:"https://learnenglishkids.britishcouncil.org/listen-watch/short-stories/my-favourite-clothes", pdf:"https://learnenglishkids.britishcouncil.org/sites/kids/files/attachment/short-stories-my-favourite-clothes-transcript.pdf",
+   name:"My favourite clothes", by:"LearnEnglish Kids · British Council",
+   seg:{P1:["Đoạn 1: nửa đầu câu chuyện",0],P2:["Đoạn 2: nửa sau câu chuyện",0],ALL:["Cả bài",0]}}
+};
+/* Kế hoạch shadowing từng ngày: [video, các đoạn luyện, đoạn quay gửi Zalo (nếu là ngày quay video)] */
+const SHPLAN = {
+ 1:[["coat",["A","C"],"cả hội thoại Put on your coat"],["coat",["B","D"]],["pants",["A"]],["pants",["A","C"],"hội thoại Put on your pants (đến câu Now, let's go)"],["pants",["B","C"]],["pants",["D"]],["coat",["D"]]],
+ 2:[["monster",["P1"],"đoạn 1 The monster shopping trip"],["monster",["P2"]],["monster",["ALL"]],["monster",["ALL"],"cả bài The monster shopping trip"],["clothes",["P1"]],["clothes",["P2"]],["clothes",["ALL"]]]
+};
 const PROJECT = {name:"What are you wearing?", vi:"Em đang mặc gì?",
-  intro:`<b>Project tuần này: Shadowing</b> hội thoại "What are you wearing today?" (Emma và Alex, theo video gốc). Mỗi ngày luyện kỹ đoạn đóng khung đỏ. <b>Thứ 4 và Thứ 7</b> quay video gửi nhóm Zalo.<br><span class="small muted">Từ mới trong video (chỉ cần hiểu nghĩa): sweater = áo len · hoodie = áo nỉ có mũ · sneakers = giày thể thao · pants = quần dài (giống trousers) · comfortable = thoải mái.</span>`,
-  focus:[[0],[1],[2],[0,1,2],[3],[4],[0,1,2,3,4]],
-  tips:["","","","","","Đổi vai: hôm qua em nói vai nào thì hôm nay nói vai kia.","Thử nói cả bài <b>không nhìn chữ</b>: bấm 🙈 che câu, chỉ nghe rồi nói đuổi theo."],
-  shadow:{vid:VID, who:{E:["👧 Emma","g"],A:["👦 Alex","b"]}, lines:[
-   ["A", "Hi Emma. You look nice today. What are you wearing?", 6.5, 12.4],
-   ["E", "Thanks, Alex. I'm wearing a pink sweater, blue jeans, and white sneakers.", 12.5, 18.0],
-   ["E", "How about you?", 18.1, 20.5],
-   ["A", "I'm wearing a blue hoodie, black pants, and white shoes.", 20.6, 25.4],
-   ["E", "That looks great. Your hoodie looks very comfortable.", 25.5, 29.5],
-   ["A", "Yes, it is. It's soft and warm, so I like wearing it.", 29.6, 36.4],
-   ["E", "Is it cold today where you are?", 36.5, 39.5],
-   ["A", "A little. That's why I brought a light jacket too.", 39.6, 44.8],
-   ["E", "Good idea. I'm also wearing a small hat because it's windy.", 44.9, 49.5],
-   ["A", "I like your outfit. Pink and blue look nice together.", 49.6, 55.1],
-   ["E", "Thank you. I like your style too. It's simple and cool.", 55.2, 61.2],
-   ["A", "Do you usually wear casual clothes to school?", 61.3, 64.9],
-   ["E", "Yes, I do. I like clothes that are comfortable and easy to wear.", 65.0, 71.1]],
-   parts:[["Hello · What are you wearing?",0,2],["I'm wearing…",3,5],["Jacket and hat",6,8],["I like your outfit",9,10],["Clothes for school",11,12]] },
+  intro:`<b>Thứ 4 và Thứ 7</b> quay video gửi nhóm Zalo.`,
+  tips:["","","","","","",""],
+  adv:"bắt chước đúng giọng trong video: lên giọng ở câu hỏi, nhấn từ quan trọng, nói to, vui vẻ như nhân vật.",
   /* Mức 2: Project trên lớp "Me and My Friend" (mindmap 7 nhánh). Buổi 1 học nhánh 1–2, Buổi 2 học nhánh 3; nhánh 7 là câu kết. */
   class2:{name:"Me and My Friend", img:I("pj_mindmap"), parts:[
    {tag:"① Hello", st:"Hello! My name's ___.", m:"Hello! My name's Lucy.", from:1},
@@ -247,9 +249,7 @@ const PROJECT = {name:"What are you wearing?", vi:"Em đang mặc gì?",
    {frame:"This is a ___. ➜ These are ___.", vi:"1 cái ➜ nhiều cái: thêm s hoặc es.", items:[["dress1","This is a dress. These are dresses.","→","dresses"],["watch1","This is a watch. These are watches.","→","watches"],["skirt1","This is a skirt. These are skirts.","→","skirts"],["jacket1","This is a jacket. These are jackets.","→","jackets"],["handbag1","This is a handbag. These are handbags.","→","handbags"]]},
    {frame:"I'm wearing ___.", vi:"Tớ đang mặc / đeo / đi ___.", items:[["T-shirt","I'm wearing an orange T-shirt."],["trousers","I'm wearing grey trousers."],["shoes","I'm wearing brown shoes."],["socks","I'm wearing grey socks."],["glasses","I'm wearing black glasses."]]},
    {frame:"About me: nói 5 câu về quần áo của em", vi:"Thay ___ bằng quần áo của em. Câu mẫu là của bạn Lucy.", about:true, items:[["Lucy","Hello! My name's Lucy."],["dress","I'm wearing a yellow dress."],["shoes","These are my brown shoes."],["handbag","This is my pink handbag."],["hat","I like my yellow hat."]]},
-   {frame:"Ôn cả tuần: mỗi mẫu câu 1 câu", vi:"Nói lại 5 mẫu câu đã luyện từ thứ 4.", items:[["skirt","This is a purple skirt."],["socks","These are grey socks."],["watch","Is this a handbag? No, it isn't. It's a watch.","✗"],["watch1","This is a watch. These are watches.","→","watches"],["T-shirt","I'm wearing an orange T-shirt."]]}],
-  adv:"bắt chước <b>giọng vui vẻ</b> của Emma và Alex: lên giọng ở câu hỏi (<i>How about you?</i>), nhấn từ màu sắc (<i>a <b>pink</b> sweater, <b>blue</b> jeans</i>), cười khi khen bạn <i>That looks great!</i>"};
-
+   {frame:"Ôn cả tuần: mỗi mẫu câu 1 câu", vi:"Nói lại 5 mẫu câu đã luyện từ thứ 4.", items:[["skirt","This is a purple skirt."],["socks","These are grey socks."],["watch","Is this a handbag? No, it isn't. It's a watch.","✗"],["watch1","This is a watch. These are watches.","→","watches"],["T-shirt","I'm wearing an orange T-shirt."]]}]};
 /* ===== chép chính tả ===== */
 const DICT={
  "hw-cl-w1d1":[["This is a yellow dress.","This is a yellow dress."],["These are grey socks.","These are grey socks."]],
